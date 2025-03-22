@@ -1,0 +1,44 @@
+import createHttpError from 'http-errors';
+import bcrypt from 'bcrypt';
+import tokenService from './token.service';
+import userRepository from '../repositories/user.repository';
+
+class AuthService {
+    async register({ username, password, fullname }) {
+        const hasUser = await userRepository.findOne({ username });
+        if (hasUser)
+            throw createHttpError.BadRequest('Username has been used already');
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const user = await userRepository.create({
+            username,
+            fullname,
+            password: hashedPassword,
+        });
+
+        return user;
+    }
+
+    async login({ username, password }) {
+        const user = await userRepository.findOne({ username });
+        if (!user)
+            throw createHttpError.Unauthorized('Invalid username or password');
+
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch)
+            throw createHttpError.Unauthorized('Invalid username or password');
+        const { password: _, ...others } = user;
+        const accessToken = await tokenService.generateAccessToken(user);
+        const refreshToken = await tokenService.generateRefreshToken(user);
+
+        return { user: { ...others }, accessToken, refreshToken };
+    }
+    async logout(user) {
+        if (!user)
+            throw createHttpError.Unauthorized('You have not logged in yet');
+        await tokenService.removeRefreshTokenFromRedis(user.id);
+    }
+}
+
+export default new AuthService();

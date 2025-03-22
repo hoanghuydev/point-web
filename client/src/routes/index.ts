@@ -1,0 +1,93 @@
+import Login from '@/pages/Login/Login';
+import DefaultLayout from '../layouts/DefaultLayout';
+import Home from '../pages/Home/Home';
+import UserInfo from '../pages/UserInfo/UserInfo';
+import Mission from '@/pages/Mission/Mission';
+import Register from '@/pages/Register/Register';
+import Rollover from '@/pages/Rollover/Rollover';
+import Support from '@/pages/Support/Support';
+import AboutUs from '@/pages/AboutUs/AboutUs';
+import Jobs from '@/pages/Jobs/Jobs';
+import Income from '@/pages/Income/Income';
+import { ROUTES } from '@/utils/constant';
+import ForgotPass from '@/pages/ForgotPass/ForgotPass';
+
+export interface RouteType {
+  path: string;
+  element: React.ComponentType;
+  layout?: React.ComponentType<{ children: React.ReactNode }>;
+  fullScreen?: boolean;
+  children?: RouteType[];
+}
+
+export const publicRoutes: RouteType[] = [
+  {
+    path: ROUTES.HOME,
+    element: Home,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+  {
+    path: ROUTES.ROLLOVER,
+    element: Rollover,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+  {
+    path: ROUTES.SUPPORT,
+    element: Support,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+  {
+    path: ROUTES.ABOUT_US,
+    element: AboutUs,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+  {
+    path: ROUTES.JOBS,
+    element: Jobs,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+  {
+    path: ROUTES.INCOME,
+    element: Income,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+  {
+    path: ROUTES.REGISTER,
+    element: Register,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+  {
+    path: ROUTES.LOGIN,
+    element: Login,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+  {
+    path: ROUTES.FORGOT_PASSWORD,
+    element: ForgotPass,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+];
+
+export const privateRoutes: RouteType[] = [
+  {
+    path: ROUTES.PROFILE,
+    element: UserInfo,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+  {
+    path: ROUTES.MISSION,
+    element: Mission,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
+];

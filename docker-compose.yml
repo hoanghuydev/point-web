@@ -1,0 +1,57 @@
+version: "3.8"
+
+services:
+  frontend:
+    build: ./client
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    command: npm run production
+    depends_on:
+      - backend
+    networks:
+      - mern-app
+  backend:
+    build: ./server
+    ports:
+      - "9000:9000"
+    env_file:
+      - ./server/.env
+    volumes:
+      - ./:/workspace 
+      - ./server:/app
+      - /app/node_modules
+    command: npm start
+    depends_on:
+      - mongo
+      - redis
+    networks:
+      - mern-app
+
+  mongo:
+    image: mongo:6
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - mern-app
+
+  redis:
+    image: redis:latest
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - mern-app
+
+networks:
+  mern-app:
+    driver: bridge
+
+volumes:
+  mongo_data:
+    driver: local
