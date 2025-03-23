@@ -14,7 +14,7 @@ class AuthService {
         const user = await userRepository.create({
             username,
             fullname,
-            email
+            email,
             password: hashedPassword,
         });
 
