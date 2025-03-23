@@ -4,7 +4,7 @@ import tokenService from './token.service';
 import userRepository from '../repositories/user.repository';
 
 class AuthService {
-    async register({ username, password, fullname }) {
+    async register({ username, password, fullname, email }) {
         const hasUser = await userRepository.findOne({ username });
         if (hasUser)
             throw createHttpError.BadRequest('Username has been used already');
@@ -14,6 +14,7 @@ class AuthService {
         const user = await userRepository.create({
             username,
             fullname,
+            email
             password: hashedPassword,
         });
 

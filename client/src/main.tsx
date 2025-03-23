@@ -3,8 +3,11 @@ import './index.css';
 import App from './App.tsx';
 import { Provider } from 'react-redux';
 import { store } from './redux/store.ts';
+import ThemeProvider from '@/theme/ThemeProvider.tsx';
 createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
-    <App />
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
   </Provider>
 );

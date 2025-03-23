@@ -75,6 +75,13 @@ export const publicRoutes: RouteType[] = [
     layout: DefaultLayout,
     fullScreen: true,
   },
+
+  {
+    path: ROUTES.MISSION,
+    element: Mission,
+    layout: DefaultLayout,
+    fullScreen: true,
+  },
 ];
 
 export const privateRoutes: RouteType[] = [

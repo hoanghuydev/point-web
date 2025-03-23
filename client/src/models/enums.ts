@@ -14,7 +14,8 @@ export enum UserRole {
   export enum TaskStatus {
     PENDING = 'PENDING',
     COMPLETED = 'COMPLETED',
-    CANCELLED = 'CANCELLED'
+    CANCELLED = 'CANCELLED',
+    IN_PROGRESS = 'IN_PROGRESS'
   }
   
   export enum TransactionType {
