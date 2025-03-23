@@ -1,7 +1,6 @@
 server/node_modules/
 client/node_modules/
 client/.vscode/
-/server/key/
 
 # Gradle
 .gradle/
