@@ -3,7 +3,6 @@ import userRepository from '../repositories/user.repository';
 import createHttpError from 'http-errors';
 import ROLES from '../configs/constant/role.constant';
 import { TASK_TYPE } from '../configs/constant/task.constant';
-import task from '../models/task';
 
 class TaskService {
     async createTask(taskData, user) {
@@ -20,13 +19,10 @@ class TaskService {
             query.type = TASK_TYPE.NORMAL;
         if (query.status) filter.status = query.status;
         if (query.type) filter.type = query.type;
-
         const page = query.page ? parseInt(query.page, 10) : 1;
         const limit = query.limit ? parseInt(query.limit, 10) : 10;
-        const offset = (page - 1) * limit;
 
-        const tasks = await taskRepository.findAll(filter, { limit, offset });
-        return tasks;
+        return await taskRepository.findAll(filter, { limit, page });
     }
 
     async getTaskById(taskId, user) {

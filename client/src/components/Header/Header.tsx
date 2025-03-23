@@ -2,13 +2,19 @@ import React, { useState } from 'react';
 import logo from '@/assets/logo.webp';
 import logoMd from '@/assets/logo-md.webp';
 import Button from '../Button';
-import { FaArrowRight } from 'react-icons/fa6';
+import { FaArrowLeft, FaArrowRight, FaRegCircleUser } from 'react-icons/fa6';
 import { RiMenu2Line } from 'react-icons/ri';
 import MobileSideMenu from './components/MobileSideMenu';
 import NavItem, { NavItemInterface } from './components/NavItem';
 import { ROUTES } from '@/utils/constant';
 import { Link } from 'react-router-dom';
 import OptimizedImage from '../OptimizedImage';
+import { authStateSelector } from './../../redux/selector.ts';
+import { useSelector } from 'react-redux';
+import type { MenuProps } from 'antd';
+import { Dropdown } from 'antd';
+import { useAppDispatch } from '../../redux/hook.ts';
+import { logout } from '@features/auth/authSlice.ts';
 
 const listNavItems: NavItemInterface[] = [
   {
@@ -70,7 +76,7 @@ const listNavItems: NavItemInterface[] = [
   },
   {
     label: 'Hỗ Trợ',
-    href: ROUTES.SUPPORT,
+    href: ROUTES.MISSION,
     dropDown: true,
     items: [
       { label: 'FAQ', href: '#' },
@@ -79,9 +85,33 @@ const listNavItems: NavItemInterface[] = [
     ],
   },
 ];
-
+const userMenuItems: MenuProps['items'] = [
+  {
+    key: '1',
+    label: (
+      <a className="block px-4 py-2 text-[#584f78] hover:bg-[#f5f3f9] transition-colors duration-200">
+        Đăng xuất
+      </a>
+    ),
+  },
+];
 const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const { me } = useSelector(authStateSelector);
+  const dispatch = useAppDispatch();
+
+  function handleSignOut() {
+    dispatch(logout()).unwrap()
+      .then(() => {
+        window.location.href = '/';
+      });
+  }
+
+  const handleUserMenuClick: MenuProps['onClick'] = ({ key }) => {
+    if (key === '1') {
+      handleSignOut();
+    }
+  };
 
   return (
     <header className="h-[72px] grid place-items-center bg-white text-[#584f78] border-b-[1px] border-b-[#584f78]">
@@ -92,14 +122,14 @@ const Header: React.FC = () => {
             src={logo}
             className="h-[26px] w-[105px] block lg:hidden xl:block"
             alt="Logo"
-            loading='lazy'
+            loading="lazy"
           />
           <OptimizedImage
             sizes="100px"
             src={logoMd}
             className="h-[50px] xl:hidden lg:block hidden"
             alt="Logo"
-            loading='lazy'
+            loading="lazy"
           />
         </Link>
 
@@ -117,18 +147,27 @@ const Header: React.FC = () => {
           ))}
         </ul>
 
-        <Button
-          secondary
-          className="p-2 ps-3 items-center justify-center lg:flex hidden"
-          icon={
-            <div className="bg-[#291d4c] text-white rounded-md w-8 h-8 grid place-items-center">
-              <FaArrowRight />
-            </div>
-          }
-          href={ROUTES.LOGIN}
-        >
-          Sign in
-        </Button>
+        {
+          me ?
+            (<div>
+              <Dropdown menu={{ items: userMenuItems, onClick: handleUserMenuClick }} placement="topRight" className="lg:flex hidden" trigger={['click']}>
+                <FaRegCircleUser fontSize={24} className="cursor-pointer" />
+              </Dropdown>
+            </div>) :
+
+            (<Button
+              secondary
+              className="p-2 ps-3 items-center justify-center lg:flex hidden"
+              icon={
+                <div className="bg-[#291d4c] text-white rounded-md w-8 h-8 grid place-items-center">
+                  <FaArrowRight />
+                </div>
+              }
+              href={ROUTES.LOGIN}
+            >
+              Sign in
+            </Button>)
+        }
 
         {/* Mobile Menu Button */}
         <button

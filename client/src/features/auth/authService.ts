@@ -1,5 +1,5 @@
 import AbstractResponse from '@/models/responses/AbstractResponseModel';
-import { axiosNoToken } from '../../axios';
+import { axiosNoToken, axiosToken } from '../../axios';
 import { User } from '@/models';
 import { AxiosError } from 'axios';
 import { ErrorResponse } from 'react-router-dom';
@@ -64,6 +64,9 @@ const AuthService = {
         }
       })();
     });
+  },
+  async logout() {
+    await axiosToken.post(routePath + '/logout');
   },
 };
 

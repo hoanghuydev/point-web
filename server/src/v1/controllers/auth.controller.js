@@ -40,6 +40,7 @@ class AuthController {
         }
     }
     async logout(req, res, next) {
+        console.log(req.user);
         try {
             await authService.logout(req.user);
             res.clearCookie('refreshToken');

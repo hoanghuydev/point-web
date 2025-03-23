@@ -8,12 +8,15 @@ import { register, resetAuthState } from '@/features/auth/authSlice';
 import { authStateSelector } from '@/redux/selector';
 import { RegisterParams } from '@/features/auth/authService';
 import { useAppDispatch } from '@/redux/hook';
+import MissionTable from '@/components/MissionTable.tsx';
 
 const Register: React.FC = () => {
   const [form] = Form.useForm();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { isError, isSuccess, isLoading, message: authMessage } = useSelector(authStateSelector);
+  const { isError, isSuccess, isLoading, message: authMessage, me } = useSelector(authStateSelector);
+
+
 
   const onFinish = (values: { email: string; phoneNumber: string; fullname: string; username: string; password: string; confirmPassword: string }) => {
     const registerData : RegisterParams = {

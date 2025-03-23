@@ -36,6 +36,22 @@ ThunkError
     }
   }
 );
+
+export const logout = createAsyncThunk<
+  AuthPayload,
+  RegisterParams,
+  ThunkError
+>(
+  'auth/logout',
+  async (params, thunkAPI) => {
+    try {
+      await AuthService.logout();
+
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error as ErrorResponse);
+    }
+  }
+);
 export type InitStateAuthType = AbstractState & {me: User | null}
 const initialState: InitStateAuthType = {
   me: null,
@@ -67,10 +83,16 @@ const authSlice = createSlice({
       .addCase(register.rejected, handleRejectedCase)
       .addCase(login.pending, handlePendingCase)
       .addCase(login.fulfilled, (state, action) => {
-      handleFulfilledCase(state, action);
-      state.me = action.payload.data;
+        handleFulfilledCase(state, action);
+        state.me = action.payload.data;
       })
-      .addCase(login.rejected, handleRejectedCase);
+      .addCase(login.rejected, handleRejectedCase)
+      .addCase(logout.pending, handlePendingCase)
+      .addCase(logout.rejected, handleRejectedCase)
+      .addCase(logout.fulfilled, (state, action) => {
+        handleFulfilledCase(state, action);
+        state.me = null;
+      });
   },
 });
 export const { setCurrentUser, resetAuthState } = authSlice.actions;

@@ -5,6 +5,8 @@ import { Drawer } from 'antd';
 import MobileMenuItem from './MobileMenuItem';
 import Button from '@/components/Button';
 import { FaArrowRight } from 'react-icons/fa6';
+import { useSelector } from 'react-redux';
+import { authStateSelector } from './../../../redux/selector.ts';
 interface MobileSideMenuProps {
   isOpen: boolean;
   onClose: () => void;
@@ -15,6 +17,11 @@ const MobileSideMenu: React.FC<MobileSideMenuProps> = ({
   onClose,
   navItems = [],
 }) => {
+  const { me } = useSelector(authStateSelector);
+
+  function handleSignOut() {
+
+  }
   return (
     <Drawer
       placement="right"
@@ -42,18 +49,35 @@ const MobileSideMenu: React.FC<MobileSideMenuProps> = ({
         </div>
 
         <div className="p-4 border-t border-gray-200">
-          <Button
-            secondary
-            className="w-full p-2 ps-3 items-center justify-center flex"
-            icon={
-              <div className="bg-[#291d4c] text-white rounded-md w-8 h-8 grid place-items-center">
-                <FaArrowRight />
-              </div>
-            }
-            href="/sign-in"
-          >
-            Sign in
-          </Button>
+          {
+
+            me ? ( <Button
+              secondary
+              className="w-full p-2 ps-3 items-center justify-center flex"
+              icon={
+                <div className="bg-[#291d4c] text-white rounded-md w-8 h-8 grid place-items-center">
+                  <FaArrowRight />
+                </div>
+              }
+              onClick={handleSignOut}
+            >
+              Sign out
+            </Button>) : (
+              <Button
+                secondary
+                className="w-full p-2 ps-3 items-center justify-center flex"
+                icon={
+                  <div className="bg-[#291d4c] text-white rounded-md w-8 h-8 grid place-items-center">
+                    <FaArrowRight />
+                  </div>
+                }
+                href="/sign-in"
+              >
+                Sign in
+              </Button>
+            )
+
+          }
         </div>
       </div>
     </Drawer>
