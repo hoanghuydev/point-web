@@ -48,8 +48,8 @@ logs/
 Thumbs.db
 
 # Environment files
-.env
-*.env
+#.env
+#*.env
 
 # Application properties
 **/application-*.properties
