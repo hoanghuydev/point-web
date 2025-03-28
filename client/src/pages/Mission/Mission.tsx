@@ -1,15 +1,13 @@
-import MissionTable from '@/components/MissionTable.tsx';
+i
+import MissionTable from './MissionTable.tsx';
+import React from 'react';
 
 const Mission = () => {
   return (
-    <div className="w-full flex flex-1 py-16 px-8">
-      <div className="w-1/4">
-        content
-      </div>
-      <div className="flex-1">
-        <MissionTable />
-      </div>
-    </div>
+    <>
+      <div className="mb-6 text-3xl text-[#291D4C] font-bold">Nhiệm vụ hằng ngày</div>
+      <MissionTable />
+    </>
   );
 
 };

@@ -16,4 +16,6 @@ export const ROUTES = Object.freeze({
   CALL_NOW: 'tel:0824760000',
   ZALO_PROFILE: 'https://zalo.me/0824760000',
   FACEBOOK_PROFILE: 'https://www.facebook.com/0824760000',
+  HISTORY: '/lich-su',
+
 });

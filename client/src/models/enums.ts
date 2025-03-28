@@ -10,13 +10,16 @@ export enum UserRole {
     NORMAL = 'NORMAL',
     SETTLEMENT = 'SETTLEMENT'
   }
-  
-  export enum TaskStatus {
-    PENDING = 'PENDING',
-    COMPLETED = 'COMPLETED',
-    CANCELLED = 'CANCELLED',
-    IN_PROGRESS = 'IN_PROGRESS'
-  }
+
+export enum TaskStatus {
+  PENDING = 'PENDING',
+  IN_PROGRESS = 'IN_PROGRESS',
+  COMPLETED = 'COMPLETED',
+  CANCELLED = 'CANCELLED',
+  SUBMITTED = 'SUBMITTED',
+  REJECTED = 'REJECTED',
+  APPROVED = 'APPROVED'
+}
   
   export enum TransactionType {
     EARNED = 'EARNED',

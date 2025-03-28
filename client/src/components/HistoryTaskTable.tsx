@@ -1,24 +1,33 @@
-import { useEffect, useState } from 'react';
+import { JSX, useEffect, useState } from 'react';
 import { Pagination, Table, Tag } from 'antd';
 import { Task, TaskStatus, TaskType } from '@/models';
-import taskService from '@features/task/taskService.ts';
 import { useSelector } from 'react-redux';
 import { authStateSelector } from './../redux/selector.ts';
 import Button from '@/components/Button.tsx';
 import taskAssignmentService from '@features/task/taskAssignmentService.ts';
-import { data } from 'autoprefixer';
 
 const { Column } = Table;
 
 
-const types = {
-  'NORMAL': <Tag color="success">Thường</Tag>,
-  'SETTLEMENT': <Tag color="warmning  ">Đại lý</Tag>,
+export const taskTypeMap: Record<TaskType, JSX.Element> = {
+  [TaskType.NORMAL]: <span>Thường</span>,
+  [TaskType.SETTLEMENT]: <span>Đại Lý</span>
 
 };
 
-const MissionTable = () => {
-  const [tasks, setTasks] = useState<Task[]>();
+export const statusMap: Record<TaskStatus, JSX.Element> = {
+  PENDING: <Tag color="default">Đang chờ</Tag>,
+  IN_PROGRESS: <Tag color="processing">Đang xử lý</Tag>,
+  COMPLETED: <Tag color="success">Hoàn thành</Tag>,
+  CANCELLED: <Tag color="error">Đã hủy</Tag>,
+  SUBMITTED: <Tag color="blue">Đã gửi</Tag>,
+  REJECTED: <Tag color="red">Bị từ chối</Tag>,
+  APPROVED: <Tag color="green">Đã phê duyệt</Tag>,
+};
+
+
+const HistoryTaskTable = () => {
+  const [tasks, setTasks] = useState<Task[]>([]);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [limit, setLimit] = useState<number>(10);
   const [total, setTotal] = useState(1);
@@ -30,7 +39,7 @@ const MissionTable = () => {
     if (loading) return;
     setLoading(true);
     // chưa xử lý error
-    taskService.findTasks(limit, currentPage)
+    taskAssignmentService.getTookTasks({limit, page: currentPage})
       .then(value => {
         console.log(value);
         setLimit(value.limit);
@@ -41,8 +50,17 @@ const MissionTable = () => {
   }, [currentPage, limit]);
 
 
-  function handleTakeTask(id: string) {
-    taskAssignmentService.takeTask(id)
+  function handleComplete(id: string) {
+    taskAssignmentService.completeTask(id)
+      .then((task) => {
+        console.log(task);
+        const newData = tasks.map(t => t._id === id ? task : t);
+        setTasks(newData);
+      });
+  }
+
+  function handleCancel(id: string) {
+    taskAssignmentService.cancelTask(id)
       .then((task) => {
         console.log(task);
         const newData = tasks.map(t => t._id === id ? task : t);
@@ -53,22 +71,20 @@ const MissionTable = () => {
 
   function Action({ task }: { task: Task }) {
 
-    if (task.status == TaskStatus.PENDING)
-      return (<Button className="text-[#291D4C] p-2 text-center min-w-[100px] bg-[#D9D8FF]"
-                      onClick={() => handleTakeTask(task._id)}>
-        Nhận
-      </Button>);
+
     if (task.status == TaskStatus.IN_PROGRESS && task.assignedTo == me?._id) {
       return (
         <>
-          <Button className="text-[#fff] p-2 text-center min-w-[100px] bg-[#F94242]">
+          <Button className="text-[#fff] p-2 text-center min-w-[100px] bg-[#F94242]" onClick={() => handleCancel(task._id)}>
             Hủy
           </Button>
-          <Button className="text-[#fff] p-2 text-center min-w-[100px] bg-[#00FC91]">
+          <Button className="text-[#fff] p-2 text-center min-w-[100px] bg-[#00FC91]" onClick={() => handleComplete(task._id)}>
             Hoàn thành
           </Button>
         </>
       );
+
+
     }
 
 
@@ -91,7 +107,8 @@ const MissionTable = () => {
         <Column<Task> dataIndex="points" title={<TableHeader text="Điểm thưởng" />} render={(text) => (<div>
           <span className="font-bold">{text}</span>
         </div>)} />
-        <Column<Task> dataIndex="type" title={<TableHeader text="Loại" />} render={(value: TaskType) => types[value]} />
+        <Column<Task> dataIndex="type" title={<TableHeader text="Loại" />} render={(value: TaskType) => taskTypeMap[value]} />
+        <Column<Task> dataIndex="status" title={<TableHeader text="Trạng thái" />} render={(value: TaskStatus) => statusMap[value]} />
         <Column<Task> title=""
                       render={(_, task) => <div className="flex justify-center gap-5"><Action task={task} /></div>} />
       </Table>
@@ -120,4 +137,4 @@ function TableHeader({ text }: { text: string | number }) {
 }
 
 
-export default MissionTable;
+export default HistoryTaskTable;

@@ -5,11 +5,12 @@ import AbstractResponse from '@models/responses/AbstractResponseModel.ts';
 
 class TaskService {
 
-  async findTasks(limit: number, page: number): Promise<Page<Task>> {
+  async findTasks(limit: number, page: number, assigned: boolean): Promise<Page<Task>> {
     const res = await axiosToken.get<AbstractResponse<Task[]>>('/task', {
       params: {
         page,
         limit,
+        assigned,
       },
     });
     const data = res.data;

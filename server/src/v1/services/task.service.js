@@ -19,6 +19,7 @@ class TaskService {
             query.type = TASK_TYPE.NORMAL;
         if (query.status) filter.status = query.status;
         if (query.type) filter.type = query.type;
+        if (query.assigned) filter.assignedTo = null;
         const page = query.page ? parseInt(query.page, 10) : 1;
         const limit = query.limit ? parseInt(query.limit, 10) : 10;
 
