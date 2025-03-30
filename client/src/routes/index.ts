@@ -11,6 +11,7 @@ import Jobs from '@/pages/Jobs/Jobs';
 import Income from '@/pages/Income/Income';
 import { ROUTES } from '@/utils/constant';
 import ForgotPass from '@/pages/ForgotPass/ForgotPass';
+import FloatContactLayout from '@/layouts/FloatContactLayout/FloatContactLayout';
 
 export interface RouteType {
   path: string;
@@ -24,7 +25,7 @@ export const publicRoutes: RouteType[] = [
   {
     path: ROUTES.HOME,
     element: Home,
-    layout: DefaultLayout,
+    layout: FloatContactLayout,
     fullScreen: true,
   },
   {

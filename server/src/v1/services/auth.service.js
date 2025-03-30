@@ -38,7 +38,7 @@ class AuthService {
     async logout(user) {
         if (!user)
             throw createHttpError.Unauthorized('You have not logged in yet');
-        await tokenService.removeRefreshTokenFromRedis(user.id);
+        await tokenService.removeRefreshTokenByUserId(user.id);
     }
 }
 
