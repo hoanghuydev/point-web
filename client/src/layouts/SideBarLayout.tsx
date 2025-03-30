@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Header from '@/components/Header/Header.tsx';
 import Footer from '@/components/Footer/Footer.tsx';
-import SideBar from '@/components/SideBar';
+import SideBar from '@/components/SideBar/SideBar.tsx';
 import { useLocation } from 'react-router-dom';
 
 const DefaultLayout = ({ children }: { children: React.ReactNode }) => {

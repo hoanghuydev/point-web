@@ -41,7 +41,6 @@ const HistoryTaskTable = () => {
     // chưa xử lý error
     taskAssignmentService.getTookTasks({limit, page: currentPage})
       .then(value => {
-        console.log(value);
         setLimit(value.limit);
         setTotal(value.totalItems);
         setTasks(value.data);

@@ -1,6 +1,4 @@
-i
 import MissionTable from './MissionTable.tsx';
-import React from 'react';
 
 const Mission = () => {
   return (

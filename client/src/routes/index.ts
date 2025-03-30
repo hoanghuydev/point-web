@@ -10,7 +10,7 @@ import AboutUs from '@/pages/AboutUs/AboutUs';
 import Jobs from '@/pages/Jobs/Jobs';
 import Income from '@/pages/Income/Income';
 import { ROUTES } from '@/utils/constant';
-import History from "@/pages/History"
+import History from "@pages/History/History.tsx"
 import ForgotPass from '@/pages/ForgotPass/ForgotPass';
 import SideBarLayout from '@layouts/SideBarLayout.tsx';
 
