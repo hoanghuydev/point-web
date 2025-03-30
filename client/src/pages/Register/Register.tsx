@@ -8,7 +8,7 @@ import { register, resetAuthState } from '@/features/auth/authSlice';
 import { authStateSelector } from '@/redux/selector';
 import { RegisterParams } from '@/features/auth/authService';
 import { useAppDispatch } from '@/redux/hook';
-import MissionTable from '@/components/MissionTable.tsx';
+import MissionTable from '@pages/Mission/components/MissionTable.tsx';
 
 const Register: React.FC = () => {
   const [form] = Form.useForm();

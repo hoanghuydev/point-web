@@ -10,8 +10,10 @@ import AboutUs from '@/pages/AboutUs/AboutUs';
 import Jobs from '@/pages/Jobs/Jobs';
 import Income from '@/pages/Income/Income';
 import { ROUTES } from '@/utils/constant';
+import History from "@pages/History/History.tsx"
 import ForgotPass from '@/pages/ForgotPass/ForgotPass';
-import FloatContactLayout from '@/layouts/FloatContactLayout/FloatContactLayout';
+import SideBarLayout from '@layouts/SideBarLayout.tsx';
+
 
 export interface RouteType {
   path: string;
@@ -25,7 +27,7 @@ export const publicRoutes: RouteType[] = [
   {
     path: ROUTES.HOME,
     element: Home,
-    layout: FloatContactLayout,
+    layout: DefaultLayout,
     fullScreen: true,
   },
   {
@@ -80,9 +82,15 @@ export const publicRoutes: RouteType[] = [
   {
     path: ROUTES.MISSION,
     element: Mission,
-    layout: DefaultLayout,
+    layout: SideBarLayout,
     fullScreen: true,
   },
+  {
+    path: ROUTES.HISTORY,
+    element: History,
+    layout: SideBarLayout,
+    fullScreen: true,
+  }
 ];
 
 export const privateRoutes: RouteType[] = [
