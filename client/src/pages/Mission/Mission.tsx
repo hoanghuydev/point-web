@@ -1,4 +1,4 @@
-import MissionTable from './MissionTable.tsx';
+import MissionTable from './components/MissionTable.tsx';
 
 const Mission = () => {
   return (

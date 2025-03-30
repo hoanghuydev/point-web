@@ -1,2 +1,84 @@
-class UserService {}
+import createHttpError from 'http-errors';
+import userRepository from '../repositories/user.repository';
+import ROLES from '../configs/constant/role.constant';
+
+class UserService {
+    async getUser(userId) {
+        const user = await userRepository.findById(userId, { password: 0 });
+        if (!user) {
+            throw createHttpError.NotFound('User not found');
+        }
+        return user;
+    }
+
+    async getAllUsers(query) {
+        const { page = 1, limit = 10, name, email, role } = query;
+
+        const filter = {};
+        if (name) filter.name = new RegExp(name, 'i');
+        if (email) filter.email = new RegExp(email, 'i');
+        if (role) filter.role = role;
+
+        const options = {
+            page: parseInt(page),
+            limit: parseInt(limit),
+            select: '-password',
+            sort: { createdAt: -1 },
+        };
+
+        return await userRepository.findAll(filter, options);
+    }
+
+    async updateUser(currentUser, userId, userData) {
+        // Check if user exists
+        const user = await userRepository.findById(userId);
+        if (!user) {
+            throw createHttpError.NotFound('User not found');
+        }
+
+        // Check permission
+        if (
+            currentUser.role !== ROLES.ADMIN &&
+            currentUser._id.toString() !== userId
+        ) {
+            throw createHttpError.Forbidden(
+                'You do not have permission to update this user'
+            );
+        }
+
+        // Remove sensitive fields if not admin
+        if (currentUser.role !== ROLES.ADMIN) {
+            delete userData.role;
+        }
+
+        // Update user
+        const updatedUser = await userRepository.update(userId, userData, {
+            select: '-password',
+        });
+
+        return updatedUser;
+    }
+
+    async deleteUser(currentUser, userId) {
+        // Check if user exists
+        const user = await userRepository.findById(userId);
+        if (!user) {
+            throw createHttpError.NotFound('User not found');
+        }
+
+        // Check permission
+        if (
+            currentUser.role !== ROLES.ADMIN &&
+            currentUser._id.toString() !== userId
+        ) {
+            throw createHttpError.Forbidden(
+                'You do not have permission to delete this user'
+            );
+        }
+
+        await userRepository.delete(userId);
+        return { message: 'User deleted successfully' };
+    }
+}
+
 export default new UserService();

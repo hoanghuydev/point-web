@@ -83,47 +83,6 @@ class TaskController {
             next(error);
         }
     }
-
-    async assignTask(req, res, next) {
-        try {
-            const { userId } = req.body;
-            const assignedTask = await taskService.assignTask(
-                req.params.id,
-                userId,
-                req.user
-            );
-            if (!assignedTask) {
-                throw createHttpError.NotFound('Task not found');
-            }
-            return res.status(200).json({
-                err: 0,
-                mes: 'Task assigned successfully',
-                assignedTask,
-            });
-        } catch (error) {
-            next(error);
-        }
-    }
-
-    async completeTask(req, res, next) {
-        try {
-            const completedTask = await taskService.completeTask(
-                req.params.id,
-                req.user,
-                req.body
-            );
-            if (!completedTask) {
-                throw createHttpError.NotFound('Task not found');
-            }
-            return res.status(200).json({
-                err: 0,
-                mes: 'Task completed successfully',
-                completedTask,
-            });
-        } catch (error) {
-            next(error);
-        }
-    }
 }
 
 export default new TaskController();

@@ -6,10 +6,10 @@ import {
   FaInstagram,
   FaLinkedinIn,
 } from 'react-icons/fa';
-import SocialLink from '../SocialLink';
+import SocialLink from '@/components/SocialLink';
 import getOnAppStoreImage from '@/assets/get_on_app_store.webp';
 import getOnPlayStoreImage from '@/assets/get_on_play_store.webp';
-import Button from '../Button';
+import Button from '@/components/Button';
 const Footer: React.FC = () => {
   const handleBackToTop = () => {
     window.scrollTo({
@@ -81,7 +81,7 @@ const Footer: React.FC = () => {
               className="mr-2"
             >
               <img
-                loading='lazy'
+                loading="lazy"
                 src={getOnAppStoreImage}
                 alt="Download on App Store"
                 className="h-10"
@@ -93,13 +93,13 @@ const Footer: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-            <img
-              src={getOnPlayStoreImage}
-              alt="Get it on Google Play"
-              className="h-10"
-              height={40}
-              loading="lazy"
-            />
+              <img
+                src={getOnPlayStoreImage}
+                alt="Get it on Google Play"
+                className="h-10"
+                height={40}
+                loading="lazy"
+              />
             </a>
           </div>
         </div>

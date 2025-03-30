@@ -2,28 +2,41 @@ import { createClient } from 'redis';
 import dotenv from 'dotenv';
 dotenv.config();
 const client = createClient({
-    password: process.env.REDIS_PASSWORD,
+    // password: process.env.REDIS_PASSWORD,
     socket: {
         host: process.env.REDIS_HOST,
         port: process.env.REDIS_PORT,
-        reconnectStrategy: false,
+        connectTimeout: 10000, // 10 seconds
+        reconnectStrategy: (retries) => {
+            if (retries > 10) {
+                console.log(
+                    'Max reconnection attempts reached. Stopping reconnection.'
+                );
+                return new Error('Max reconnection attempts reached');
+            }
+            // Retry with exponential backoff
+            return Math.min(retries * 100, 3000);
+        },
     },
-    retry_strategy: () => null,
 });
 
 client.on('error', (err) => {
     console.error('Redis Client Error', err);
 });
-client
-    .connect()
-    .then(() => {
-        console.log('Connected to redis');
-        return client.ping();
-    })
-    .then((pong) => {
+
+// Improve connection handling
+const connectRedis = async () => {
+    try {
+        await client.connect();
+        console.log('Connected to Redis');
+        const pong = await client.ping();
         console.log('Redis ping response:', pong);
-    })
-    .catch((err) => {
+    } catch (err) {
         console.error('Error connecting to Redis:', err);
-    });
+        // Optional: process.exit(1) if Redis is critical for your application
+    }
+};
+
+connectRedis();
+
 export default client;

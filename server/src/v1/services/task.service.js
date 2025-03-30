@@ -79,64 +79,6 @@ class TaskService {
 
         await taskRepository.delete(taskId);
     }
-
-    async assignTask(taskId, userId, user) {
-        const task = await taskRepository.findById(taskId);
-
-        if (!task) {
-            throw createHttpError.NotFound('Task not found');
-        }
-
-        // Only Admin can assign tasks
-        if (!user || user.role !== ROLES.ADMIN) {
-            throw createHttpError.Forbidden(
-                'You are not authorized to assign this task'
-            );
-        }
-
-        const existingUser = await userRepository.findById(userId);
-        if (!existingUser) {
-            throw createHttpError.NotFound('User not found');
-        }
-
-        const updatedTask = await taskRepository.update(taskId, {
-            assignedTo: userId,
-        });
-        return updatedTask;
-    }
-
-    async completeTask(taskId, user, completionDetails) {
-        const task = await taskRepository.findById(taskId);
-
-        if (!task) {
-            throw createHttpError.NotFound('Task not found');
-        }
-
-        // Only CTV, CTV đáo rút can complete tasks
-        if (
-            !user ||
-            (user.role !== ROLES.COLLABORATOR &&
-                user.role !== ROLES.SETTLEMENT_COLLABORATOR)
-        ) {
-            throw createHttpError.Forbidden(
-                'You are not authorized to complete this task'
-            );
-        }
-
-        // Check if the user is assigned to the task
-        if (task.assignedTo.toString() !== user._id.toString()) {
-            throw createHttpError.Forbidden(
-                'You are not authorized to complete this task'
-            );
-        }
-
-        const updatedTask = await taskRepository.update(taskId, {
-            status: 'COMPLETED',
-            completionDetails: completionDetails.completionDetails,
-            completionDate: new Date(),
-        });
-        return updatedTask;
-    }
 }
 
 export default new TaskService();

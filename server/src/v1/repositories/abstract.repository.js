@@ -6,27 +6,27 @@ class AbstractRepository {
         this.model = model;
     }
 
-    async create(data) {
-        return await this.model.create(data);
+    async create(data, options = {}) {
+        return await this.model.create(data, options);
     }
 
-    async findById(id) {
-        return await this.model.findById(id).lean();
+    async findById(id, options = {}) {
+        return await this.model.findById(id, options).lean();
     }
 
-    async findOne(query) {
-        return await this.model.findOne(query).lean();
+    async findOne(query, options = {}) {
+        return await this.model.findOne(query, options).lean();
     }
 
     async findAll(query = {}, options = {}) {
         const { page = 1, limit = 10 } = options;
-    
-        const totalItems = await this.model.countDocuments(query); // Đếm tổng số item
+
+        const totalItems = await this.model.countDocuments(query);
         const data = await this.model
             .find(query)
             .skip((page - 1) * limit)
             .limit(limit);
-    
+
         return {
             data,
             paging: {
@@ -38,14 +38,15 @@ class AbstractRepository {
         };
     }
 
-    async update(id, updateData) {
+    async update(id, updateData, options = {}) {
         return await this.model.findByIdAndUpdate(id, updateData, {
             new: true,
+            ...options,
         });
     }
 
-    async delete(id) {
-        return await this.model.findByIdAndDelete(id);
+    async delete(id, options = {}) {
+        return await this.model.findByIdAndDelete(id, options);
     }
 }
 

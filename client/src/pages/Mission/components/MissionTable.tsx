@@ -3,17 +3,14 @@ import { Pagination, Table, Tag } from 'antd';
 import { Task, TaskStatus, TaskType } from '@/models';
 import taskService from '@features/task/taskService.ts';
 import { useSelector } from 'react-redux';
-import { authStateSelector } from './../../redux/selector.ts';
+import { authStateSelector } from '@/redux/selector.ts';
 import Button from '@/components/Button.tsx';
 import taskAssignmentService from '@features/task/taskAssignmentService.ts';
+import { taskTypeMap } from '@/components/TaskTypeElements.tsx';
 const { Column } = Table;
 
 
-const types = {
-  'NORMAL': <Tag color="success">Thường</Tag>,
-  'SETTLEMENT': <Tag color="warmning  ">Đại lý</Tag>,
 
-};
 
 const MissionTable = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -89,7 +86,7 @@ const MissionTable = () => {
         <Column<Task> dataIndex="points" title={<TableHeader text="Điểm thưởng" />} render={(text) => (<div>
           <span className="font-bold">{text}</span>
         </div>)} />
-        <Column<Task> dataIndex="type" title={<TableHeader text="Loại" />} render={(value: TaskType) => types[value]} />
+        <Column<Task> dataIndex="type" title={<TableHeader text="Loại" />} render={(value: TaskType) => taskTypeMap[value]} />
         <Column<Task> title=""
                       render={(_, task) => <div className="flex justify-center gap-5"><Action task={task} /></div>} />
       </Table>

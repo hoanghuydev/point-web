@@ -33,18 +33,4 @@ taskRouter.delete(
     taskController.deleteTask
 );
 
-// Assign task to user (Admin)
-taskRouter.post(
-    '/:id/assign',
-    authMiddleware.hasRole(ROLES.ADMIN),
-    taskController.assignTask
-);
-
-// Complete task
-taskRouter.post(
-    '/:id/complete',
-    authMiddleware.hasRole(ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR),
-    taskController.completeTask
-);
-
 export default taskRouter;

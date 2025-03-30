@@ -1,5 +1,4 @@
-import React from 'react';
-import HistoryTaskTable from '@/components/HistoryTaskTable.tsx';
+import HistoryTaskTable from '@pages/History/components/HistoryTaskTable.tsx';
 
 const History = () => {
   return (

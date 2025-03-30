@@ -1,29 +1,19 @@
-import { JSX, useEffect, useState } from 'react';
-import { Pagination, Table, Tag } from 'antd';
+import {useEffect, useState } from 'react';
+import { Pagination, Table, } from 'antd';
 import { Task, TaskStatus, TaskType } from '@/models';
 import { useSelector } from 'react-redux';
-import { authStateSelector } from './../redux/selector.ts';
+import { authStateSelector } from '@/redux/selector.ts';
 import Button from '@/components/Button.tsx';
-import taskAssignmentService from '@features/task/taskAssignmentService.ts';
+import taskAssignmentService from '@/features/task/taskAssignmentService.ts';
+import { titleMap } from '@/components/SideBar/SideBar.tsx';
+import { statusMap } from '@/components/TaskStatusElements.tsx';
 
 const { Column } = Table;
 
 
-export const taskTypeMap: Record<TaskType, JSX.Element> = {
-  [TaskType.NORMAL]: <span>Thường</span>,
-  [TaskType.SETTLEMENT]: <span>Đại Lý</span>
 
-};
 
-export const statusMap: Record<TaskStatus, JSX.Element> = {
-  PENDING: <Tag color="default">Đang chờ</Tag>,
-  IN_PROGRESS: <Tag color="processing">Đang xử lý</Tag>,
-  COMPLETED: <Tag color="success">Hoàn thành</Tag>,
-  CANCELLED: <Tag color="error">Đã hủy</Tag>,
-  SUBMITTED: <Tag color="blue">Đã gửi</Tag>,
-  REJECTED: <Tag color="red">Bị từ chối</Tag>,
-  APPROVED: <Tag color="green">Đã phê duyệt</Tag>,
-};
+
 
 
 const HistoryTaskTable = () => {
@@ -106,7 +96,7 @@ const HistoryTaskTable = () => {
         <Column<Task> dataIndex="points" title={<TableHeader text="Điểm thưởng" />} render={(text) => (<div>
           <span className="font-bold">{text}</span>
         </div>)} />
-        <Column<Task> dataIndex="type" title={<TableHeader text="Loại" />} render={(value: TaskType) => taskTypeMap[value]} />
+        <Column<Task> dataIndex="type" title={<TableHeader text="Loại" />} render={(value: TaskType) => titleMap[value]} />
         <Column<Task> dataIndex="status" title={<TableHeader text="Trạng thái" />} render={(value: TaskStatus) => statusMap[value]} />
         <Column<Task> title=""
                       render={(_, task) => <div className="flex justify-center gap-5"><Action task={task} /></div>} />

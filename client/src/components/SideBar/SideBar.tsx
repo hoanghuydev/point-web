@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 const items = [ROUTES.MISSION, ROUTES.HISTORY, ROUTES.PROFILE];
 
-export const taskTypeMap: Record<string, string> = {
+export const titleMap: Record<string, string> = {
   [ROUTES.MISSION]: "Nhiệm vụ",
   [ROUTES.HISTORY]: "Lịch sử",
   [ROUTES.PROFILE]: "Thông tin cá nhân"
@@ -32,7 +32,7 @@ const SideBar = ({selected}:SideBarProps) => {
             }
             `}
           >
-            {taskTypeMap[item]}
+            {titleMap[item]}
             {selected === item && (
               <div className="absolute right-0 top-1/2 -translate-y-1/2 w-0 h-0 border-y-[20px] border-y-transparent border-r-[14px] border-r-[#F0F2FE]"></div>
             )}

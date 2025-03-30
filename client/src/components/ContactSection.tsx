@@ -16,17 +16,19 @@ const ContactSection: React.FC = () => {
           tin trợ trợ và liên hệ trực tiếp với chúng tôi!
         </p>
         <Button type="link" className="flex items-center mx-auto">
-          <span className="text-[#291D4C] text-sm md:text-base font-medium mr-2">
-            CẦN THÊM THÔNG TIN VÀ TRỢ GIÚP?{' '}
-            <Link
-              to={ROUTES.ABOUT_US}
-              className="font-bold"
-              style={{ color: '#291D4C' }}
-            >
-              LIÊN HỆ NGAY
-            </Link>
+          <span className="text-[#291D4C] text-sm flex gap-1 flex-wrap justify-center items-center  md:text-base font-medium mr-2">
+            <p className="whitespace-normal">CẦN THÊM THÔNG TIN VÀ TRỢ GIÚP?</p>
+            <div className="flex gap-1 items-center">
+              <Link
+                to={ROUTES.ABOUT_US}
+                className="font-bold"
+                style={{ color: '#291D4C' }}
+              >
+                LIÊN HỆ NGAY
+              </Link>
+              <BsArrowRight className="text-[#291D4C]" />
+            </div>
           </span>
-          <BsArrowRight className="text-[#291D4C]" />
         </Button>
       </div>
     </div>
