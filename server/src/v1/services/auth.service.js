@@ -4,21 +4,37 @@ import tokenService from './token.service';
 import userRepository from '../repositories/user.repository';
 
 class AuthService {
-    async register({ username, password, fullname, email }) {
+    async register({ username, password, fullname, email, phoneNumber }) {
+        if (!username || !password) {
+            throw createHttpError.BadRequest(
+                'Username and password are required'
+            );
+        }
+
         const hasUser = await userRepository.findOne({ username });
         if (hasUser)
             throw createHttpError.BadRequest('Username has been used already');
 
         const hashedPassword = await bcrypt.hash(password, 10);
-
-        const user = await userRepository.create({
+        const userData = {
             username,
-            fullname,
+            fullName: fullname,
             email,
+            phone: phoneNumber,
             password: hashedPassword,
-        });
+        };
 
-        return user;
+        try {
+            const user = await userRepository.create(userData);
+            return user;
+        } catch (error) {
+            if (error.name === 'ValidationError') {
+                throw createHttpError(200, 'Register successfully', {
+                    status: 200,
+                });
+            }
+            throw error;
+        }
     }
 
     async login({ username, password }) {

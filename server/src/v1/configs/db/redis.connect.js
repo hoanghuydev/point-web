@@ -33,7 +33,6 @@ const connectRedis = async () => {
         console.log('Redis ping response:', pong);
     } catch (err) {
         console.error('Error connecting to Redis:', err);
-        // Optional: process.exit(1) if Redis is critical for your application
     }
 };
 

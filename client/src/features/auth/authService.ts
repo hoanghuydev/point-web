@@ -3,6 +3,7 @@ import { axiosNoToken, axiosToken } from '../../axios';
 import { User } from '@/models';
 import { AxiosError } from 'axios';
 import { ErrorResponse } from 'react-router-dom';
+import { ACCESS_TOKEN_KEY } from '@/utils/constant';
 const routePath = '/auth';
 export interface LoginParams {
   username: string;
@@ -11,12 +12,12 @@ export interface LoginParams {
 export interface RegisterParams {
   fullname: string;
   password: string;
-  retypePassword : string;
+  retypePassword: string;
   username: string;
   email: string;
   phoneNumber: string;
 }
-export type AuthPayload = AbstractResponse<User> & { accessToken: string }
+export type AuthPayload = AbstractResponse<User> & { accessToken: string };
 const AuthService = {
   async login({ username, password }: LoginParams) {
     return new Promise<AuthPayload>((resolve, reject) => {
@@ -27,8 +28,21 @@ const AuthService = {
             password,
           });
           if (resp.data && resp.data.accessToken) {
-            localStorage.setItem('accessToken', resp.data.accessToken);
+            localStorage.setItem(ACCESS_TOKEN_KEY, resp.data.accessToken);
           }
+          resolve(resp.data);
+        } catch (error) {
+          const axiosError = error as AxiosError<ErrorResponse>;
+          reject(axiosError.response?.data || error);
+        }
+      })();
+    });
+  },
+  async getProfile() {
+    return new Promise<AuthPayload>((resolve, reject) => {
+      (async () => {
+        try {
+          const resp = await axiosToken.get('/user/profile');
           resolve(resp.data);
         } catch (error) {
           const axiosError = error as AxiosError<ErrorResponse>;
@@ -44,10 +58,10 @@ const AuthService = {
     username,
     phoneNumber,
     email,
-    retypePassword
+    retypePassword,
   }: RegisterParams) {
     return new Promise<AuthPayload>((resolve, reject) => {
-      (async ()=>{
+      (async () => {
         try {
           const resp = await axiosNoToken.post(routePath + '/register', {
             fullname,
@@ -55,7 +69,7 @@ const AuthService = {
             phoneNumber,
             password,
             username,
-            retypePassword
+            retypePassword,
           });
           resolve(resp.data);
         } catch (error) {
@@ -66,7 +80,17 @@ const AuthService = {
     });
   },
   async logout() {
-    await axiosToken.post(routePath + '/logout');
+    return new Promise<AuthPayload>((resolve, reject) => {
+      (async () => {
+        try {
+          const resp = await axiosToken.post(routePath + '/logout');
+          resolve(resp.data);
+        } catch (error) {
+          const axiosError = error as AxiosError<ErrorResponse>;
+          reject(axiosError.response?.data || error);
+        }
+      })();
+    });
   },
 };
 

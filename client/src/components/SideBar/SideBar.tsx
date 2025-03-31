@@ -1,21 +1,19 @@
-import React, {useState } from 'react';
 import { ROUTES } from '@utils/constant.ts';
 import { useNavigate } from 'react-router-dom';
 
 const items = [ROUTES.MISSION, ROUTES.HISTORY, ROUTES.PROFILE];
 
 export const titleMap: Record<string, string> = {
-  [ROUTES.MISSION]: "Nhiệm vụ",
-  [ROUTES.HISTORY]: "Lịch sử",
-  [ROUTES.PROFILE]: "Thông tin cá nhân"
-
+  [ROUTES.MISSION]: 'Nhiệm vụ',
+  [ROUTES.HISTORY]: 'Lịch sử',
+  [ROUTES.PROFILE]: 'Thông tin cá nhân',
 };
 
 interface SideBarProps {
   selected: string;
 }
 
-const SideBar = ({selected}:SideBarProps) => {
+const SideBar = ({ selected }: SideBarProps) => {
   const navigate = useNavigate();
   return (
     <div className="px-[56px] border-r-2 border-r-[#EAEAEA] min-h-[500px] h-full">
@@ -27,8 +25,8 @@ const SideBar = ({selected}:SideBarProps) => {
             className={`relative px-4 py-6 cursor-pointer transition-all border-t-1  border-b-[#cbc3e8]
             ${
               selected === item
-                ? "bg-[#D9D8FF] font-bold text-black"
-                : "text-gray-400 bg-[#F0F2FE] "
+                ? 'bg-[#D9D8FF] font-bold text-black'
+                : 'text-gray-400 bg-[#F0F2FE] '
             }
             `}
           >

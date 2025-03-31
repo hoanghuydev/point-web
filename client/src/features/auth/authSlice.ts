@@ -1,31 +1,32 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import AuthService, { AuthPayload, LoginParams, RegisterParams } from './authService';
+import AuthService, {
+  AuthPayload,
+  LoginParams,
+  RegisterParams,
+} from './authService';
 import { User } from '../../models';
 import ErrorResponse from '@/models/responses/ErrorResponse';
 import ThunkError from '@/models/responses/ThunkError';
 import AbstractState from '@/models/states/AbstractState';
-import { handleFulfilledCase, handlePendingCase, handleRejectedCase } from '@/utils/handleBuilderCase';
+import {
+  handleFulfilledCase,
+  handlePendingCase,
+  handleRejectedCase,
+} from '@/utils/handleBuilderCase';
 
 export const register = createAsyncThunk<
-AuthPayload, 
-RegisterParams, 
-ThunkError
->(
-  'auth/register',
-  async (user: RegisterParams, thunkAPI) => {
-    try {
-      const resp = await AuthService.register(user);
-      return resp;
-    } catch (error: unknown) {
-      return thunkAPI.rejectWithValue(error as ErrorResponse);
-    }
+  AuthPayload,
+  RegisterParams,
+  ThunkError
+>('auth/register', async (user: RegisterParams, thunkAPI) => {
+  try {
+    const resp = await AuthService.register(user);
+    return resp;
+  } catch (error: unknown) {
+    return thunkAPI.rejectWithValue(error as ErrorResponse);
   }
-);
-export const login = createAsyncThunk<
-AuthPayload, 
-RegisterParams, 
-ThunkError
->(
+});
+export const login = createAsyncThunk<AuthPayload, LoginParams, ThunkError>(
   'auth/login',
   async (user: LoginParams, thunkAPI) => {
     try {
@@ -37,22 +38,31 @@ ThunkError
   }
 );
 
-export const logout = createAsyncThunk<
-  AuthPayload,
-  RegisterParams,
-  ThunkError
->(
+export const logout = createAsyncThunk<AuthPayload, void, ThunkError>(
   'auth/logout',
-  async (params, thunkAPI) => {
+  async (_, thunkAPI) => {
     try {
-      await AuthService.logout();
-
+      const resp = await AuthService.logout();
+      return resp;
     } catch (error) {
       return thunkAPI.rejectWithValue(error as ErrorResponse);
     }
   }
 );
-export type InitStateAuthType = AbstractState & {me: User | null}
+
+export const getProfile = createAsyncThunk<AuthPayload, void, ThunkError>(
+  'auth/getProfile',
+  async (_, thunkAPI) => {
+    try {
+      const resp = await AuthService.getProfile();
+      return resp;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error as ErrorResponse);
+    }
+  }
+);
+
+export type InitStateAuthType = AbstractState & { me: User | null };
 const initialState: InitStateAuthType = {
   me: null,
   isError: false,
@@ -72,12 +82,12 @@ const authSlice = createSlice({
       state.isSuccess = false;
       state.isLoading = false;
       state.message = '';
-    }
+    },
   },
   extraReducers: (builder) => {
-    builder      
+    builder
       .addCase(register.pending, handlePendingCase)
-      .addCase(register.fulfilled, (state,action) => {
+      .addCase(register.fulfilled, (state, action) => {
         handleFulfilledCase(state, action);
       })
       .addCase(register.rejected, handleRejectedCase)
@@ -92,7 +102,13 @@ const authSlice = createSlice({
       .addCase(logout.fulfilled, (state, action) => {
         handleFulfilledCase(state, action);
         state.me = null;
-      });
+      })
+      .addCase(getProfile.pending, handlePendingCase)
+      .addCase(getProfile.fulfilled, (state, action) => {
+        handleFulfilledCase(state, action);
+        state.me = action.payload.data;
+      })
+      .addCase(getProfile.rejected, handleRejectedCase);
   },
 });
 export const { setCurrentUser, resetAuthState } = authSlice.actions;

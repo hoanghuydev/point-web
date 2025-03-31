@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Modal, Input, Form, message } from 'antd';
 import { ROUTES } from '@/utils/constant';
-import { FaFacebookMessenger, FaPhone, FaPhoneVolume } from 'react-icons/fa';
+import { FaPhone, FaPhoneVolume } from 'react-icons/fa';
 import zaloIcon from '@/assets/platform/zalo.svg';
 import messengerIcon from '@/assets/platform/messenger.svg';
 

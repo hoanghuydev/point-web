@@ -17,5 +17,5 @@ export const ROUTES = Object.freeze({
   ZALO_PROFILE: 'https://zalo.me/0824760000',
   FACEBOOK_PROFILE: 'https://www.facebook.com/0824760000',
   HISTORY: '/lich-su',
-
 });
+export const ACCESS_TOKEN_KEY = 'accessToken';

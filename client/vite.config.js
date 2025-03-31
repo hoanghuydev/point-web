@@ -22,11 +22,11 @@ export default defineConfig({
     },
     server: {
         watch: {
-          usePolling: true, 
+            usePolling: true,
         },
-        host: true, 
+        host: true,
         hmr: {
-          clientPort: 5173 
+            clientPort: 5173
         }
     },
 });

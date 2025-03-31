@@ -1,41 +1,50 @@
 import React, { useEffect } from 'react';
-import { Form, Input, Button, message } from 'antd';
+import { Form, Input, Button } from 'antd';
 import { EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
 import { Link, useNavigate } from 'react-router-dom';
-import { ROUTES } from '@/utils/constant';
+import { ACCESS_TOKEN_KEY, ROUTES } from '@/utils/constant';
 import { useSelector } from 'react-redux';
 import { authStateSelector } from '@/redux/selector';
 import { useAppDispatch } from '@/redux/hook';
 import { login, resetAuthState } from '@/features/auth/authSlice';
+import { toast } from 'react-toastify';
 
 const Login: React.FC = () => {
   const [form] = Form.useForm();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  
-  const { isError, isSuccess, isLoading, message: authMessage } = useSelector(authStateSelector);
+  const { me } = useSelector(authStateSelector);
+  const {
+    isError,
+    isLoading,
+    message: authMessage,
+  } = useSelector(authStateSelector);
 
+  // Redirect to mission page if user is already logged in
   useEffect(() => {
-    // Handle authentication status changes
-    if (isError) {
-      message.error(authMessage || 'Login failed');
+    if (localStorage.getItem(ACCESS_TOKEN_KEY) && me) {
+      navigate(ROUTES.MISSION);
     }
+  }, [navigate, me]);
 
-    if (isSuccess) {
-      message.success('Login successful');
-      navigate(ROUTES.HOME);
-    }
-
+  // Handle login error
+  useEffect(() => {
+    if (isError) toast.error(authMessage || 'Login failed');
     return () => {
       dispatch(resetAuthState());
     };
-  }, [isError, isSuccess, authMessage, dispatch, navigate]);
+  }, [isError, authMessage, dispatch]);
 
+  // Handle login form submission
   const onFinish = async (values: any) => {
     try {
       const result = await dispatch(login(values)).unwrap();
       if (result && result.accessToken) {
-        localStorage.setItem('accessToken', result.accessToken);
+        localStorage.setItem(ACCESS_TOKEN_KEY, result.accessToken);
+        toast.success('Đăng nhập thành công');
+        setTimeout(() => {
+          navigate(ROUTES.MISSION);
+        }, 1000);
       }
     } catch (error) {
       console.error('Login error:', error);

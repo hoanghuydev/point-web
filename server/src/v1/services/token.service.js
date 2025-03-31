@@ -50,7 +50,7 @@ class TokenService {
     }
     async removeRefreshTokenByUserId(userId) {
         const key = `refreshToken:userId:${userId}`;
-        return await redisStorage.delete(key);
+        return await redisStorage.del(key);
     }
     async getRefreshTokenByUserId(userId) {
         const key = `refreshToken:userId:${userId}`;

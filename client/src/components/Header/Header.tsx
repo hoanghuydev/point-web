@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import logo from '@/assets/logo.webp';
 import logoMd from '@/assets/logo-md.webp';
 import Button from '../Button';
-import { FaArrowLeft, FaArrowRight, FaRegCircleUser } from 'react-icons/fa6';
+import { FaArrowRight, FaRegCircleUser } from 'react-icons/fa6';
 import { RiMenu2Line } from 'react-icons/ri';
 import MobileSideMenu from './components/MobileSideMenu';
 import NavItem, { NavItemInterface } from './components/NavItem';
-import { ROUTES } from '@/utils/constant';
+import { ACCESS_TOKEN_KEY, ROUTES } from '@/utils/constant';
 import { Link } from 'react-router-dom';
 import OptimizedImage from '../OptimizedImage';
 import { authStateSelector } from './../../redux/selector.ts';
@@ -101,8 +101,10 @@ const Header: React.FC = () => {
   const dispatch = useAppDispatch();
 
   function handleSignOut() {
-    dispatch(logout()).unwrap()
+    dispatch(logout())
+      .unwrap()
       .then(() => {
+        localStorage.removeItem(ACCESS_TOKEN_KEY);
         window.location.href = '/';
       });
   }
@@ -147,27 +149,31 @@ const Header: React.FC = () => {
           ))}
         </ul>
 
-        {
-          me ?
-            (<div>
-              <Dropdown menu={{ items: userMenuItems, onClick: handleUserMenuClick }} placement="topRight" className="lg:flex hidden" trigger={['click']}>
-                <FaRegCircleUser fontSize={24} className="cursor-pointer" />
-              </Dropdown>
-            </div>) :
-
-            (<Button
-              secondary
-              className="p-2 ps-3 items-center justify-center lg:flex hidden"
-              icon={
-                <div className="bg-[#291d4c] text-white rounded-md w-8 h-8 grid place-items-center">
-                  <FaArrowRight />
-                </div>
-              }
-              href={ROUTES.LOGIN}
+        {me ? (
+          <div>
+            <Dropdown
+              menu={{ items: userMenuItems, onClick: handleUserMenuClick }}
+              placement="topRight"
+              className="lg:flex hidden"
+              trigger={['click']}
             >
-              Sign in
-            </Button>)
-        }
+              <FaRegCircleUser fontSize={24} className="cursor-pointer" />
+            </Dropdown>
+          </div>
+        ) : (
+          <Button
+            secondary
+            className="p-2 ps-3 items-center justify-center lg:flex hidden"
+            icon={
+              <div className="bg-[#291d4c] text-white rounded-md w-8 h-8 grid place-items-center">
+                <FaArrowRight />
+              </div>
+            }
+            href={ROUTES.LOGIN}
+          >
+            Sign in
+          </Button>
+        )}
 
         {/* Mobile Menu Button */}
         <button
