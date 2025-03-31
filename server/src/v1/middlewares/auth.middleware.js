@@ -37,6 +37,10 @@ class AuthMiddleware {
     hasRole(...requiredRoles) {
         return (req, res, next) => {
             this.origin(req, res, () => {
+                if (req.user?.role === ROLES.ADMIN) {
+                    next();
+                    return;
+                }
                 if (!req.user?.role)
                     throw createHttpError.Forbidden('Role is missing');
 

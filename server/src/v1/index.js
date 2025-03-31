@@ -12,12 +12,12 @@ dotenv.config();
 db.connet();
 
 const app = express();
-const port = process.env.PORT || 8000;
+const port = process.env.PORT || 9000;
 
 app.use(cookieParser());
 app.use(
     cors({
-        origin: ['http://localhost:5173'],
+        origin: ['http://14.225.254.183', 'http://localhost'],
         credentials: true,
     })
 );

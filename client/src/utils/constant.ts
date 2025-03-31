@@ -1,5 +1,5 @@
-export const SERVER_URL = 'http://localhost:9000';
-export const URL_CLIENT = 'http://localhost:5173';
+export const SERVER_URL = 'http://14.225.254.183:9000';
+export const URL_CLIENT = 'http://14.225.254.183:5173';
 export const ROUTES = Object.freeze({
   HOME: '/',
   LOGIN: '/dang-nhap',

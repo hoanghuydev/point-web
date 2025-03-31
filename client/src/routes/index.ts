@@ -13,6 +13,7 @@ import { ROUTES } from '@/utils/constant';
 import ForgotPass from '@/pages/ForgotPass/ForgotPass';
 import SideBarLayout from '@layouts/SideBarLayout.tsx';
 import History from '@/pages/History/History';
+import FloatContactLayout from '@/layouts/FloatContactLayout/FloatContactLayout';
 
 export interface RouteType {
   path: string;
@@ -26,37 +27,37 @@ export const publicRoutes: RouteType[] = [
   {
     path: ROUTES.HOME,
     element: Home,
-    layout: DefaultLayout,
+    layout: FloatContactLayout,
     fullScreen: true,
   },
   {
     path: ROUTES.ROLLOVER,
     element: Rollover,
-    layout: DefaultLayout,
+    layout: FloatContactLayout,
     fullScreen: true,
   },
   {
     path: ROUTES.SUPPORT,
     element: Support,
-    layout: DefaultLayout,
+    layout: FloatContactLayout,
     fullScreen: true,
   },
   {
     path: ROUTES.ABOUT_US,
     element: AboutUs,
-    layout: DefaultLayout,
+    layout: FloatContactLayout,
     fullScreen: true,
   },
   {
     path: ROUTES.JOBS,
     element: Jobs,
-    layout: DefaultLayout,
+    layout: FloatContactLayout,
     fullScreen: true,
   },
   {
     path: ROUTES.INCOME,
     element: Income,
-    layout: DefaultLayout,
+    layout: FloatContactLayout,
     fullScreen: true,
   },
   {
