@@ -32,24 +32,28 @@ class UserService {
     async updateUser(currentUser, userId, userData) {
         // Check if user exists
         const user = await userRepository.findById(userId);
-        if (!user) {
-            throw createHttpError.NotFound('User not found');
-        }
+        if (!user) throw createHttpError.NotFound('User not found');
 
         // Check permission
         if (
             currentUser.role !== ROLES.ADMIN &&
             currentUser._id.toString() !== userId
-        ) {
+        )
             throw createHttpError.Forbidden(
                 'You do not have permission to update this user'
             );
+
+        // Check if username is unique
+        if (userData.username) {
+            const existingUser = await userRepository.findOne({
+                username: userData.username,
+            });
+            if (existingUser && existingUser._id.toString() !== userId)
+                throw createHttpError.BadRequest('Username already exists');
         }
 
         // Remove sensitive fields if not admin
-        if (currentUser.role !== ROLES.ADMIN) {
-            delete userData.role;
-        }
+        if (currentUser.role !== ROLES.ADMIN) delete userData.role;
 
         // Update user
         const updatedUser = await userRepository.update(userId, userData, {

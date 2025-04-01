@@ -1,44 +1,79 @@
 import { ROUTES } from '@utils/constant.ts';
 import { useNavigate } from 'react-router-dom';
-
-const items = [ROUTES.MISSION, ROUTES.HISTORY, ROUTES.PROFILE];
+import { memo, useCallback, useState } from 'react';
+import { Button, Drawer } from 'antd';
+import { MenuOutlined } from '@ant-design/icons';
+import SideBarItem from './components/SideBarItem';
 
 export const titleMap: Record<string, string> = {
-  [ROUTES.MISSION]: 'Nhiệm vụ',
-  [ROUTES.HISTORY]: 'Lịch sử',
   [ROUTES.PROFILE]: 'Thông tin cá nhân',
-};
+  [ROUTES.MISSION]: 'Nhiệm vụ trong ngày',
+  [ROUTES.HISTORY]: 'Lịch sử nhiệm vụ',
+  [ROUTES.ORDER]: 'Trạng thái đơn hàng',
+  [ROUTES.BONUS]: 'Quà tặng',
+} as const;
 
 interface SideBarProps {
   selected: string;
 }
 
-const SideBar = ({ selected }: SideBarProps) => {
+const SideBar = memo(({ selected }: SideBarProps) => {
   const navigate = useNavigate();
-  return (
-    <div className="px-[56px] border-r-2 border-r-[#EAEAEA] min-h-[500px] h-full">
-      <div className="w-full bg-white">
-        {items.map((item) => (
-          <div
-            key={item}
-            onClick={() => navigate(item)}
-            className={`relative px-4 py-6 cursor-pointer transition-all border-t-1  border-b-[#cbc3e8]
-            ${
-              selected === item
-                ? 'bg-[#D9D8FF] font-bold text-black'
-                : 'text-gray-400 bg-[#F0F2FE] '
-            }
-            `}
-          >
-            {titleMap[item]}
-            {selected === item && (
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-0 h-0 border-y-[20px] border-y-transparent border-r-[14px] border-r-[#F0F2FE]"></div>
-            )}
-          </div>
-        ))}
-      </div>
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleNavigate = useCallback(
+    (route: string) => {
+      navigate(route);
+      setIsOpen(false);
+    },
+    [navigate]
+  );
+
+  const renderSidebarContent = () => (
+    <div className="w-full bg-white h-full">
+      {Object.keys(titleMap).map((item) => (
+        <SideBarItem
+          key={item}
+          item={item}
+          isSelected={selected === item}
+          onClick={() => handleNavigate(item)}
+        />
+      ))}
     </div>
   );
-};
+
+  return (
+    <>
+      {/* Mobile Menu Button */}
+      <div className="lg:hidden fixed top-4 left-4 z-50">
+        <Button
+          icon={<MenuOutlined />}
+          onClick={() => setIsOpen(true)}
+          className="flex items-center justify-center"
+        >
+          Menu
+        </Button>
+      </div>
+
+      {/* Mobile Drawer */}
+      <Drawer
+        title="Menu"
+        placement="left"
+        onClose={() => setIsOpen(false)}
+        open={isOpen}
+        className="lg:hidden"
+      >
+        {renderSidebarContent()}
+      </Drawer>
+
+      {/* Desktop Sidebar */}
+      <div className="hidden lg:block h-full">
+        <div className="px-[56px] border-r-2 border-r-[#EAEAEA] h-full">
+          {renderSidebarContent()}
+        </div>
+      </div>
+    </>
+  );
+});
 
 export default SideBar;

@@ -17,7 +17,17 @@ const port = process.env.PORT || 9000;
 app.use(cookieParser());
 app.use(
     cors({
-        origin: ['http://14.225.254.183', 'http://localhost'],
+        origin: function (origin, callback) {
+            if (!origin) return callback(null, true);
+
+            const hostname = new URL(origin).hostname;
+            const serverHostname = process.env.HOST || 'localhost';
+            if (hostname === serverHostname) {
+                callback(null, true);
+            } else {
+                callback(new Error('Not allowed by CORS'));
+            }
+        },
         credentials: true,
     })
 );

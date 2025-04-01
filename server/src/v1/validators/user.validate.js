@@ -2,16 +2,37 @@ import ROLES from '../configs/constant/role.constant';
 import * as Yup from 'yup';
 export const updateUserSchema = Yup.object()
     .shape({
-        fullname: Yup.string(),
+        fullName: Yup.string(),
         username: Yup.string(),
         email: Yup.string().email('Invalid email address.'),
-        phoneNumber: Yup.string().matches(
+        phone: Yup.string().matches(
             /^(?:\+84|0)(?:3[2-9]|5[6|8|9]|7[0|6-9]|8[1-5]|9[0-9])[0-9]{7}$/,
             'Invalid Vietnamese phone number.'
         ),
-        password: Yup.string().min(
-            6,
-            'Password must be at least 6 characters long.'
+        address: Yup.string(),
+        zalo: Yup.string().matches(
+            /^(?:https?:\/\/)?(?:www\.)?zalo\.me\/[a-zA-Z0-9_-]+$/,
+            'Invalid Zalo URL.'
+        ),
+        facebook: Yup.string().matches(
+            /^(?:https?:\/\/)?(?:www\.)?facebook\.com\/[a-zA-Z0-9_-]+$/,
+            'Invalid Facebook URL.'
+        ),
+        tiktok: Yup.string().matches(
+            /^(?:https?:\/\/)?(?:www\.)?tiktok\.com\/[a-zA-Z0-9_-]+$/,
+            'Invalid TikTok URL.'
+        ),
+        shopee: Yup.string().matches(
+            /^(?:https?:\/\/)?(?:www\.)?shopee\.vn\/[a-zA-Z0-9_-]+$/,
+            'Invalid Shopee URL.'
+        ),
+        telegram: Yup.string().matches(
+            /^(?:https?:\/\/)?(?:www\.)?t\.me\/[a-zA-Z0-9_-]+$/,
+            'Invalid Telegram URL.'
+        ),
+        viber: Yup.string().matches(
+            /^(?:https?:\/\/)?(?:www\.)?viber\.com\/[a-zA-Z0-9_-]+$/,
+            'Invalid Viber URL.'
         ),
         role: Yup.string().oneOf(Object.values(ROLES), 'Invalid role.'),
     })
@@ -21,4 +42,6 @@ export const updateUserSchema = Yup.object()
         (value) => {
             return Object.keys(value).some((key) => value[key] !== undefined);
         }
-    );
+    )
+    .noUnknown(true, 'Unknown field')
+    .strict();

@@ -1,4 +1,5 @@
 import userService from '../services/user.service';
+import { validateSchema } from '../utils/validate.util';
 import { updateUserSchema } from '../validators/user.validate';
 
 class UserController {

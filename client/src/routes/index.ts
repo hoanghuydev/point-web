@@ -1,7 +1,6 @@
 import Login from '@/pages/Login/Login';
 import DefaultLayout from '../layouts/DefaultLayout';
 import Home from '../pages/Home/Home';
-import UserInfo from '../pages/UserInfo/UserInfo';
 import Mission from '@/pages/Mission/Mission';
 import Register from '@/pages/Register/Register';
 import Rollover from '@/pages/Rollover/Rollover';
@@ -14,7 +13,9 @@ import ForgotPass from '@/pages/ForgotPass/ForgotPass';
 import SideBarLayout from '@layouts/SideBarLayout.tsx';
 import History from '@/pages/History/History';
 import FloatContactLayout from '@/layouts/FloatContactLayout/FloatContactLayout';
-
+import Profile from '@/pages/Profile/Profile';
+import Bonus from '@/pages/Bonus/Bonus';
+import Order from '@/pages/Order/Order';
 export interface RouteType {
   path: string;
   element: React.ComponentType;
@@ -95,14 +96,20 @@ export const privateRoutes: RouteType[] = [
   },
   {
     path: ROUTES.PROFILE,
-    element: UserInfo,
-    layout: DefaultLayout,
+    element: Profile,
+    layout: SideBarLayout,
     fullScreen: true,
   },
   {
-    path: ROUTES.MISSION,
-    element: Mission,
-    layout: DefaultLayout,
+    path: ROUTES.BONUS,
+    element: Bonus,
+    layout: SideBarLayout,
+    fullScreen: true,
+  },
+  {
+    path: ROUTES.ORDER,
+    element: Order,
+    layout: SideBarLayout,
     fullScreen: true,
   },
 ];
