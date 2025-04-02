@@ -18,8 +18,8 @@ class TaskService {
       page,
       limit,
       data: data.data,
-      totalItems: data.paging.total_items | 1,
-      totalPages: data.paging.total_pages | 1,
+      totalItems: data.paging ? data.paging.total_items : 1 ,
+      totalPages: data.paging ? data.paging.total_pages : 1 ,
 
     };
   }

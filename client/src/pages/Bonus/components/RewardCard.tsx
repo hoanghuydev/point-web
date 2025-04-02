@@ -24,7 +24,7 @@ const RewardCard: React.FC<RewardCardProps> = ({ reward }) => {
         <p className="text-gray-500 mb-4 flex-1">{reward.description}</p>
         <div className="flex justify-between items-center">
           <span className="text-[#291D4C] font-bold">
-            {reward.pointsRequired} điểm
+            {reward.points} điểm
           </span>
           <span className="text-gray-500">Còn {reward.stock} phần</span>
         </div>

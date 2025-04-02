@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { Row, Col } from 'antd';
-import AdCard from './components/AdCard';
-import { Reward } from '@/models/Reward';
+import { Row } from 'antd';
 import { Advertisement } from '@/models/Advertisement';
 import BonusLeftContainer from './components/BonusLeftContainer';
 import BonusRightContainer from './components/BonusRightContainer';
+import useDebouncedValue from '@hooks/useDebouncedValue.tsx';
 const sampleAds: Advertisement[] = [
   {
     _id: '1',
@@ -50,6 +49,8 @@ const sampleAds: Advertisement[] = [
 
 const Bonus = () => {
   const [searchTerm, setSearchTerm] = useState('');
+  const debouncedSearchTerm = useDebouncedValue(searchTerm, 500);
+
 
   return (
     <div className="p-6">
@@ -59,7 +60,7 @@ const Bonus = () => {
         {/* Left Column */}
         <BonusLeftContainer
           sampleAds={sampleAds}
-          searchTerm={searchTerm}
+          searchTerm={debouncedSearchTerm}
           setSearchTerm={setSearchTerm}
         />
 

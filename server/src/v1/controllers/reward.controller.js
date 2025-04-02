@@ -1,20 +1,66 @@
 import rewardService from '../services/reward.service';
 import { validateSchema } from '../utils/validate.util';
-import { createRewardSchema } from '../validators/reward.validate';
+import { createRewardSchema, updateRewardSchema } from '../validators/reward.validate';
+import { pageSchema } from '../validators/page.validate';
 
 class RewardController {
     async createReward(req, res, next) {
         try {
-            await validateSchema(createRewardSchema, req.body);
+            // await validateSchema(createRewardSchema, req.body);
             const reward = await rewardService.createReward(
                 req.body,
                 req.user,
-                req.file
+                req.file,
             );
             return res.status(201).json({
                 err: 0,
                 mes: 'Reward created successfully',
                 data: reward,
+            });
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async getAvailableRewards(req, res, next) {
+        try {
+            await validateSchema(pageSchema, req.body);
+            const rewards = await rewardService.getAvailableRewards(req.query);
+            return res.status(200).json({
+                err: 0,
+                mes: 'Rewards fetched successfully',
+                ...rewards,
+            });
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async updateReward(req, res, next) {
+        await validateSchema(updateRewardSchema, req.body);
+        try {
+            const updatedReward = await rewardService.updateReward(
+                req.params.id,
+                req.body,
+                req.user,
+                req.file,
+            );
+            return res.status(200).json({
+                err: 0,
+                mes: 'Reward updated successfully',
+                data: updatedReward,
+            });
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async deleteReward(req, res, next) {
+        try {
+            await rewardService.delete(req.params.id);
+            return res.status(200).json({
+                err: 0,
+                mes: 'Reward deleted successfully',
             });
         } catch (error) {
             next(error);

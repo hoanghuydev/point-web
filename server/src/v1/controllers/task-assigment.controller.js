@@ -78,6 +78,21 @@ class TaskAssigmentController{
             next(error);
         }
     }
+
+    async browseTask(req, res, next){
+        try {
+            const { user } = req;
+            const { id } = req.params;
+            const rs = await TaskAssignmentService.browseTask(user, id);
+            return res.status(200).json({
+                err: 0,
+                mes: 'Task canceled successfully',
+                data: rs,
+            });
+        } catch (error) {
+            next(error);
+        }
+    }
 }
 
 export default new TaskAssigmentController();

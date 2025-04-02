@@ -7,6 +7,7 @@ import dotenv from 'dotenv';
 import db from './configs/db/mongo.connect.js';
 import { globalErrorHandler } from './middlewares/error.middleware.js';
 import route from './routes/index.route.js';
+import path from 'path';
 
 dotenv.config();
 db.connet();
@@ -51,6 +52,8 @@ app.use((req, res, next) => {
     res.io = io;
     next();
 });
+
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 route(app);
 app.use(globalErrorHandler);

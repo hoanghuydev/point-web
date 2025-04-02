@@ -8,7 +8,7 @@ class AbstractRepository {
 
     async create(data, options = {}) {
         console.log(`data create: ${JSON.stringify(data)}`);
-        return await this.model.create(data, options);
+        return this.model.create(data, options);
     }
 
     async findById(id, options = {}) {

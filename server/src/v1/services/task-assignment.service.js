@@ -2,6 +2,7 @@ import taskRepository from '../repositories/task.repository';
 import createHttpError from 'http-errors';
 import ROLES from '../configs/constant/role.constant';
 import { TASK_STATUS, TASK_TYPE } from '../configs/constant/task.constant';
+import userRepository from '../repositories/user.repository';
 
 class TaskAssignmentService {
   // only role COLLABORATOR and SETTLEMENT_COLLABORATOR can take task
@@ -74,7 +75,7 @@ class TaskAssignmentService {
     }
 
 
-    return await taskRepository.update(taskId, { status: TASK_STATUS.COMPLETED, completionDate: new Date() });
+    return await taskRepository.update(taskId, { status: TASK_STATUS.SUBMITTED, completionDate: new Date()});
 
   }
 
@@ -87,6 +88,31 @@ class TaskAssignmentService {
     if (status) query.status = status;
     console.log(status);
     return await taskRepository.findAll(query, { page, limit, sort });
+  }
+
+  async browseTask(user, id) {
+    let task = await taskRepository.findOne({_id: id});
+    if (!task) {
+      throw createHttpError.NotFound('Task not found');
+    }
+
+    let assignedTo = userRepository.findById(task.assignedTo);
+
+    if (!assignedTo) {
+      throw createHttpError(404, 'User not found or not assigned to you');
+    }
+
+
+    if (task.status !== TASK_STATUS.SUBMITTED) {
+      throw createHttpError(400, 'Only tasks in SUBMITTED status can be browser');
+    }
+
+    task = await taskRepository.update(id, { status: TASK_STATUS.COMPLETED, completionDate: new Date()});
+
+    user = await userRepository.update(assignedTo._id, {points: user.points + task.points})
+    // thêm thông báo ở đây
+
+    return task;
   }
 }
 

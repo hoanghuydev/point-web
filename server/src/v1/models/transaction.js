@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 //Transaction Schema
 const TransactionSchema = new mongoose.Schema(
     {
-        user: {
+        userId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'User',
             required: true,
@@ -10,8 +10,7 @@ const TransactionSchema = new mongoose.Schema(
         type: { type: String, enum: ['EARNED', 'REDEEMED'], required: true },
         points: { type: Number, required: true },
         details: { type: String },
-        relatedTask: { type: mongoose.Schema.Types.ObjectId, ref: 'Task' },
-        relatedReward: { type: mongoose.Schema.Types.ObjectId, ref: 'Reward' },
+        rewardId: { type: mongoose.Schema.Types.ObjectId, ref: 'Reward' },
     },
     { timestamps: true }
 );

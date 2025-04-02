@@ -25,3 +25,9 @@ export enum TaskStatus {
     EARNED = 'EARNED',
     REDEEMED = 'REDEEMED'
   }
+
+export enum RewardType {
+    VOUCHER = 'VOUCHER',
+    PHYSICAL = 'PHYSICAL',
+    DIGITAL = 'DIGITAL',
+}

@@ -1,5 +1,8 @@
+import path from 'path';
+import * as Stream from 'node:stream';
+const {google} = require('googleapis');
 class GoogleDriveStorage {
-    KEYFILEPATH = path.join(process.cwd(), '/key/credentials.json');
+    KEYFILEPATH = path.join(process.cwd(), '/key/drive/credentials.json');
     SCOPES = ['https://www.googleapis.com/auth/drive'];
     auth = new google.auth.GoogleAuth({
         keyFile: this.KEYFILEPATH,
@@ -20,7 +23,9 @@ class GoogleDriveStorage {
                 },
                 requestBody: {
                     name: fileName,
-                    parents: [folderId],
+                    parents: [
+                        "1oHub__aqZKS4lPiEtM079vDKWw_M36JJ"
+                    ],
                 },
                 fields: 'id',
             });

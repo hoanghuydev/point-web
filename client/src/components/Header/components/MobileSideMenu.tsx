@@ -6,7 +6,7 @@ import MobileMenuItem from './MobileMenuItem';
 import Button from '@/components/Button';
 import { FaArrowRight } from 'react-icons/fa6';
 import { useSelector } from 'react-redux';
-import { authStateSelector } from './../../../redux/selector.ts';
+import { authStateSelector } from '@/redux/selector.ts';
 interface MobileSideMenuProps {
   isOpen: boolean;
   onClose: () => void;
