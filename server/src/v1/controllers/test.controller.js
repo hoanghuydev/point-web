@@ -6,12 +6,10 @@ class TestController {
   async testUploadFileToDrive(req, res, next){
       try {
 
-
-      const r = await googleDriveStorage.upload(req.file, req.file.originalname, '1oHub__aqZKS4lPiEtM079vDKWw_M36JJ');
+        console.log(req.file);
         return res.status(201).json({
           err: 0,
           mes: 'Task created successfully',
-          data: r,
         });
     } catch (e){
       next(e)

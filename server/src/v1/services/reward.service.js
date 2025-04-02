@@ -6,16 +6,14 @@ class RewardService {
         data.createdBy = user._id;
         if (file) {
             const fileName = `${Date.now()}-${file.originalname}`;
-            const res = await googleDriveStorage.upload(
-                file,
-                fileName,
-                'rewards'
-            );
-            data.imageUrl = res.url;
-            data.imageId = res.id
+            // const res = await googleDriveStorage.upload(
+            //     file,
+            //     fileName,
+            //     'rewards'
+            // );
+            data.imageUrl = `http://localhost:9000/uploads/${file.filename}`;
+            data.imageId = file.filename
         }
-        data = { name: data.name, description: data.description, points: parseInt(data.points, 10), stock: parseInt(data.stock, 10), code: data.code, type: data.type, createdBy: data.createdBy, imageUrl: data.imageUrl, imageId: data.imageId }
-        console.log(data);
         return await rewardRepository.create(data);
     }
 
