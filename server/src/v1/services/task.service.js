@@ -22,7 +22,19 @@ class TaskService {
         const page = query.page ? parseInt(query.page, 10) : 1;
         const limit = query.limit ? parseInt(query.limit, 10) : 10;
 
-        return await taskRepository.findAll(filter, { limit, page });
+        // Add sorting options
+        const sortOptions = {};
+        if (query.sort) {
+            sortOptions[query.sort] = query.order === 'desc' ? -1 : 1;
+        } else {
+            sortOptions.status = query.order === 'desc' ? -1 : 1;
+        }
+
+        return await taskRepository.findAll(filter, {
+            limit,
+            page,
+            sort: sortOptions,
+        });
     }
 
     async getTaskById(taskId, user) {
