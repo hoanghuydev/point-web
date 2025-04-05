@@ -20,6 +20,7 @@ export const createTaskSchema = Yup.object()
             .typeError('Points must be a number.')
             .positive('Points must be a positive number.')
             .integer('Points must be an integer.'),
+        assignedTo: Yup.string().required('Assigned to is a required field.'),
     })
     .noUnknown(true, 'Unexpected field detected.')
     .strict();

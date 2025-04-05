@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Modal, Input, Form, message } from 'antd';
+import { Modal, Input, Form } from 'antd';
 import { ROUTES } from '@/utils/constant';
 import { FaPhone, FaPhoneVolume } from 'react-icons/fa';
 import zaloIcon from '@/assets/platform/zalo.svg';
 import messengerIcon from '@/assets/platform/messenger.svg';
-
+import { toast } from 'react-toastify';
 interface CallbackFormData {
   phoneNumber: string;
 }
@@ -17,11 +17,11 @@ const FloatingContact: React.FC = () => {
     try {
       // Here you would typically make an API call to submit the callback request
       console.log('Callback requested for:', values.phoneNumber);
-      message.success('We will call you back soon!');
+      toast.success('We will call you back soon!');
       setIsModalOpen(false);
       form.resetFields();
     } catch (error) {
-      message.error('Failed to submit callback request');
+      toast.error('Failed to submit callback request');
     }
   };
 

@@ -1,31 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Layout,
-  Menu,
-  Drawer,
-  Avatar,
-  Typography,
-  Button,
-  Divider,
-} from 'antd';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import {
-  HomeOutlined,
-  TeamOutlined,
-  SettingOutlined,
-  GiftOutlined,
-  FileTextOutlined,
-  AppstoreOutlined,
-  PictureOutlined,
-  LogoutOutlined,
-} from '@ant-design/icons';
-import { ROUTES } from '@/utils/constant';
+import { Layout, Drawer, theme } from 'antd';
+import { useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { authStateSelector } from '@/redux/selector';
-import { UserRole } from '@/models';
-import { useAppDispatch } from '@/redux/hook';
-import { logout } from '@/features/auth/authSlice';
+import NavigationMenu from './components/NavigationMenu';
+import Logo from './components/Logo';
+import UserProfileDropdown from './components/UserProfileDropdown';
 import UserProfile from './components/UserProfile';
+import { authStateSelector } from '@/redux/selector';
+
 const { Sider } = Layout;
 
 interface SidebarProps {
@@ -42,125 +24,68 @@ const Sidebar: React.FC<SidebarProps> = ({
   isMobile = false,
 }) => {
   const location = useLocation();
-  const navigate = useNavigate();
-  const dispatch = useAppDispatch();
-
   const { me } = useSelector(authStateSelector);
 
-  const [selectedKeys, setSelectedKeys] = useState<string[]>([ROUTES.HOME.url]);
+  const [openKeys, setOpenKeys] = useState<string[]>([]);
+  const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
+
+  const {
+    token: { colorBgContainer },
+  } = theme.useToken();
 
   useEffect(() => {
-    const path = location.pathname;
-    const selectedKey = Object.values(ROUTES).find(
-      (route) =>
-        path === route.url || (route.url !== '/' && path.startsWith(route.url))
-    );
+    const pathSnippets = location.pathname.split('/').filter((i) => i);
+    if (pathSnippets.length === 0) {
+      setSelectedKeys(['dashboard']);
+      return;
+    }
 
-    if (selectedKey) {
-      setSelectedKeys([selectedKey.url]);
+    const currentPath = pathSnippets[0];
+
+    // For task related pages
+    if (currentPath === 'tasks') {
+      if (pathSnippets.length > 1) {
+        if (pathSnippets[1] === 'review') {
+          setSelectedKeys(['task-review']);
+          setOpenKeys(['task-management']);
+        } else {
+          setSelectedKeys(['task-list']);
+          setOpenKeys(['task-management']);
+        }
+      } else {
+        setSelectedKeys(['task-list']);
+        setOpenKeys(['task-management']);
+      }
+    } else {
+      setSelectedKeys([currentPath]);
     }
   }, [location.pathname]);
 
-  const handleLogout = () => {
-    dispatch(logout());
-    navigate(ROUTES.LOGIN.url);
-    if (isMobile) {
-      onClose();
-    }
+  const handleOpenChange = (keys: string[]) => {
+    setOpenKeys(keys);
   };
 
-  // Define menu items based on user role
-  const getMenuItems = () => {
-    const items: {
-      key: string;
-      icon: React.ReactNode;
-      label: React.ReactNode;
-    }[] = [
-      {
-        key: ROUTES.HOME.url,
-        icon: <HomeOutlined />,
-        label: <Link to={ROUTES.HOME.url}>Trang chủ</Link>,
-      },
-    ];
-
-    if (me) {
-      if ([UserRole.ADMIN, UserRole.SETTLEMENT_AGENT].includes(me.role)) {
-        items.push({
-          key: ROUTES.TASKS.url,
-          icon: <FileTextOutlined />,
-          label: <Link to={ROUTES.TASKS.url}>Quản lý công việc</Link>,
-        });
-      }
-
-      if ([UserRole.ADMIN, UserRole.POINT_AGENT].includes(me.role)) {
-        items.push({
-          key: ROUTES.REWARDS.url,
-          icon: <GiftOutlined />,
-          label: <Link to={ROUTES.REWARDS.url}>Quản lý thưởng</Link>,
-        });
-      }
-
-      if (me.role === UserRole.ADMIN) {
-        items.push(
-          {
-            key: ROUTES.USERS.url,
-            icon: <TeamOutlined />,
-            label: <Link to={ROUTES.USERS.url}>Quản lý người dùng</Link>,
-          },
-          {
-            key: ROUTES.ADSVERMENT.url,
-            icon: <PictureOutlined />,
-            label: <Link to={ROUTES.ADSVERMENT.url}>Quản lý quảng cáo</Link>,
-          },
-          {
-            key: ROUTES.SETTINGS.url,
-            icon: <SettingOutlined />,
-            label: <Link to={ROUTES.SETTINGS.url}>Cài đặt</Link>,
-          }
-        );
-      }
-    }
-
-    return items;
-  };
-
-  const menuComponent = (
+  const sidebarContent = (
     <>
-      <div className="logo flex items-center justify-center h-16 border-b border-gray-100">
-        <Link to="/" className="flex items-center">
-          <AppstoreOutlined className="text-primary text-2xl" />
-          {(!collapsed || isMobile) && (
-            <span className="text-lg font-semibold ml-2 text-primary">
-              Credit Admin
-            </span>
-          )}
-        </Link>
-      </div>
+      <Logo collapsed={collapsed} isMobile={isMobile} />
 
       {isMobile && <UserProfile user={me} isMobile={true} onClose={onClose} />}
 
-      <Menu
-        mode="inline"
+      <NavigationMenu
         selectedKeys={selectedKeys}
-        className="border-r-0 mt-2"
-        items={getMenuItems()}
-        onClick={(e) => {
-          if (isMobile && e.key !== 'submenu') {
-            onClose();
-          }
-        }}
+        openKeys={openKeys}
+        onOpenChange={handleOpenChange}
+        isMobile={isMobile}
+        onClose={onClose}
       />
 
       {isMobile && (
-        <div className="px-4 py-3 mt-auto border-t border-gray-100">
-          <button
-            className="flex items-center w-full px-4 py-2 text-red-500 rounded-md hover:bg-red-50"
-            onClick={handleLogout}
-          >
-            <LogoutOutlined className="mr-2" />
-            Đăng xuất
-          </button>
-        </div>
+        <UserProfileDropdown
+          user={me}
+          collapsed={collapsed}
+          isMobile={true}
+          onClose={onClose}
+        />
       )}
     </>
   );
@@ -175,7 +100,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         bodyStyle={{ padding: 0 }}
         headerStyle={{ display: 'none' }}
       >
-        <div className="flex flex-col h-full">{menuComponent}</div>
+        <div className="flex flex-col h-full">{sidebarContent}</div>
       </Drawer>
     );
   }
@@ -189,7 +114,9 @@ const Sidebar: React.FC<SidebarProps> = ({
       className="fixed h-screen left-0 top-0 z-10 hidden md:block"
       theme="light"
     >
-      {menuComponent}
+      <UserProfileDropdown user={me} collapsed={collapsed} />
+
+      {sidebarContent}
     </Sider>
   );
 };

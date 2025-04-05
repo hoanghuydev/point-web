@@ -92,6 +92,25 @@ const AuthService = {
       })();
     });
   },
+  async changePassword(passwordData: {
+    currentPassword: string;
+    newPassword: string;
+  }) {
+    return new Promise<AbstractResponse<any>>((resolve, reject) => {
+      (async () => {
+        try {
+          const resp = await axiosToken.put(
+            '/auth/change-password',
+            passwordData
+          );
+          resolve(resp.data);
+        } catch (error) {
+          const axiosError = error as AxiosError<ErrorResponse>;
+          reject(axiosError.response?.data || error);
+        }
+      })();
+    });
+  },
 };
 
 export default AuthService;

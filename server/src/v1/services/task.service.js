@@ -1,13 +1,18 @@
 import taskRepository from '../repositories/task.repository';
 import createHttpError from 'http-errors';
 import ROLES from '../configs/constant/role.constant';
-import { TASK_TYPE } from '../configs/constant/task.constant';
-
+import { TASK_TYPE, TASK_STATUS } from '../configs/constant/task.constant';
+import userRepository from '../repositories/user.repository';
 class TaskService {
     async createTask(taskData, user) {
-        // Add createdBy to taskData
         taskData.createdBy = user._id;
-
+        if (taskData.assignedTo) {
+            const user = await userRepository.findById(taskData.assignedTo);
+            if (!user) {
+                throw createHttpError.NotFound('User not found');
+            }
+            taskData.status = TASK_STATUS.IN_PROGRESS;
+        }
         return await taskRepository.create(taskData);
     }
 
@@ -18,7 +23,14 @@ class TaskService {
             query.type = TASK_TYPE.NORMAL;
         if (query.status) filter.status = query.status;
         if (query.type) filter.type = query.type;
-        if (query.assigned) filter.assignedTo = null;
+        if (query.createdBy) filter.createdBy = query.createdBy;
+        if (
+            [ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR].includes(
+                user.role
+            )
+        )
+            filter.assignedTo = null;
+
         const page = query.page ? parseInt(query.page, 10) : 1;
         const limit = query.limit ? parseInt(query.limit, 10) : 10;
 

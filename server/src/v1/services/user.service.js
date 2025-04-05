@@ -53,7 +53,10 @@ class UserService {
         }
 
         // Remove sensitive fields if not admin
-        if (currentUser.role !== ROLES.ADMIN) delete userData.role;
+        if (currentUser.role !== ROLES.ADMIN) {
+            delete userData.role;
+            delete userData.status;
+        }
 
         // Update user
         const updatedUser = await userRepository.update(userId, userData, {

@@ -11,8 +11,10 @@ class TaskReviewService {
         const limit = query.limit ? parseInt(query.limit, 10) : 10;
         const filter = {
             status: TASK_STATUS.SUBMITTED,
-            createdBy: user._id,
         };
+        if (user.role == ROLES.SETTLEMENT_AGENT) filter.createdBy = user._id;
+        if (query.createdBy && user.role == ROLES.ADMIN)
+            filter.createdBy = query.createdBy;
         const tasks = await taskRepository.findAll(filter, {
             page,
             limit,
@@ -21,25 +23,29 @@ class TaskReviewService {
     }
     async reviewTask({ taskId, taskStatus, user }) {
         if (![TASK_STATUS.COMPLETED, TASK_STATUS.REJECTED].includes(taskStatus))
-            throw new createHttpError.BadRequest('Invalid task status');
+            throw createHttpError.BadRequest('Invalid task status');
         const task = await taskRepository.findById(taskId);
-        if (!task) throw new createHttpError.NotFound('Task not found');
+        if (!task) throw createHttpError.NotFound('Task not found');
+
+        if (task.status !== TASK_STATUS.SUBMITTED)
+            throw createHttpError.BadRequest('Task is not in SUBMITTED status');
 
         if (
             user._id.toString() !== task.assignedTo.toString() &&
             user.role !== ROLES.ADMIN
         )
-            throw new createHttpError.Forbidden(
+            throw createHttpError.Forbidden(
                 'You are not authorized to review this task'
             );
         const session = await mongoose.startSession();
         session.startTransaction();
         try {
+            task.status = taskStatus;
             await taskRepository.update(taskId, task);
             if (taskStatus === TASK_STATUS.COMPLETED) {
                 await userRepository.update(task.assignedTo, {
                     $inc: {
-                        point: task.point,
+                        points: task.points,
                     },
                 });
             }
@@ -47,7 +53,7 @@ class TaskReviewService {
             return task;
         } catch (error) {
             await session.abortTransaction();
-            throw error;
+            console.log(error);
         } finally {
             await session.endSession();
         }

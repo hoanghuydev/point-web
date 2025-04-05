@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import AuthService, {
   AuthPayload,
   LoginParams,
@@ -83,6 +83,9 @@ const authSlice = createSlice({
       state.isLoading = false;
       state.message = '';
     },
+    setUserInfo: (state, action: PayloadAction<User>) => {
+      state.me = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -94,13 +97,23 @@ const authSlice = createSlice({
       .addCase(login.pending, handlePendingCase)
       .addCase(login.fulfilled, (state, action) => {
         handleFulfilledCase(state, action);
-        state.me = action.payload.data;
+        if (
+          [
+            UserRole.ADMIN,
+            UserRole.POINT_AGENT,
+            UserRole.SETTLEMENT_AGENT,
+          ].includes(action.payload.data.role)
+        ) {
+          state.me = action.payload.data;
+          localStorage.setItem(ACCESS_TOKEN_KEY, action.payload.accessToken);
+        }
       })
       .addCase(login.rejected, handleRejectedCase)
       .addCase(logout.pending, handlePendingCase)
       .addCase(logout.rejected, handleRejectedCase)
       .addCase(logout.fulfilled, (state, action) => {
         handleFulfilledCase(state, action);
+        localStorage.removeItem(ACCESS_TOKEN_KEY);
         state.me = null;
       })
       .addCase(getProfile.pending, handlePendingCase)
@@ -114,10 +127,10 @@ const authSlice = createSlice({
           ].includes(action.payload.data.role)
         )
           state.me = action.payload.data;
-        localStorage.setItem(ACCESS_TOKEN_KEY, action.payload.accessToken);
       })
       .addCase(getProfile.rejected, handleRejectedCase);
   },
 });
-export const { setCurrentUser, resetAuthState } = authSlice.actions;
+export const { setCurrentUser, resetAuthState, setUserInfo } =
+  authSlice.actions;
 export default authSlice.reducer;

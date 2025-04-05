@@ -37,6 +37,10 @@ export const ROUTES: Record<string, RouteProps> = Object.freeze({
     name: 'Chi tiết công việc',
     url: '/quan-ly-cong-viec/:id',
   },
+  TASK_REVIEW: {
+    name: 'Duyệt công việc',
+    url: '/duyet-cong-viec',
+  },
   REWARDS: {
     name: 'Quản lý thưởng',
     url: '/quan-ly-thuong',
@@ -64,6 +68,7 @@ export const ROUTES: Record<string, RouteProps> = Object.freeze({
 });
 
 ROUTES.TASK_DETAIL.parent = ROUTES.TASKS;
+ROUTES.TASK_REVIEW.parent = ROUTES.TASKS;
 ROUTES.REWARD_DETAIL.parent = ROUTES.REWARDS;
 ROUTES.ADSVERMENT_DETAIL.parent = ROUTES.ADSVERMENT;
 

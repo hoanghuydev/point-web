@@ -27,6 +27,7 @@ class TokenService {
                     _id: user._id,
                     username: user.username,
                     role: user.role,
+                    status: user.status,
                 },
                 this.privateKey,
                 { expiresIn: '2d', algorithm: 'RS256' }
@@ -39,6 +40,7 @@ class TokenService {
                 _id: user._id,
                 username: user.username,
                 role: user.role,
+                status: user.status,
             },
             this.privateKey,
             { expiresIn: '365d', algorithm: 'RS256' }

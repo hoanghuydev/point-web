@@ -1,5 +1,6 @@
 import ROLES from '../configs/constant/role.constant';
 import * as Yup from 'yup';
+import { USER_STATUS } from '../configs/constant/user.constant';
 export const updateUserSchema = Yup.object()
     .shape({
         fullName: Yup.string().max(
@@ -37,6 +38,10 @@ export const updateUserSchema = Yup.object()
         viber: Yup.string().matches(
             /^(?:https?:\/\/)?(?:www\.)?viber\.com\/[a-zA-Z0-9_-]+$/,
             'Invalid Viber URL.'
+        ),
+        status: Yup.string().oneOf(
+            Object.values(USER_STATUS),
+            'Invalid status.'
         ),
         role: Yup.string().oneOf(Object.values(ROLES), 'Invalid role.'),
     })

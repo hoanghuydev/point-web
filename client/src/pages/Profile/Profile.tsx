@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { authStateSelector } from '@/redux/selector';
 import { Form } from 'antd';
@@ -15,6 +15,10 @@ const Profile: React.FC = () => {
   const [editField, setEditField] = useState<keyof User | ''>('');
   const [form] = Form.useForm();
   const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(getProfile());
+  }, []);
 
   const profileFields = [
     { label: 'Số điện thoại', key: 'phone' as keyof User },
@@ -61,6 +65,10 @@ const Profile: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto p-6">
+      <div className="flex justify-between items-center mb-5">
+        <h1 className="text-2xl font-bold">Xin chào, {me?.fullName}</h1>
+        <div className="text-xl font-bold">Điểm hiện có là {me?.points}</div>
+      </div>
       <div className="space-y-4">
         {profileFields.map((field) => (
           <ProfileField

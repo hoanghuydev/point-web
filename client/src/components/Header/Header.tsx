@@ -7,7 +7,7 @@ import { RiMenu2Line } from 'react-icons/ri';
 import MobileSideMenu from './components/MobileSideMenu';
 import NavItem, { NavItemInterface } from './components/NavItem';
 import { ACCESS_TOKEN_KEY, ROUTES } from '@/utils/constant';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import OptimizedImage from '../OptimizedImage';
 import { authStateSelector } from './../../redux/selector.ts';
 import { useSelector } from 'react-redux';
@@ -20,74 +20,59 @@ const listNavItems: NavItemInterface[] = [
   {
     label: 'CTV',
     href: ROUTES.HOME,
-    dropDown: true,
-    items: [
-      { label: 'Đăng ký CTV', href: '#' },
-      { label: 'Quyền lợi CTV', href: '#' },
-      { label: 'Hướng dẫn', href: '#' },
-    ],
+    dropDown: false,
   },
   {
     label: 'Đại Lý',
     href: ROUTES.ROLLOVER,
-    dropDown: true,
-    items: [
-      { label: 'Đăng ký Đại Lý', href: '#' },
-      { label: 'Quyền lợi Đại Lý', href: '#' },
-      { label: 'Thông tin thêm', href: '#' },
-    ],
+    dropDown: false,
   },
   {
     label: 'Tăng Thu Nhập',
     href: ROUTES.INCOME,
-    dropDown: true,
-    items: [
-      { label: 'Hướng dẫn', href: '#' },
-      { label: 'Chiến lược', href: '#' },
-    ],
+    dropDown: false,
   },
   {
     label: 'Công Việc',
     href: ROUTES.JOBS,
-    dropDown: true,
-    items: [
-      { label: 'Tìm việc', href: '#' },
-      { label: 'Đăng việc', href: '#' },
-    ],
+    dropDown: false,
   },
   {
     label: 'Về Chúng Tôi',
     href: ROUTES.ABOUT_US,
-    dropDown: true,
-    items: [
-      { label: 'Giới thiệu', href: '#' },
-      { label: 'Lịch sử', href: '#' },
-      { label: 'Tầm nhìn', href: '#' },
-    ],
+    dropDown: false,
   },
   {
     label: 'Đối Tác',
     href: '#',
-    dropDown: true,
-    items: [
-      { label: 'Danh sách đối tác', href: '#' },
-      { label: 'Trở thành đối tác', href: '#' },
-    ],
+    dropDown: false,
   },
   {
     label: 'Hỗ Trợ',
-    href: ROUTES.SUPPORT,
-    dropDown: true,
-    items: [
-      { label: 'FAQ', href: '#' },
-      { label: 'Liên hệ', href: '#' },
-      { label: 'Trung tâm hỗ trợ', href: '#' },
-    ],
+    href: ROUTES.MISSION,
+    dropDown: false,
   },
 ];
 const userMenuItems: MenuProps['items'] = [
   {
-    key: '1',
+    key: 'PROFILE',
+    label: (
+      <a className="block px-4 py-2 text-[#584f78] hover:bg-[#f5f3f9] transition-colors duration-200">
+        Trang cá nhân
+      </a>
+    ),
+  },
+  {
+    key: 'MISSION',
+    label: (
+      <a className="block px-4 py-2 text-[#584f78] hover:bg-[#f5f3f9] transition-colors duration-200">
+        Công việc
+      </a>
+    ),
+  },
+
+  {
+    key: 'LOGOUT',
     label: (
       <a className="block px-4 py-2 text-[#584f78] hover:bg-[#f5f3f9] transition-colors duration-200">
         Đăng xuất
@@ -99,6 +84,7 @@ const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const { me } = useSelector(authStateSelector);
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   function handleSignOut() {
     dispatch(logout())
@@ -110,8 +96,17 @@ const Header: React.FC = () => {
   }
 
   const handleUserMenuClick: MenuProps['onClick'] = ({ key }) => {
-    if (key === '1') {
-      handleSignOut();
+    switch (key) {
+      case 'LOGOUT':
+        handleSignOut();
+        break;
+      case 'PROFILE':
+        navigate(ROUTES.PROFILE);
+        break;
+        break;
+      case 'MISSION':
+        navigate(ROUTES.MISSION);
+        break;
     }
   };
 

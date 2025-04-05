@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import fs from 'fs';
 import path from 'path';
 import createHttpError from 'http-errors';
+import { USER_STATUS } from '../configs/constant/user.constant';
 
 class AuthMiddleware {
     constructor() {
@@ -23,6 +24,10 @@ class AuthMiddleware {
             (err, user) => {
                 if (err) throw createHttpError.Forbidden('Token is invalid');
                 req.user = user;
+                if (user.status === USER_STATUS.BANNED)
+                    throw createHttpError.Forbidden('You are banned');
+                if (user.status === USER_STATUS.INACTIVE)
+                    throw createHttpError.Forbidden('You are inactive');
                 next();
             }
         );

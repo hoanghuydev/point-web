@@ -8,7 +8,10 @@ import { authStateSelector } from '@/redux/selector';
 import { useAppDispatch } from '@/redux/hook';
 import { login, resetAuthState } from '@/features/auth/authSlice';
 import { toast } from 'react-toastify';
-
+import { UserRole } from '@/models';
+import logo from '@/assets/logo-md.webp';
+import { Typography } from 'antd';
+const { Title } = Typography;
 const Login: React.FC = () => {
   const [form] = Form.useForm();
   const dispatch = useAppDispatch();
@@ -23,7 +26,15 @@ const Login: React.FC = () => {
   // Redirect to mission page if user is already logged in
   useEffect(() => {
     if (localStorage.getItem(ACCESS_TOKEN_KEY) && me) {
-      navigate(ROUTES.HOME.url);
+      if (
+        [UserRole.COLLABORATOR, UserRole.SETTLEMENT_COLLABORATOR].includes(
+          me.role
+        )
+      ) {
+        window.location.href = import.meta.env.VITE_WEB_URL;
+      } else {
+        navigate(ROUTES.HOME.url);
+      }
     }
   }, [navigate, me]);
 
@@ -54,6 +65,10 @@ const Login: React.FC = () => {
   return (
     <div className="md:h-[70vh] mt-20">
       <div className="max-w-md mx-auto p-6 border-0">
+        <div className="text-center mb-6 w-full flex justify-center items-center flex-col gap-4">
+          <img src={logo} alt="logo" className="w-[40px]" />
+          <Title level={5}>Đăng nhập vào hệ thống quản trị Credit</Title>
+        </div>
         <Form
           form={form}
           layout="vertical"

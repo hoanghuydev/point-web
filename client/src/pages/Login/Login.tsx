@@ -8,6 +8,7 @@ import { authStateSelector } from '@/redux/selector';
 import { useAppDispatch } from '@/redux/hook';
 import { login, resetAuthState } from '@/features/auth/authSlice';
 import { toast } from 'react-toastify';
+import { UserRole } from '@/models';
 
 const Login: React.FC = () => {
   const [form] = Form.useForm();
@@ -23,10 +24,17 @@ const Login: React.FC = () => {
   // Redirect to mission page if user is already logged in
   useEffect(() => {
     if (localStorage.getItem(ACCESS_TOKEN_KEY) && me) {
-      navigate(ROUTES.MISSION);
+      if (
+        ![UserRole.COLLABORATOR, UserRole.SETTLEMENT_COLLABORATOR].includes(
+          me.role
+        )
+      ) {
+        window.location.href = import.meta.env.VITE_ADMIN_URL;
+      } else {
+        navigate(ROUTES.PROFILE);
+      }
     }
   }, [navigate, me]);
-
   // Handle login error
   useEffect(() => {
     if (isError) toast.error(authMessage || 'Login failed');

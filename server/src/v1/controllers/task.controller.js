@@ -40,6 +40,23 @@ class TaskController {
         }
     }
 
+    async getMyTasks(req, res, next) {
+        try {
+            await validateSchema(statusTaskSchema, req.query);
+            await validateSchema(typeTaskSchema, req.query);
+            await validateSchema(pageSchema, req.query);
+            req.query.createdBy = req.user._id;
+            const tasks = await taskService.getAllTasks(req.query, req.user);
+            return res.status(200).json({
+                err: 0,
+                mes: 'Tasks retrieved successfully',
+                data: tasks,
+            });
+        } catch (error) {
+            next(error);
+        }
+    }
+
     async getTaskById(req, res, next) {
         try {
             const task = await taskService.getTaskById(req.params.id, req.user);

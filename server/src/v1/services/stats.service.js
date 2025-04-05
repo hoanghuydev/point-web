@@ -1,4 +1,5 @@
 import ROLES from '../configs/constant/role.constant';
+import { TASK_STATUS } from '../configs/constant/task.constant';
 import adversitementRepository from '../repositories/adversitement.repository';
 import rewardRepository from '../repositories/reward.repository';
 import taskRepository from '../repositories/task.repository';

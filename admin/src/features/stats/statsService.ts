@@ -11,7 +11,7 @@ export interface StatProps {
 }
 const StatsService = {
   async getHomePageStats() {
-    return new Promise<StatProps[]>((resolve, reject) => {
+    return new Promise<AbstractResponse<StatProps[]>>((resolve, reject) => {
       (async () => {
         try {
           const resp = await axiosToken.get(routePath + '/home');

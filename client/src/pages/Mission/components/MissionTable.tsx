@@ -7,6 +7,8 @@ import { authStateSelector } from '@/redux/selector.ts';
 import Button from '@/components/Button.tsx';
 import taskAssignmentService from '@features/task/taskAssignmentService.ts';
 import { taskTypeMap } from '@/components/TaskTypeElements.tsx';
+import { ROUTES } from '@/utils/constant';
+import { useNavigate } from 'react-router-dom';
 const { Column } = Table;
 
 const MissionTable = () => {
@@ -16,6 +18,7 @@ const MissionTable = () => {
   const [total, setTotal] = useState(1);
   const [loading, setLoading] = useState(false);
   const { me } = useSelector(authStateSelector);
+  const navigate = useNavigate();
 
   useEffect(() => {
     console.log(currentPage);
@@ -38,6 +41,7 @@ const MissionTable = () => {
       console.log(task);
       const newData = tasks.map((t) => (t._id === id ? task : t));
       setTasks(newData);
+      navigate(ROUTES.HISTORY);
     });
   }
 

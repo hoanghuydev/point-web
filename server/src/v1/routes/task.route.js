@@ -12,6 +12,11 @@ taskRouter.post(
 );
 
 taskRouter.get('/', authMiddleware.optionalOrigin, taskController.getAllTasks);
+taskRouter.get(
+    '/me',
+    authMiddleware.hasRole(ROLES.SETTLEMENT_AGENT),
+    taskController.getMyTasks
+);
 
 taskRouter.get(
     '/:id',

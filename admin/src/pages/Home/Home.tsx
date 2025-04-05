@@ -16,7 +16,6 @@ import { User, UserRole } from '@/models';
 import StatsService, { StatProps } from '@/features/stats/statsService';
 import StatisticItem from './components/StatisticItem';
 const { Title, Paragraph } = Typography;
-
 const Home: React.FC = () => {
   const { me, isLoading } = useSelector(authStateSelector);
   const [stats, setStats] = useState<StatProps[]>([]);
@@ -25,10 +24,12 @@ const Home: React.FC = () => {
 
   // Get stats
   useEffect(() => {
-    StatsService.getHomePageStats().then((res) => {
-      setStats(res);
-    });
-  }, []);
+    if (me && !isLoading) {
+      StatsService.getHomePageStats().then((res) => {
+        setStats(res.data);
+      });
+    }
+  }, [me]);
 
   if (isLoading) {
     return <div className="text-center p-8">Đang tải...</div>;

@@ -6,7 +6,7 @@ const statsRouter = express.Router();
 
 statsRouter.get(
     '/home',
-    authMiddleware.hasRole(ROLES.ADMIN),
+    authMiddleware.hasRole(ROLES.SETTLEMENT_AGENT, ROLES.POINT_AGENT),
     statsController.getHomePageStats
 );
 

@@ -4,12 +4,12 @@ import ROLES from '../configs/constant/role.constant';
 import taskReviewController from '../controllers/task-review.controller';
 const taskReviewRouter = express.Router();
 
-taskReviewRouter.put(
+taskReviewRouter.post(
     '/:id/approve',
     authMiddleware.hasRole(ROLES.SETTLEMENT_AGENT),
     taskReviewController.approveTask
 );
-taskReviewRouter.put(
+taskReviewRouter.post(
     '/:id/reject',
     authMiddleware.hasRole(ROLES.SETTLEMENT_AGENT),
     taskReviewController.rejectTask
