@@ -4,24 +4,21 @@ import { axiosToken } from '@/axios.ts';
 import AbstractResponse from '@models/responses/AbstractResponseModel.ts';
 
 class TaskService {
-
-  async findTasks(limit: number, page: number, assigned: boolean): Promise<Page<Task>> {
-    const res = await axiosToken.get<AbstractResponse<Task[]>>('/task', {
+  async findTasks(
+    limit: number,
+    page: number,
+    assigned: boolean
+  ): Promise<AbstractResponse<Task[]> & { paging: Page }> {
+    const res = await axiosToken.get<
+      AbstractResponse<Task[]> & { paging: Page }
+    >('/task', {
       params: {
         page,
         limit,
         assigned,
       },
     });
-    const data = res.data;
-    return {
-      page,
-      limit,
-      data: data.data,
-      totalItems: data.paging ? data.paging.total_items : 1 ,
-      totalPages: data.paging ? data.paging.total_pages : 1 ,
-
-    };
+    return res;
   }
 }
 

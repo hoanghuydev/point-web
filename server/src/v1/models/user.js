@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { default: ROLES } = require('../configs/constant/role.constant');
 //User Schema
 const UserSchema = new mongoose.Schema(
     {
@@ -7,15 +8,9 @@ const UserSchema = new mongoose.Schema(
         email: { type: String, default: '' },
         role: {
             type: String,
-            enum: [
-                'COLLABORATOR',
-                'SETTLEMENT_COLLABORATOR',
-                'SETTLEMENT_AGENT',
-                'POINT_AGENT',
-                'ADMIN',
-            ],
+            enum: Object.values(ROLES),
             required: true,
-            default: 'COLLABORATOR',
+            default: ROLES.COLLABORATOR,
         },
         points: { type: Number, default: 0 },
         verified: { type: Boolean, default: false },
@@ -28,6 +23,7 @@ const UserSchema = new mongoose.Schema(
         telegram: { type: String },
         viber: { type: String },
         phone: { type: String },
+        lastLogin: { type: Date, default: null },
     },
     { timestamps: true }
 );

@@ -6,26 +6,26 @@ import taskAssigmentController from '../controllers/task-assigment.controller';
 const taskAssignmentRouter = express.Router();
 
 taskAssignmentRouter.post(
-  '/:id',
-  authMiddleware.hasRole(ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR),
-  taskAssigmentController.takeTask,
+    '/:id',
+    authMiddleware.hasRole(ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR),
+    taskAssigmentController.takeTask
 );
 
 taskAssignmentRouter.post(
-  '/:id/complete',
-  authMiddleware.hasRole(ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR),
-  taskAssigmentController.completeTask,
+    '/:id/complete',
+    authMiddleware.hasRole(ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR),
+    taskAssigmentController.completeTask
 );
 
 taskAssignmentRouter.post(
-  '/:id/cancel',
-  authMiddleware.hasRole(ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR),
-  taskAssigmentController.cancelTask,
+    '/:id/cancel',
+    authMiddleware.hasRole(ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR),
+    taskAssigmentController.cancelTask
 );
 
 taskAssignmentRouter.get(
-  '/',
-  authMiddleware.hasRole(ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR),
-  taskAssigmentController.getAssignedTask,
+    '/',
+    authMiddleware.hasRole(ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR),
+    taskAssigmentController.getAssignedTask
 );
 export default taskAssignmentRouter;

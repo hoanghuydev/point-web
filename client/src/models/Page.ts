@@ -1,7 +1,6 @@
-export default interface Page<T> {
-  page: number;
-  totalItems: number;
-  totalPages: number;
-  limit: number;
-  data: T[];
+export default interface Page {
+  current_page: number;
+  total_items: number;
+  total_pages: number;
+  items_per_page: number;
 }

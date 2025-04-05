@@ -24,27 +24,21 @@ class AuthService {
             password: hashedPassword,
         };
 
-        try {
-            const user = await userRepository.create(userData);
-            return user;
-        } catch (error) {
-            if (error.name === 'ValidationError') {
-                throw createHttpError(200, 'Register successfully', {
-                    status: 200,
-                });
-            }
-            throw error;
-        }
+        const user = await userRepository.create(userData);
+        return user;
     }
 
     async login({ username, password }) {
         const user = await userRepository.findOne({ username });
+
         if (!user)
             throw createHttpError.Unauthorized('Invalid username or password');
 
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch)
             throw createHttpError.Unauthorized('Invalid username or password');
+        user.lastLogin = new Date();
+        await user.save();
         const { password: _, ...others } = user;
         const accessToken = await tokenService.generateAccessToken(user);
         const refreshToken = await tokenService.generateRefreshToken(user);
