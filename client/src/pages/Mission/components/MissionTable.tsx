@@ -26,8 +26,8 @@ const MissionTable = () => {
       .findTasks(limit, currentPage, false)
       .then((value) => {
         console.log(value);
-        setLimit(value.limit);
-        setTotal(value.totalItems);
+        setLimit(value.paging.items_per_page);
+        setTotal(value.paging.total_items);
         setTasks(value.data);
       })
       .finally(() => setLoading(false));

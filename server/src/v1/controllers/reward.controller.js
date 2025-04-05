@@ -6,7 +6,7 @@ import { pageSchema } from '../validators/page.validate';
 class RewardController {
     async createReward(req, res, next) {
         try {
-            // await validateSchema(createRewardSchema, req.body);
+            await validateSchema(createRewardSchema, req.body);
             const reward = await rewardService.createReward(
                 req.body,
                 req.user,

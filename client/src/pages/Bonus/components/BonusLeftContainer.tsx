@@ -10,81 +10,6 @@ import { Reward } from '@/models/Reward';
 import { useEffect, useState } from 'react';
 import rewardService from '@features/reward/rewardService.ts';
 
-const sampleRewards: Reward[] = [
-    {
-        _id: '1',
-        name: 'Thẻ điện thoại 100k',
-        description: 'Thẻ cào điện thoại mệnh giá 100.000đ',
-        pointsRequired: 1000,
-        stock: 50,
-        imageUrl: 'https://placehold.co/300x200/291D4C/FFF?text=Phone+Card',
-        isActive: true,
-        createdBy: 'system',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-    },
-    {
-        _id: '2',
-        name: 'Voucher Shopee 200k',
-        description: 'Voucher giảm giá 200.000đ trên Shopee',
-        pointsRequired: 2000,
-        stock: 30,
-        imageUrl: 'https://placehold.co/300x200/291D4C/FFF?text=Shopee',
-        isActive: true,
-        createdBy: 'system',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-    },
-    {
-        _id: '3',
-        name: 'Thẻ Netflix 1 tháng',
-        description: 'Gói Premium Netflix 1 tháng',
-        pointsRequired: 3000,
-        stock: 20,
-        imageUrl: 'https://placehold.co/300x200/291D4C/FFF?text=Netflix',
-        isActive: true,
-        createdBy: 'system',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-    },
-    {
-        _id: '4',
-        name: 'Tai nghe Bluetooth',
-        description: 'Tai nghe không dây chất lượng cao',
-        pointsRequired: 5000,
-        stock: 10,
-        imageUrl: 'https://placehold.co/300x200/291D4C/FFF?text=Headphones',
-        isActive: true,
-        createdBy: 'system',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-    },
-    {
-        _id: '5',
-        name: 'Thẻ Game Steam',
-        description: 'Thẻ nạp Steam trị giá 500.000đ',
-        pointsRequired: 5000,
-        stock: 15,
-        imageUrl: 'https://placehold.co/300x200/291D4C/FFF?text=Steam',
-        isActive: true,
-        createdBy: 'system',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-    },
-    {
-        _id: '6',
-        name: 'Áo thun Limited',
-        description: 'Áo thun phiên bản giới hạn',
-        pointsRequired: 4000,
-        stock: 25,
-        imageUrl: 'https://placehold.co/300x200/291D4C/FFF?text=T-Shirt',
-        isActive: true,
-        createdBy: 'system',
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-    },
-];
-const pageSize = 6;
 
 interface BonusLeftContainerProps {
     sampleAds: Advertisement[];
@@ -106,9 +31,8 @@ const BonusLeftContainer = ({
     useEffect(() => {
         rewardService.getAvailableReward(limit, currentPage, searchTerm)
             .then(value => {
-                console.log(value.data);
                 setRewards(value.data);
-                setTotal(value.totalItems)
+                setTotal(value.paging.total_items)
             });
 
     }, [currentPage, searchTerm]);

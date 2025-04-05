@@ -18,7 +18,7 @@ class TaskService {
         assigned,
       },
     });
-    return res;
+    return res.data;
   }
 }
 

@@ -7,6 +7,7 @@ class AbstractRepository {
     }
 
     async create(data, options = {}) {
+        console.log(data);
         return this.model.create(data, options);
     }
 

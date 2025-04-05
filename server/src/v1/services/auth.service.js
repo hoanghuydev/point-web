@@ -38,7 +38,7 @@ class AuthService {
         if (!isMatch)
             throw createHttpError.Unauthorized('Invalid username or password');
         user.lastLogin = new Date();
-        await user.save();
+        await userRepository.update(user.id, user);
         const { password: _, ...others } = user;
         const accessToken = await tokenService.generateAccessToken(user);
         const refreshToken = await tokenService.generateRefreshToken(user);

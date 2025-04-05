@@ -6,9 +6,10 @@ const allowedImageTypes = process.env.ALLOWED_IMAGE_TYPES.split(",");
 export const upload = multer({
     storage: multer.diskStorage({
         destination: function(req, file, cb) {
-            cb(null, process.env.STTIC);
+            cb(null, process.env.STATIC_FOLDER);
         },
         filename: function(req, file, cb) {
+            console.log(process.env.STATIC_FOLDER);
             cb(null, Date.now() + path.extname(file.originalname)); // save the file with a unique name
         },
     }),

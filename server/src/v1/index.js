@@ -52,8 +52,7 @@ app.use((req, res, next) => {
     res.io = io;
     next();
 });
-console.log(path.join(__dirname, 'uploads'));
-app.use('/uploads', express.static("./uploads"));
+app.use('/media', express.static(process.env.STATIC_FOLDER));
 
 route(app);
 app.use(globalErrorHandler);
