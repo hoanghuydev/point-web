@@ -20,24 +20,39 @@ class AbstractRepository {
         });
     }
 
-    async create(data, options) {
-        return this.model.create(data);
+    async create(data, options = {}) {
+        if (Object.keys(options).length > 0) {
+            const doc = await this.model.create(data, options);
+            return doc.toObject();
+        } else {
+            const doc = await this.model.create(data);
+            return doc.toObject();
+        }
     }
 
     async findById(id, options = {}) {
-        return await this.model.findById(id, options).lean();
+        if (Object.keys(options).length > 0) {
+            return await this.model.findById(id, options).lean();
+        } else {
+            return await this.model.findById(id).lean();
+        }
     }
 
     async findOne(query, options = {}) {
-        return await this.model.findOne(query, options).lean();
+        if (Object.keys(options).length > 0) {
+            return await this.model.findOne(query, options).lean();
+        } else {
+            return await this.model.findOne(query).lean();
+        }
     }
 
     async findAll(query = {}, options = {}) {
-        const { page = 1, limit = 10 } = options;
+        const { page = 1, limit = 10, select = '-__v' } = options;
 
         const totalItems = await this.model.countDocuments(query);
         const data = await this.model
             .find(query)
+            .select(select)
             .skip((page - 1) * limit)
             .limit(limit);
 
@@ -60,7 +75,11 @@ class AbstractRepository {
     }
 
     async delete(id, options = {}) {
-        return await this.model.findByIdAndDelete(id, options);
+        if (Object.keys(options).length > 0) {
+            return await this.model.findByIdAndDelete(id, options);
+        } else {
+            return await this.model.findByIdAndDelete(id);
+        }
     }
 }
 

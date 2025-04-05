@@ -6,26 +6,6 @@ import userRepository from '../repositories/user.repository';
 import mongoose from 'mongoose';
 
 class TaskReviewService {
-    async submitTaskForReview(taskId, user) {
-        const task = await taskRepository.findById(taskId);
-        if (!task) throw new createHttpError.NotFound('Task not found');
-
-        if (user._id.toString() !== task.assignedTo.toString())
-            throw new createHttpError.Forbidden(
-                'You are not authorized to submit this task'
-            );
-
-        if (task.status === TASK_STATUS.SUBMITTED)
-            throw new createHttpError.BadRequest(
-                'Task has been submitted already'
-            );
-
-        task.status = TASK_STATUS.SUBMITTED;
-        await taskRepository.update(taskId, task);
-
-        return task;
-    }
-
     async getTasksForReview(query, user) {
         const page = query.page ? parseInt(query.page, 10) : 1;
         const limit = query.limit ? parseInt(query.limit, 10) : 10;

@@ -18,12 +18,11 @@ import {
   AppstoreOutlined,
   PictureOutlined,
   LogoutOutlined,
-  UserOutlined,
 } from '@ant-design/icons';
 import { ROUTES } from '@/utils/constant';
 import { useSelector } from 'react-redux';
 import { authStateSelector } from '@/redux/selector';
-import { User, UserRole } from '@/models';
+import { UserRole } from '@/models';
 import { useAppDispatch } from '@/redux/hook';
 import { logout } from '@/features/auth/authSlice';
 import UserProfile from './components/UserProfile';
@@ -46,17 +45,8 @@ const Sidebar: React.FC<SidebarProps> = ({
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
-  // const { me } = useSelector(authStateSelector);
-  const me: User = {
-    username: 'Hoang Huy',
-    email: 'huy@gmail.com',
-    role: UserRole.ADMIN,
-    points: 100,
-    verified: true,
-    _id: '123',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  };
+  const { me } = useSelector(authStateSelector);
+
   const [selectedKeys, setSelectedKeys] = useState<string[]>([ROUTES.HOME.url]);
 
   useEffect(() => {

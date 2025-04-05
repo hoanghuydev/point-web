@@ -1,7 +1,6 @@
 import axios from 'axios';
-import { ACCESS_TOKEN_KEY, SERVER_URL, URL_CLIENT } from './utils/constant';
+import { ACCESS_TOKEN_KEY, SERVER_URL } from './utils/constant';
 export const baseURL: string = SERVER_URL + '/api/v1/';
-export const clientURL: string = URL_CLIENT;
 import { jwtDecode } from 'jwt-decode';
 
 export const axiosNoToken = axios.create({

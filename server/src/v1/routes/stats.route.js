@@ -5,7 +5,7 @@ import statsController from '../controllers/stats.controller';
 const statsRouter = express.Router();
 
 statsRouter.get(
-    '/',
+    '/home',
     authMiddleware.hasRole(ROLES.ADMIN),
     statsController.getHomePageStats
 );

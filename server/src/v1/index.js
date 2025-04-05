@@ -8,13 +8,14 @@ import db from './configs/db/mongo.connect.js';
 import { globalErrorHandler } from './middlewares/error.middleware.js';
 import route from './routes/index.route.js';
 import path from 'path';
-
+// Cron Job
+import './cron/index.cron.js';
 dotenv.config();
 db.connet();
 
 const app = express();
 const port = process.env.PORT || 9000;
-
+// Middleware
 app.use(cookieParser());
 app.use(
     cors({
@@ -39,6 +40,7 @@ const server = app.listen(port, function () {
     console.log('Server listening on port ' + port);
 });
 
+// Socket
 const io = new Server(server, {
     allowEIO3: true,
     cors: {
@@ -52,7 +54,12 @@ app.use((req, res, next) => {
     res.io = io;
     next();
 });
+
+// Static
 app.use('/media', express.static(process.env.STATIC_FOLDER));
 
+// Route
 route(app);
+
+// Error Handler
 app.use(globalErrorHandler);

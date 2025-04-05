@@ -2,6 +2,11 @@ server/node_modules/
 client/node_modules/
 client/.vscode/
 
+server/.env*
+client/.env*
+admin/.env*
+
+
 # Gradle
 .gradle/
 build/

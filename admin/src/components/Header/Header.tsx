@@ -15,7 +15,6 @@ import { logout } from '@/features/auth/authSlice';
 import Sidebar from '../SideBar/Sidebar';
 import Breadcrumbs from './components/Breadcrumbs';
 import UserMenu from './components/UserMenu';
-import { User, UserRole } from '@/models';
 const { Header: AntHeader } = Layout;
 const { useToken } = theme;
 
@@ -25,17 +24,7 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ collapsed, toggleCollapsed }) => {
-  // const { me } = useSelector(authStateSelector);
-  const me: User = {
-    username: 'Hoang Huy',
-    email: 'huy@gmail.com',
-    role: UserRole.ADMIN,
-    points: 100,
-    verified: true,
-    _id: '123',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  };
+  const { me } = useSelector(authStateSelector);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { token } = useToken();

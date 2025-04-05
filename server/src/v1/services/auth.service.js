@@ -18,7 +18,8 @@ class AuthService {
             password: hashedPassword,
         };
         const user = await userRepository.create(userData);
-        return user;
+        const { password: _, ...others } = user;
+        return others;
     }
 
     async login({ username, password }) {

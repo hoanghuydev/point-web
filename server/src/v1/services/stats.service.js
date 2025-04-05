@@ -13,7 +13,12 @@ class StatsService {
             const countAdvertisement =
                 await adversitementRepository.countDocuments();
             const countReward = await rewardRepository.countDocuments();
-            return { countUser, countTask, countAdvertisement, countReward };
+            return [
+                { title: 'Người dùng', value: countUser },
+                { title: 'Công việc', value: countTask },
+                { title: 'Thưởng', value: countReward },
+                { title: 'Quảng cáo', value: countAdvertisement },
+            ];
         }
         if (user.role === ROLES.SETTLEMENT_AGENT) {
             const countTask = await taskRepository.countDocuments({
@@ -31,12 +36,12 @@ class StatsService {
                 createdBy: user._id,
                 status: TASK_STATUS.COMPLETED,
             });
-            return {
-                countTask,
-                countTaskPending,
-                countTaskPendingReview,
-                countTaskCompleted,
-            };
+            return [
+                { title: 'Công việc', value: countTask },
+                { title: 'Công việc chờ nhận', value: countTaskPending },
+                { title: 'Công việc chờ duyệt', value: countTaskPendingReview },
+                { title: 'Công việc đã hoàn thành', value: countTaskCompleted },
+            ];
         }
         if (user.role === ROLES.POINT_AGENT) {
             const countReward = await rewardRepository.countDocuments({
@@ -66,7 +71,10 @@ class StatsService {
             const countRewardRedeemed =
                 redeemedStats.length > 0 ? redeemedStats[0].redeemedCount : 0;
 
-            return { countReward, countRewardRedeemed };
+            return [
+                { title: 'Thưởng', value: countReward },
+                { title: 'Thưởng đã đổi', value: countRewardRedeemed },
+            ];
         }
     }
 }
