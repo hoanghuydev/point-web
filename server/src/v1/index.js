@@ -7,9 +7,10 @@ import dotenv from 'dotenv';
 import db from './configs/db/mongo.connect.js';
 import { globalErrorHandler } from './middlewares/error.middleware.js';
 import route from './routes/index.route.js';
-import path from 'path';
-// Cron Job
-import './cron/index.cron.js';
+import cron from './crons/index.cron.js';
+import indexScript from './scripts/index.script.js';
+cron.schedule();
+indexScript.execute();
 dotenv.config();
 db.connet();
 
