@@ -1,7 +1,7 @@
 import { axiosToken } from '@/axios.ts';
 import AbstractResponse from '@models/responses/AbstractResponseModel.ts';
 import { Task, TaskStatus, TaskType } from '@/models';
-import Page from '@models/Page.ts';
+import { Page } from '@models/Page.ts';
 
 class TaskAssignmentService {
   async takeTask(id: string): Promise<Task> {
@@ -25,18 +25,11 @@ class TaskAssignmentService {
     type?: TaskType;
     status?: TaskStatus;
   }): Promise<Page<Task>> {
-    const res = await axiosToken.get<AbstractResponse<Task[]>>(
+    const res = await axiosToken.get<AbstractResponse<Page<Task>>>(
       '/task-assignment',
       { params: { page, limit, sort, type, status } }
     );
-    const data = res.data;
-    return {
-      page,
-      limit,
-      data: data.data,
-      totalItems: data.paging ? data.paging.total_items : 1 ,
-      totalPages: data.paging ? data.paging.total_pages : 1 ,
-    };
+    return res.data.data
   }
 
   async completeTask(id: string): Promise<Task> {

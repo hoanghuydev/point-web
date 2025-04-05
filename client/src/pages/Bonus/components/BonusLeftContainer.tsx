@@ -31,8 +31,8 @@ const BonusLeftContainer = ({
     useEffect(() => {
         rewardService.getAvailableReward(limit, currentPage, searchTerm)
             .then(value => {
-                setRewards(value.data);
-                setTotal(value.paging.total_items)
+                setRewards(value.data.data);
+                setTotal(value.data.paging.total_items)
             });
 
     }, [currentPage, searchTerm]);

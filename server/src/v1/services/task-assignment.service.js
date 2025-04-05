@@ -86,7 +86,6 @@ class TaskAssignmentService {
 
     if (type) query.type = type;
     if (status) query.status = status;
-    console.log(status);
     return await taskRepository.findAll(query, { page, limit, sort });
   }
 

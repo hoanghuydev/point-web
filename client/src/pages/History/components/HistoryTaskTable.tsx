@@ -5,8 +5,8 @@ import { useSelector } from 'react-redux';
 import { authStateSelector } from '@/redux/selector.ts';
 import Button from '@/components/Button.tsx';
 import taskAssignmentService from '@/features/task/taskAssignmentService.ts';
-import { titleMap } from '@/components/SideBar/SideBar.tsx';
 import { statusMap } from '@/components/TaskStatusElements.tsx';
+import { taskTypeMap } from '@/components/TaskTypeElements.tsx';
 
 const { Column } = Table;
 
@@ -31,8 +31,9 @@ const HistoryTaskTable = () => {
     // chưa xử lý error
     taskAssignmentService.getTookTasks({limit, page: currentPage})
       .then(value => {
-        setLimit(value.limit);
-        setTotal(value.totalItems);
+          console.log(value);
+        setLimit(value.paging.items_per_page);
+        setTotal(value.paging.total_items);
         setTasks(value.data);
       })
       .finally(() => setLoading(false));
@@ -96,7 +97,7 @@ const HistoryTaskTable = () => {
         <Column<Task> dataIndex="points" title={<TableHeader text="Điểm thưởng" />} render={(text) => (<div>
           <span className="font-bold">{text}</span>
         </div>)} />
-        <Column<Task> dataIndex="type" title={<TableHeader text="Loại" />} render={(value: TaskType) => titleMap[value]} />
+        <Column<Task> dataIndex="type" title={<TableHeader text="Loại" />} render={(value: TaskType) => taskTypeMap[value]} />
         <Column<Task> dataIndex="status" title={<TableHeader text="Trạng thái" />} render={(value: TaskStatus) => statusMap[value]} />
         <Column<Task> title=""
                       render={(_, task) => <div className="flex justify-center gap-5"><Action task={task} /></div>} />

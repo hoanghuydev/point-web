@@ -1,16 +1,16 @@
-import Page from '@models/Page.ts';
 import { Task } from '@/models';
 import { axiosToken } from '@/axios.ts';
 import AbstractResponse from '@models/responses/AbstractResponseModel.ts';
+import { Page } from '@models/Page.ts';
 
 class TaskService {
   async findTasks(
     limit: number,
     page: number,
     assigned: boolean
-  ): Promise<AbstractResponse<Task[]> & { paging: Page }> {
+  ): Promise<AbstractResponse<Page<Task>>> {
     const res = await axiosToken.get<
-      AbstractResponse<Task[]> & { paging: Page }
+      AbstractResponse<Page<Task>>
     >('/task', {
       params: {
         page,

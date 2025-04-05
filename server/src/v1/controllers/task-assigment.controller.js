@@ -56,7 +56,7 @@ class TaskAssigmentController{
             return res.status(200).json({
                 err: 0,
                 mes: 'Assigned tasks retrieved successfully',
-                ...rs
+                data: rs
             });
         } catch (error) {
             next(error);

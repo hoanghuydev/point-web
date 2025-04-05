@@ -29,7 +29,7 @@ class RewardController {
             return res.status(200).json({
                 err: 0,
                 mes: 'Rewards fetched successfully',
-                ...rewards,
+                data: rewards,
             });
         } catch (error) {
             next(error);
