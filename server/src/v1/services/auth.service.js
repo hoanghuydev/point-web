@@ -5,12 +5,6 @@ import userRepository from '../repositories/user.repository';
 
 class AuthService {
     async register({ username, password, fullname, email, phoneNumber }) {
-        if (!username || !password) {
-            throw createHttpError.BadRequest(
-                'Username and password are required'
-            );
-        }
-
         const hasUser = await userRepository.findOne({ username });
         if (hasUser)
             throw createHttpError.BadRequest('Username has been used already');
@@ -23,7 +17,6 @@ class AuthService {
             phone: phoneNumber,
             password: hashedPassword,
         };
-
         const user = await userRepository.create(userData);
         return user;
     }

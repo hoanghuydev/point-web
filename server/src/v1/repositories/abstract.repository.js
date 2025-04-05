@@ -4,11 +4,24 @@ class AbstractRepository {
             throw new Error('Model is required');
         }
         this.model = model;
+
+        return new Proxy(this, {
+            get: function (target, prop) {
+                if (prop in target && typeof target[prop] === 'function') {
+                    return target[prop];
+                }
+                if (typeof target.model[prop] === 'function') {
+                    return async function (...args) {
+                        return await target.model[prop](...args);
+                    };
+                }
+                return target.model[prop];
+            },
+        });
     }
 
     async create(data, options = {}) {
-        console.log(data);
-        return this.model.create(data, options);
+        return await this.model.create(data, options);
     }
 
     async findById(id, options = {}) {
@@ -20,12 +33,11 @@ class AbstractRepository {
     }
 
     async findAll(query = {}, options = {}) {
-        const { page = 1, limit = 10, select = '-__v' } = options;
+        const { page = 1, limit = 10 } = options;
 
         const totalItems = await this.model.countDocuments(query);
         const data = await this.model
             .find(query)
-            .select(select)
             .skip((page - 1) * limit)
             .limit(limit);
 

@@ -33,7 +33,7 @@ class TaskController {
             return res.status(200).json({
                 err: 0,
                 mes: 'Tasks retrieved successfully',
-                ...tasks,
+                data: tasks,
             });
         } catch (error) {
             next(error);
