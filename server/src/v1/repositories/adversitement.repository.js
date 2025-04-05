@@ -1,10 +1,10 @@
 import advertisement from '../models/advertisement';
 import AbstractRepository from './abstract.repository';
 
-class AdversitementRepository extends AbstractRepository {
+class AdvertisementRepository extends AbstractRepository {
     constructor() {
         super(advertisement);
     }
 }
 
-export default new AdversitementRepository();
+export default new AdvertisementRepository();

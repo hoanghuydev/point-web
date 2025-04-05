@@ -47,12 +47,13 @@ class AbstractRepository {
     }
 
     async findAll(query = {}, options = {}) {
-        const { page = 1, limit = 10, select = '-__v' } = options;
+        const { page = 1, limit = 10, select = '-__v', sort ={_id: -1} } = options;
 
         const totalItems = await this.model.countDocuments(query);
         const data = await this.model
             .find(query)
             .select(select)
+            .sort(sort)
             .skip((page - 1) * limit)
             .limit(limit);
 
