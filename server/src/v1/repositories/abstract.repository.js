@@ -20,8 +20,8 @@ class AbstractRepository {
         });
     }
 
-    async create(data, options = {}) {
-        return await this.model.create(data, options);
+    async create(data, options) {
+        return this.model.create(data);
     }
 
     async findById(id, options = {}) {
