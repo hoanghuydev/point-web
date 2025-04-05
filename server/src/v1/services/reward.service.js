@@ -11,7 +11,7 @@ class RewardService {
             //     fileName,
             //     'rewards'
             // );
-            data.imageUrl = `http://localhost:9000/uploads/${file.filename}`;
+            data.imageUrl = `${process.env.MEDIA_HOST}/media/${file.filename}`;
             data.imageId = file.filename
         }
         return await rewardRepository.create(data);
@@ -22,6 +22,10 @@ class RewardService {
         if (options.keyword)
             query.$text = {$search: options.keyword}
         return await rewardRepository.findPage( query, options);
+    }
+
+    async getRewardById(id) {
+        return await rewardRepository.findById(id);
     }
 
     async delete(id) {

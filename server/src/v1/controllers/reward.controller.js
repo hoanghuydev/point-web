@@ -36,6 +36,25 @@ class RewardController {
         }
     }
 
+    async getRewardById(req, res, next) {
+        try {
+            const reward = await rewardService.getRewardById(req.params.id);
+            if (!reward) {
+                return res.status(404).json({
+                    err: 1,
+                    mes: 'Reward not found',
+                });
+            }
+            return res.status(200).json({
+                err: 0,
+                mes: 'Reward fetched successfully',
+                data: reward,
+            });
+        } catch (error) {
+            next(error);
+        }
+    }
+
     async updateReward(req, res, next) {
         await validateSchema(updateRewardSchema, req.body);
         try {

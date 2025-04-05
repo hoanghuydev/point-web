@@ -7,7 +7,6 @@ class AbstractRepository {
     }
 
     async create(data, options = {}) {
-        console.log(`data create: ${JSON.stringify(data)}`);
         return this.model.create(data, options);
     }
 
@@ -20,11 +19,12 @@ class AbstractRepository {
     }
 
     async findAll(query = {}, options = {}) {
-        const { page = 1, limit = 10 } = options;
+        const { page = 1, limit = 10, select = '-__v' } = options;
 
         const totalItems = await this.model.countDocuments(query);
         const data = await this.model
             .find(query)
+            .select(select)
             .skip((page - 1) * limit)
             .limit(limit);
 

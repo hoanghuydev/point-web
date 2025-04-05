@@ -1,12 +1,12 @@
 import multer from 'multer';
 import path from 'path';
 
-const allowedImageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+const allowedImageTypes = process.env.ALLOWED_IMAGE_TYPES.split(",");
 
 export const upload = multer({
     storage: multer.diskStorage({
         destination: function(req, file, cb) {
-            cb(null, './uploads');
+            cb(null, process.env.STTIC);
         },
         filename: function(req, file, cb) {
             cb(null, Date.now() + path.extname(file.originalname)); // save the file with a unique name

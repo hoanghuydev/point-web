@@ -7,8 +7,6 @@ import uploadImageMiddleware, { upload } from '../middlewares/uploadImage.middle
 
 const rewardRouter = express.Router();
 
-
-
 // Create a new reward (Admin, Point agent)
 rewardRouter.post(
     '/',
@@ -17,18 +15,33 @@ rewardRouter.post(
     rewardController.createReward,
 );
 
+// Update a reward (Admin, Point agent)
 rewardRouter.put(
-    '/',
+    '/:id',
     upload.single('image'),
     authMiddleware.hasRole(ROLES.ADMIN, ROLES.POINT_AGENT),
     rewardController.updateReward,
 );
 
+// Get available rewards
 rewardRouter.get(
     '/available',
     authMiddleware.optionalOrigin,
     rewardController.getAvailableRewards,
 );
 
+// Delete a reward (Admin, Point agent)
+rewardRouter.delete(
+    '/:id',
+    authMiddleware.hasRole(ROLES.ADMIN, ROLES.POINT_AGENT),
+    rewardController.deleteReward,
+);
+
+// Get reward by ID
+rewardRouter.get(
+    '/:id',
+    authMiddleware.optionalOrigin,
+    rewardController.getRewardById,
+);
 
 export default rewardRouter;

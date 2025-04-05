@@ -24,7 +24,7 @@ class GoogleDriveStorage {
                 requestBody: {
                     name: fileName,
                     parents: [
-                        "1oHub__aqZKS4lPiEtM079vDKWw_M36JJ"
+                        folderId
                     ],
                 },
                 fields: 'id',

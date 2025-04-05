@@ -1,5 +1,4 @@
 import taskRepository from '../repositories/task.repository';
-import userRepository from '../repositories/user.repository';
 import createHttpError from 'http-errors';
 import ROLES from '../configs/constant/role.constant';
 import { TASK_TYPE } from '../configs/constant/task.constant';
@@ -8,8 +7,8 @@ class TaskService {
     async createTask(taskData, user) {
         // Add createdBy to taskData
         taskData.createdBy = user._id;
-        const newTask = await taskRepository.create(taskData);
-        return newTask;
+
+        return await taskRepository.create(taskData);
     }
 
     async getAllTasks(query, user) {
@@ -57,8 +56,7 @@ class TaskService {
             );
         }
 
-        const updatedTask = await taskRepository.update(taskId, updateData);
-        return updatedTask;
+        return await taskRepository.update(taskId, updateData);
     }
 
     async deleteTask(taskId, user) {
