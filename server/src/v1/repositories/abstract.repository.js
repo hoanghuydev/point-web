@@ -39,11 +39,25 @@ class AbstractRepository {
     }
 
     async findOne(query, options = {}) {
-        if (Object.keys(options).length > 0) {
-            return await this.model.findOne(query, options).lean();
-        } else {
-            return await this.model.findOne(query).lean();
+        const { populate, ...restOptions } = options;
+
+        let queryBuilder = this.model.findOne(query);
+
+        if (populate) {
+            if (Array.isArray(populate)) {
+                populate.forEach(
+                    (field) => (queryBuilder = queryBuilder.populate(field))
+                );
+            } else {
+                queryBuilder = queryBuilder.populate(populate);
+            }
         }
+
+        if (Object.keys(restOptions).length > 0) {
+            queryBuilder = queryBuilder.select(restOptions.select);
+        }
+
+        return await queryBuilder.lean();
     }
 
     async findAll(query = {}, options = {}) {
