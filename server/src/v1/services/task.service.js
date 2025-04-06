@@ -65,6 +65,10 @@ class TaskService {
             throw createHttpError.NotFound('Task not found');
         }
 
+        if (task.status === TASK_STATUS.COMPLETED) {
+            throw createHttpError.BadRequest('Task already completed');
+        }
+
         if (
             user.role === ROLES.SETTLEMENT_AGENT &&
             task.createdBy.toString() !== user._id.toString()

@@ -23,8 +23,8 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({ children }) => {
       <Sidebar collapsed={collapsed} />
       <Layout>
         <Header collapsed={collapsed} toggleCollapsed={toggleCollapsed} />
-        <Content className="p-6 bg-gray-50">
-          <div className="bg-white p-6 rounded-lg min-h-[calc(100vh-180px)] shadow-sm">
+        <Content className="p-1 sm:p-4 bg-gray-50">
+          <div className="bg-white p-2 sm:p-4 rounded-lg min-h-[calc(100vh-180px)] shadow-sm">
             {children}
           </div>
           <FloatButton.Group shape="circle" style={{ right: 24 }}>

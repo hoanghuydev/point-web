@@ -1,10 +1,10 @@
 import React from 'react';
-import { Table, Space, Button, Pagination, Popconfirm, Tag } from 'antd';
-import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { Table, Tooltip, Pagination, Tag } from 'antd';
 import { Task, TaskType, TaskStatus } from '@/models';
 import moment from 'moment';
 import TaskTypeTag from '@/components/TaskTypeTag/TaskTypeTag';
 import TaskStatusTag from '@/components/TaskStatusTag/TaskStatusTag';
+import TaskAction from '../TaskAction/TaskAction';
 
 interface TaskTableProps {
   tasks: Task[];
@@ -18,6 +18,9 @@ interface TaskTableProps {
   onPageChange: (page: number, pageSize: number) => void;
   onEditTask: (task: Task) => void;
   onDeleteTask: (taskId: string) => void;
+  onApproveTask: (taskId: string) => void;
+  onRejectTask: (taskId: string) => void;
+  onViewUser: (userId: string) => void;
 }
 
 const TaskTable: React.FC<TaskTableProps> = ({
@@ -27,6 +30,9 @@ const TaskTable: React.FC<TaskTableProps> = ({
   onPageChange,
   onEditTask,
   onDeleteTask,
+  onApproveTask,
+  onRejectTask,
+  onViewUser,
 }) => {
   const columns = [
     {
@@ -34,6 +40,11 @@ const TaskTable: React.FC<TaskTableProps> = ({
       dataIndex: 'title',
       key: 'title',
       ellipsis: true,
+      render: (title: string) => (
+        <Tooltip title={title}>
+          <span>{title}</span>
+        </Tooltip>
+      ),
     },
     {
       title: 'Loại công việc',
@@ -58,10 +69,17 @@ const TaskTable: React.FC<TaskTableProps> = ({
       dataIndex: 'assignedTo',
       key: 'assignedTo',
       render: (assignedTo: any) => {
-        if (!assignedTo) return <Tag color="default">Unassigned</Tag>;
+        if (!assignedTo) return <Tag color="default">Chưa có người nhận</Tag>;
         return (
-          assignedTo.fullName ||
-          (typeof assignedTo === 'string' ? assignedTo : 'N/A')
+          assignedTo.fullName && (
+            <Tag
+              color="gold"
+              className="hover:cursor-pointer"
+              onClick={() => onViewUser(assignedTo._id)}
+            >
+              <span>{assignedTo.fullName}</span>
+            </Tag>
+          )
         );
       },
     },
@@ -81,22 +99,15 @@ const TaskTable: React.FC<TaskTableProps> = ({
     {
       title: 'Thao tác',
       key: 'actions',
+      width: 180,
       render: (_: any, record: Task) => (
-        <Space size="middle">
-          <Button
-            type="primary"
-            icon={<EditOutlined />}
-            onClick={() => onEditTask(record)}
-          />
-          <Popconfirm
-            title="Bạn có chắc chắn muốn xóa công việc này?"
-            onConfirm={() => onDeleteTask(record._id)}
-            okText="Có"
-            cancelText="Không"
-          >
-            <Button type="primary" danger icon={<DeleteOutlined />} />
-          </Popconfirm>
-        </Space>
+        <TaskAction
+          task={record}
+          onEditTask={onEditTask}
+          onDeleteTask={onDeleteTask}
+          onApproveTask={onApproveTask}
+          onRejectTask={onRejectTask}
+        />
       ),
     },
   ];
@@ -108,7 +119,7 @@ const TaskTable: React.FC<TaskTableProps> = ({
         dataSource={tasks.map((task) => ({ ...task, key: task._id }))}
         pagination={false}
         loading={loading}
-        scroll={{ x: 1100 }}
+        scroll={{ x: 1200 }}
       />
       <div className="flex justify-end mt-4">
         <Pagination

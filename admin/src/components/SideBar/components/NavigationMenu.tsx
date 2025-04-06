@@ -56,30 +56,17 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({
     // Add task management menu for settle agent
     if (me?.role === UserRole.SETTLEMENT_AGENT || me?.role === UserRole.ADMIN) {
       items.push({
-        key: 'task-management',
+        key: ROUTES.TASKS.url,
         icon: <ProfileOutlined />,
         label: ROUTES.TASKS.name,
-        children: [
-          {
-            key: 'task-list',
-            icon: <OrderedListOutlined />,
-            label: 'Danh sách công việc',
-            onClick: () => handleMenuItemClick(ROUTES.TASKS.url),
-          },
-          {
-            key: 'task-review',
-            icon: <CheckCircleOutlined />,
-            label: ROUTES.TASK_REVIEW.name,
-            onClick: () => handleMenuItemClick(ROUTES.TASK_REVIEW.url),
-          },
-        ],
+        onClick: () => handleMenuItemClick(ROUTES.TASKS.url),
       });
     }
 
     // Add reward management menu for point agent
-    if (me?.role === 'POINT_AGENT' || me?.role === 'ADMIN') {
+    if (me?.role === UserRole.POINT_AGENT || me?.role === UserRole.ADMIN) {
       items.push({
-        key: 'reward-management',
+        key: ROUTES.REWARDS.url,
         icon: <GiftOutlined />,
         label: ROUTES.REWARDS.name,
         onClick: () => handleMenuItemClick(ROUTES.REWARDS.url),
@@ -90,13 +77,13 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({
     if (me?.role === UserRole.ADMIN) {
       items.push(
         {
-          key: 'users',
+          key: ROUTES.USERS.url,
           icon: <TeamOutlined />,
           label: ROUTES.USERS.name,
           onClick: () => handleMenuItemClick(ROUTES.USERS.url),
         },
         {
-          key: 'settings',
+          key: ROUTES.SETTINGS.url,
           icon: <SettingOutlined />,
           label: ROUTES.SETTINGS.name,
           onClick: () => handleMenuItemClick(ROUTES.SETTINGS.url),

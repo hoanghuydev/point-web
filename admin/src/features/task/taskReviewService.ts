@@ -12,6 +12,18 @@ const TaskReviewService = {
     );
     return res.data;
   },
+  async approveTask(taskId: string) {
+    const res = await axiosToken.post<AbstractResponse<undefined>>(
+      `${routePath}/${taskId}/approve`
+    );
+    return res.data;
+  },
+  async rejectTask(taskId: string) {
+    const res = await axiosToken.post<AbstractResponse<undefined>>(
+      `${routePath}/${taskId}/reject`
+    );
+    return res.data;
+  },
 };
 
 export default TaskReviewService;

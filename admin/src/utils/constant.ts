@@ -2,7 +2,6 @@ export const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 interface RouteProps {
   name: string;
   url: string;
-  parent?: RouteProps;
 }
 export const ROUTES: Record<string, RouteProps> = Object.freeze({
   HOME: {
@@ -37,10 +36,6 @@ export const ROUTES: Record<string, RouteProps> = Object.freeze({
     name: 'Chi tiết công việc',
     url: '/quan-ly-cong-viec/:id',
   },
-  TASK_REVIEW: {
-    name: 'Duyệt công việc',
-    url: '/duyet-cong-viec',
-  },
   REWARDS: {
     name: 'Quản lý thưởng',
     url: '/quan-ly-thuong',
@@ -65,11 +60,10 @@ export const ROUTES: Record<string, RouteProps> = Object.freeze({
     name: 'Quên mật khẩu',
     url: '/quen-mat-khau',
   },
+  LOGOUT: {
+    name: 'Đăng xuất',
+    url: '/dang-xuat',
+  },
 });
-
-ROUTES.TASK_DETAIL.parent = ROUTES.TASKS;
-ROUTES.TASK_REVIEW.parent = ROUTES.TASKS;
-ROUTES.REWARD_DETAIL.parent = ROUTES.REWARDS;
-ROUTES.ADSVERMENT_DETAIL.parent = ROUTES.ADSVERMENT;
 
 export const ACCESS_TOKEN_KEY = 'accessToken';

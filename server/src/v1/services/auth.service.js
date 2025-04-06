@@ -31,8 +31,9 @@ class AuthService {
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch)
             throw createHttpError.Unauthorized('Invalid username or password');
-        user.lastLogin = new Date();
-        await userRepository.update(user.id, user);
+        await userRepository.update(user.id, {
+            lastLogin: new Date(),
+        });
         const { password: _, ...others } = user;
         const accessToken = await tokenService.generateAccessToken(user);
         const refreshToken = await tokenService.generateRefreshToken(user);

@@ -5,11 +5,13 @@ import TaskTable from './components/TaskTable/TaskTable';
 import TaskFormModal from './components/TaskFormModal/TaskFormModal';
 import TaskFilter from './components/TaskFilter/TaskFilter';
 import TaskService from '@/features/task/taskService';
-import { Task as TaskModel } from '@/models';
+import { Task as TaskModel, User as UserModel } from '@/models';
 import { UserRole } from '@/models/enums';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { authStateSelector } from '@/redux/selector';
+import TaskReviewService from '@/features/task/taskReviewService';
+import UserModal from '@/components/UserModal/UserModal';
 const Task: React.FC = () => {
   const [state, setState] = useState({
     tasks: [] as TaskModel[],
@@ -24,6 +26,9 @@ const Task: React.FC = () => {
     modalLoading: false,
     selectedTask: null as TaskModel | null,
     filterCriteria: {} as any,
+    userModalVisible: false,
+    userModalLoading: false,
+    selectedUserId: null as string | null,
   });
 
   const { me } = useSelector(authStateSelector);
@@ -104,6 +109,36 @@ const Task: React.FC = () => {
     }
   };
 
+  const handleApproveTask = async (taskId: string) => {
+    try {
+      const response = await TaskReviewService.approveTask(taskId);
+      if (response.err === 0) {
+        toast.success('Task approved successfully');
+        fetchTasks(state.paging.current_page, state.paging.items_per_page);
+      } else {
+        toast.error(response.mes || 'Failed to approve task');
+      }
+    } catch (error) {
+      console.error('Error approving task:', error);
+      toast.error('Failed to approve task');
+    }
+  };
+
+  const handleRejectTask = async (taskId: string) => {
+    try {
+      const response = await TaskReviewService.rejectTask(taskId);
+      if (response.err === 0) {
+        toast.success('Task rejected successfully');
+        fetchTasks(state.paging.current_page, state.paging.items_per_page);
+      } else {
+        toast.error(response.mes || 'Failed to reject task');
+      }
+    } catch (error) {
+      console.error('Error rejecting task:', error);
+      toast.error('Failed to reject task');
+    }
+  };
+
   const handleModalCancel = () => {
     setState((prev) => ({ ...prev, modalVisible: false }));
   };
@@ -139,8 +174,16 @@ const Task: React.FC = () => {
     }
   };
 
+  const handleViewUser = (userId: string) => {
+    setState((prev) => ({
+      ...prev,
+      userModalVisible: true,
+      selectedUserId: userId,
+    }));
+  };
+
   return (
-    <div className="p-6">
+    <div className="p-0 sm:p-4">
       <div className="flex justify-between items-center mb-4">
         <h1 className="text-2xl font-bold">Quản lý công việc</h1>
         <Button
@@ -165,6 +208,9 @@ const Task: React.FC = () => {
         onPageChange={handlePageChange}
         onEditTask={handleEditTask}
         onDeleteTask={handleDeleteTask}
+        onApproveTask={handleApproveTask}
+        onRejectTask={handleRejectTask}
+        onViewUser={handleViewUser}
       />
 
       <TaskFormModal
@@ -173,6 +219,14 @@ const Task: React.FC = () => {
         onSubmit={handleModalSubmit}
         task={state.selectedTask}
         loading={state.modalLoading}
+      />
+
+      <UserModal
+        userId={state.selectedUserId || ''}
+        open={state.userModalVisible}
+        onClose={() =>
+          setState((prev) => ({ ...prev, userModalVisible: false }))
+        }
       />
     </div>
   );

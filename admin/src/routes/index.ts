@@ -77,11 +77,6 @@ export const settlementRoutes: RouteType[] = [
     element: TaskDetail,
     layout: DefaultLayout,
   },
-  {
-    path: ROUTES.TASK_REVIEW.url,
-    element: TaskReview,
-    layout: DefaultLayout,
-  },
 ];
 export const pointAgentRoutes: RouteType[] = [
   {

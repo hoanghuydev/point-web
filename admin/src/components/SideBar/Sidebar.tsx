@@ -40,25 +40,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       return;
     }
 
-    const currentPath = pathSnippets[0];
-
-    // For task related pages
-    if (currentPath === 'tasks') {
-      if (pathSnippets.length > 1) {
-        if (pathSnippets[1] === 'review') {
-          setSelectedKeys(['task-review']);
-          setOpenKeys(['task-management']);
-        } else {
-          setSelectedKeys(['task-list']);
-          setOpenKeys(['task-management']);
-        }
-      } else {
-        setSelectedKeys(['task-list']);
-        setOpenKeys(['task-management']);
-      }
-    } else {
-      setSelectedKeys([currentPath]);
-    }
+    setSelectedKeys(['/' + pathSnippets[0]]);
   }, [location.pathname]);
 
   const handleOpenChange = (keys: string[]) => {
@@ -66,7 +48,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const sidebarContent = (
-    <>
+    <div className="flex flex-col h-full">
       <Logo collapsed={collapsed} isMobile={isMobile} />
 
       {isMobile && <UserProfile user={me} isMobile={true} onClose={onClose} />}
@@ -87,7 +69,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           onClose={onClose}
         />
       )}
-    </>
+    </div>
   );
 
   if (isMobile) {

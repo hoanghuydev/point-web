@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Modal, Form, Input, Select, InputNumber, Button } from 'antd';
 import { Task } from '@/models';
 import { TaskStatus, TaskType, UserRole } from '@/models/enums';
-import UserSelect from '../UserSelect/UserSelect';
+import UserSelect from '../../../../components/UserSelect/UserSelect';
 import TaskStatusTag from '@/components/TaskStatusTag/TaskStatusTag';
 import TaskTypeTag from '@/components/TaskTypeTag/TaskTypeTag';
 const { Option } = Select;

@@ -41,14 +41,14 @@ const UserProfileDropdown: React.FC<UserProfileDropdownProps> = ({
 
   const items = [
     {
-      key: 'profile',
-      label: 'Hồ sơ',
+      key: ROUTES.PROFILE.url,
+      label: ROUTES.PROFILE.name,
       icon: <UserOutlined />,
-      onClick: () => navigate('/profile'),
+      onClick: () => navigate(ROUTES.PROFILE.url),
     },
     {
-      key: 'logout',
-      label: 'Đăng xuất',
+      key: ROUTES.LOGOUT.url,
+      label: ROUTES.LOGOUT.name,
       icon: <LogoutOutlined />,
       onClick: () => handleMenuClick('logout'),
     },
