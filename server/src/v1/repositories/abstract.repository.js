@@ -61,15 +61,33 @@ class AbstractRepository {
     }
 
     async findAll(query = {}, options = {}) {
-        const { page = 1, limit = 10, select = '-__v', sort ={_id: -1} } = options;
+        const {
+            page = 1,
+            limit = 10,
+            select = '-__v',
+            sort = { _id: -1 },
+            populate,
+        } = options;
 
         const totalItems = await this.model.countDocuments(query);
-        const data = await this.model
+        let queryBuilder = this.model
             .find(query)
             .select(select)
             .sort(sort)
             .skip((page - 1) * limit)
             .limit(limit);
+
+        if (populate) {
+            if (Array.isArray(populate)) {
+                populate.forEach((field) => {
+                    queryBuilder = queryBuilder.populate(field);
+                });
+            } else {
+                queryBuilder = queryBuilder.populate(populate);
+            }
+        }
+
+        const data = await queryBuilder.exec();
 
         return {
             data,

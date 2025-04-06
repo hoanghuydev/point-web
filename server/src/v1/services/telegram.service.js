@@ -216,7 +216,7 @@ class TelegramService {
             return {
                 success: true,
                 chatIds: validChatIds,
-                message,
+                message: 'We received your request, we will contact you soon',
             };
         } catch (error) {
             console.error('Send admin notification error:', error);

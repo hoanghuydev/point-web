@@ -8,7 +8,7 @@ import {
     updateTaskSchema,
 } from '../validators/task.validate';
 import { pageSchema } from '../validators/page.validate';
-
+import { taskQuerySchema } from '../validators/task.validate';
 class TaskController {
     async createTask(req, res, next) {
         try {
@@ -26,9 +26,8 @@ class TaskController {
 
     async getAllTasks(req, res, next) {
         try {
-            await validateSchema(statusTaskSchema, req.query);
-            await validateSchema(typeTaskSchema, req.query);
             await validateSchema(pageSchema, req.query);
+            await validateSchema(taskQuerySchema, req.query);
             const tasks = await taskService.getAllTasks(req.query, req.user);
             return res.status(200).json({
                 err: 0,
@@ -42,9 +41,8 @@ class TaskController {
 
     async getMyTasks(req, res, next) {
         try {
-            await validateSchema(statusTaskSchema, req.query);
-            await validateSchema(typeTaskSchema, req.query);
             await validateSchema(pageSchema, req.query);
+            await validateSchema(taskQuerySchema, req.query);
             req.query.createdBy = req.user._id;
             const tasks = await taskService.getAllTasks(req.query, req.user);
             return res.status(200).json({

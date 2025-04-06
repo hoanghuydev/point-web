@@ -4,20 +4,30 @@ import { TASK_STATUS } from '../configs/constant/task.constant';
 import ROLES from '../configs/constant/role.constant';
 import userRepository from '../repositories/user.repository';
 import mongoose from 'mongoose';
+import { populateFieldsTask } from '../configs/orm/mongoose.config';
 
 class TaskReviewService {
     async getTasksForReview(query, user) {
         const page = query.page ? parseInt(query.page, 10) : 1;
         const limit = query.limit ? parseInt(query.limit, 10) : 10;
+
+        // filter
         const filter = {
             status: TASK_STATUS.SUBMITTED,
         };
         if (user.role == ROLES.SETTLEMENT_AGENT) filter.createdBy = user._id;
         if (query.createdBy && user.role == ROLES.ADMIN)
-            filter.createdBy = query.createdBy;
+            filter.createdBy = { $in: query.createdBy };
+        if (query.assignedTo && user.role == ROLES.ADMIN)
+            filter.assignedTo = { $in: query.assignedTo };
+        if (query.type) filter.type = { $in: query.type };
+        if (query.points) filter.points = { $gte: query.points };
+        if (query.status) filter.status = { $in: query.status };
+
         const tasks = await taskRepository.findAll(filter, {
             page,
             limit,
+            populate: populateFieldsTask,
         });
         return tasks;
     }

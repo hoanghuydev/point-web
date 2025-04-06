@@ -1,170 +1,181 @@
 import React, { useEffect, useState } from 'react';
-import { Card, Button, Spin } from 'antd';
-import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';
-import { useSelector } from 'react-redux';
-import { authStateSelector } from '@/redux/selector';
-import { UserRole } from '@/models/enums';
-import TaskService from '@/features/task/taskService';
-import { Task } from '@/models';
+import { Button } from 'antd';
+import { PlusOutlined } from '@ant-design/icons';
 import TaskTable from './components/TaskTable/TaskTable';
 import TaskFormModal from './components/TaskFormModal/TaskFormModal';
+import TaskFilter from './components/TaskFilter/TaskFilter';
+import TaskService from '@/features/task/taskService';
+import { Task as TaskModel } from '@/models';
+import { UserRole } from '@/models/enums';
+import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
-
-const TaskPage: React.FC = () => {
-  const { me } = useSelector(authStateSelector);
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [paging, setPaging] = useState({
-    current_page: 1,
-    total_items: 0,
-    total_pages: 1,
-    items_per_page: 10,
+import { authStateSelector } from '@/redux/selector';
+const Task: React.FC = () => {
+  const [state, setState] = useState({
+    tasks: [] as TaskModel[],
+    paging: {
+      current_page: 1,
+      total_items: 0,
+      total_pages: 0,
+      items_per_page: 10,
+    },
+    loading: false,
+    modalVisible: false,
+    modalLoading: false,
+    selectedTask: null as TaskModel | null,
+    filterCriteria: {} as any,
   });
-  const [loading, setLoading] = useState(false);
-  const [modalVisible, setModalVisible] = useState(false);
-  const [selectedTask, setSelectedTask] = useState<Task | null>(null);
-  const [formLoading, setFormLoading] = useState(false);
+
+  const { me } = useSelector(authStateSelector);
   const isAdmin = me?.role === UserRole.ADMIN;
 
-  const fetchTasks = async (page = 1, limit = 10) => {
-    setLoading(true);
+  const fetchTasks = async (
+    page = 1,
+    limit = 10,
+    filters = state.filterCriteria
+  ) => {
+    setState((prev) => ({ ...prev, loading: true }));
     try {
-      let response;
-      if (isAdmin) {
-        response = await TaskService.findTasks(limit, page, false);
-      } else {
-        response = await TaskService.findMyTasks(limit, page);
-      }
-
+      const response = await TaskService.findTasks(limit, page, filters);
       if (response.err === 0) {
-        setTasks(response.data.data);
-        setPaging(response.data.paging);
+        setState((prev) => ({
+          ...prev,
+          tasks: response.data.data,
+          paging: {
+            current_page: response.data.paging.current_page,
+            total_items: response.data.paging.total_items,
+            total_pages: response.data.paging.total_pages,
+            items_per_page: response.data.paging.items_per_page,
+          },
+        }));
       } else {
-        toast.error(response.mes || 'Không thể tải danh sách công việc');
+        toast.error(response.mes || 'Failed to fetch tasks');
       }
     } catch (error) {
       console.error('Error fetching tasks:', error);
-      toast.error('Đã xảy ra lỗi khi tải danh sách công việc');
+      toast.error('Failed to fetch tasks');
     } finally {
-      setLoading(false);
+      setState((prev) => ({ ...prev, loading: false }));
     }
   };
 
   useEffect(() => {
     fetchTasks();
-  }, [isAdmin]);
+  }, []);
 
   const handlePageChange = (page: number, pageSize: number) => {
     fetchTasks(page, pageSize);
   };
 
-  const handleOpenCreateModal = () => {
-    setSelectedTask(null);
-    setModalVisible(true);
+  const handleFilter = (values: any) => {
+    const filters = { ...values };
+    setState((prev) => ({ ...prev, filterCriteria: filters }));
+    fetchTasks(1, state.paging.items_per_page, filters);
   };
 
-  const handleOpenEditModal = (task: Task) => {
-    setSelectedTask(task);
-    setModalVisible(true);
+  const handleCreateTask = () => {
+    setState((prev) => ({
+      ...prev,
+      modalVisible: true,
+      selectedTask: null,
+    }));
+  };
+
+  const handleEditTask = (task: TaskModel) => {
+    setState((prev) => ({
+      ...prev,
+      modalVisible: true,
+      selectedTask: task,
+    }));
   };
 
   const handleDeleteTask = async (taskId: string) => {
-    setLoading(true);
     try {
       const response = await TaskService.deleteTask(taskId);
       if (response.err === 0) {
-        toast.success('Xóa công việc thành công');
-        fetchTasks(paging.current_page, paging.items_per_page);
+        toast.success('Task deleted successfully');
+        fetchTasks(state.paging.current_page, state.paging.items_per_page);
       } else {
-        toast.error(response.mes || 'Không thể xóa công việc');
+        toast.error(response.mes || 'Failed to delete task');
       }
     } catch (error) {
       console.error('Error deleting task:', error);
-      toast.error('Đã xảy ra lỗi khi xóa công việc');
-    } finally {
-      setLoading(false);
+      toast.error('Failed to delete task');
     }
   };
 
-  const handleSubmitTask = async (values: Partial<Task>) => {
-    setFormLoading(true);
+  const handleModalCancel = () => {
+    setState((prev) => ({ ...prev, modalVisible: false }));
+  };
+
+  const handleModalSubmit = async (values: Partial<TaskModel>) => {
+    setState((prev) => ({ ...prev, modalLoading: true }));
     try {
       let response;
-      if (selectedTask) {
-        response = await TaskService.updateTask(selectedTask._id, values);
-        if (response.err == 0) {
-          toast.success('Cập nhật công việc thành công');
-          setModalVisible(false);
-          fetchTasks(paging.current_page, paging.items_per_page);
-        } else {
-          toast.error(response.mes || 'Không thể cập nhật công việc');
-        }
+      if (state.selectedTask) {
+        // Update existing task
+        response = await TaskService.updateTask(state.selectedTask._id, values);
       } else {
+        // Create new task
         response = await TaskService.createTask(values);
-        if (response.err === 0) {
-          toast.success('Tạo công việc thành công');
-          setModalVisible(false);
-          fetchTasks(paging.current_page, paging.items_per_page);
-        } else {
-          toast.error(response.mes || 'Không thể tạo công việc mới');
-        }
+      }
+
+      if (response.err === 0) {
+        toast.success(
+          state.selectedTask
+            ? 'Task updated successfully'
+            : 'Task created successfully'
+        );
+        setState((prev) => ({ ...prev, modalVisible: false }));
+        fetchTasks(state.paging.current_page, state.paging.items_per_page);
+      } else {
+        toast.error(response.mes || 'Operation failed');
       }
     } catch (error) {
       console.error('Error submitting task:', error);
-      toast.error('Đã xảy ra lỗi khi lưu công việc');
+      toast.error('Operation failed');
     } finally {
-      setFormLoading(false);
+      setState((prev) => ({ ...prev, modalLoading: false }));
     }
   };
 
   return (
-    <div className="p-4">
-      <Card
-        title="Quản lý công việc"
-        extra={
-          <div className="flex gap-2">
-            <Button
-              type="primary"
-              icon={<PlusOutlined />}
-              onClick={handleOpenCreateModal}
-            >
-              Tạo công việc
-            </Button>
-            <Button
-              icon={<ReloadOutlined />}
-              onClick={() =>
-                fetchTasks(paging.current_page, paging.items_per_page)
-              }
-            >
-              Làm mới
-            </Button>
-          </div>
-        }
-      >
-        {loading && !tasks.length ? (
-          <div className="flex justify-center p-10">
-            <Spin size="large" />
-          </div>
-        ) : (
-          <TaskTable
-            tasks={tasks}
-            paging={paging}
-            loading={loading}
-            onPageChange={handlePageChange}
-            onEditTask={handleOpenEditModal}
-            onDeleteTask={handleDeleteTask}
-          />
-        )}
-      </Card>
+    <div className="p-6">
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-2xl font-bold">Quản lý công việc</h1>
+        <Button
+          type="primary"
+          icon={<PlusOutlined />}
+          onClick={handleCreateTask}
+        >
+          Tạo công việc
+        </Button>
+      </div>
+
+      <TaskFilter
+        onFilter={handleFilter}
+        isAdmin={isAdmin}
+        loading={state.loading}
+      />
+
+      <TaskTable
+        tasks={state.tasks}
+        paging={state.paging}
+        loading={state.loading}
+        onPageChange={handlePageChange}
+        onEditTask={handleEditTask}
+        onDeleteTask={handleDeleteTask}
+      />
 
       <TaskFormModal
-        visible={modalVisible}
-        onCancel={() => setModalVisible(false)}
-        onSubmit={handleSubmitTask}
-        task={selectedTask}
-        loading={formLoading}
+        visible={state.modalVisible}
+        onCancel={handleModalCancel}
+        onSubmit={handleModalSubmit}
+        task={state.selectedTask}
+        loading={state.modalLoading}
       />
     </div>
   );
 };
 
-export default TaskPage;
+export default Task;

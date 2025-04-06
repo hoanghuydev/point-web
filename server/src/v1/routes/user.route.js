@@ -16,7 +16,7 @@ userRouter.put('/:id', UserController.updateUser);
 userRouter.delete('/:id', UserController.deleteUser);
 userRouter.get(
     '/',
-    authMiddleware.hasRole(ROLES.ADMIN),
+    authMiddleware.hasRole(ROLES.POINT_AGENT, ROLES.SETTLEMENT_AGENT),
     UserController.getAllUsers
 );
 

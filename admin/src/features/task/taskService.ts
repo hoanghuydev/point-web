@@ -2,6 +2,7 @@ import { Task } from '@/models';
 import { axiosToken } from '@/axios.ts';
 import AbstractResponse from '@models/responses/AbstractResponseModel.ts';
 import { Page } from '@models/Page.ts';
+import TaskQuery from '@/models/TaskQuery';
 
 const routePath = '/task';
 
@@ -9,20 +10,21 @@ const TaskService = {
   async findTasks(
     limit: number,
     page: number,
-    assigned: boolean
+    query?: Partial<TaskQuery>
   ): Promise<AbstractResponse<Page<Task>>> {
     const res = await axiosToken.get<AbstractResponse<Page<Task>>>(routePath, {
       params: {
         page,
         limit,
-        assigned,
+        ...query,
       },
     });
     return res.data;
   },
   async findMyTasks(
     limit: number,
-    page: number
+    page: number,
+    query?: Partial<TaskQuery>
   ): Promise<AbstractResponse<Page<Task>>> {
     const res = await axiosToken.get<AbstractResponse<Page<Task>>>(
       `${routePath}/me`,
@@ -30,6 +32,7 @@ const TaskService = {
         params: {
           page,
           limit,
+          ...query,
         },
       }
     );

@@ -4,18 +4,23 @@ import { User } from '@/models';
 import { AxiosError } from 'axios';
 import { ErrorResponse } from 'react-router-dom';
 import { Page } from '@/models/Page';
+import UserQuery from '@/models/UserQuery';
 const routePath = '/user';
 
 export type UserPayload = AbstractResponse<User>;
 export type UsersPayload = AbstractResponse<Page<User>>;
 const UserService = {
-  async getAllUsers(page = 1, limit = 10) {
+  async getAllUsers(page = 1, limit = 10, query?: Partial<UserQuery>) {
     return new Promise<UsersPayload>((resolve, reject) => {
       (async () => {
         try {
-          const resp = await axiosToken.get(
-            `${routePath}?page=${page}&limit=${limit}`
-          );
+          const resp = await axiosToken.get(routePath, {
+            params: {
+              page,
+              limit,
+              ...query,
+            },
+          });
           resolve(resp.data);
         } catch (error) {
           const axiosError = error as AxiosError<ErrorResponse>;

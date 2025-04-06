@@ -3,6 +3,7 @@ import createHttpError from 'http-errors';
 import ROLES from '../configs/constant/role.constant';
 import { TASK_TYPE, TASK_STATUS } from '../configs/constant/task.constant';
 import userRepository from '../repositories/user.repository';
+import { populateFieldsTask } from '../configs/orm/mongoose.config';
 class TaskService {
     async createTask(taskData, user) {
         taskData.createdBy = user._id;
@@ -18,12 +19,14 @@ class TaskService {
 
     async getAllTasks(query, user) {
         let filter = {};
-
+        if (query.type) filter.type = { $in: query.type };
         if (!user || user.role === ROLES.COLLABORATOR)
-            query.type = TASK_TYPE.NORMAL;
-        if (query.status) filter.status = query.status;
-        if (query.type) filter.type = query.type;
-        if (query.createdBy) filter.createdBy = query.createdBy;
+            filter.type = TASK_TYPE.NORMAL;
+        if (query.status) filter.status = { $in: query.status };
+        if (query.points) filter.points = { $gte: query.points };
+        if (query.assignedTo) filter.assignedTo = { $in: query.assignedTo };
+        if (query.createdBy && user.role === ROLES.ADMIN)
+            filter.createdBy = { $in: query.createdBy };
         if (
             [ROLES.COLLABORATOR, ROLES.SETTLEMENT_COLLABORATOR].includes(
                 user.role
@@ -33,10 +36,10 @@ class TaskService {
 
         const page = query.page ? parseInt(query.page, 10) : 1;
         const limit = query.limit ? parseInt(query.limit, 10) : 10;
-
         return await taskRepository.findAll(filter, {
             limit,
             page,
+            populate: populateFieldsTask,
         });
     }
 

@@ -1,5 +1,4 @@
 import dotenv from 'dotenv';
-import https from 'https';
 dotenv.config();
 
 const telegramConfig = {
@@ -7,19 +6,13 @@ const telegramConfig = {
     TELEGRAM_ADMIN_CHAT_IDS: process.env.TELEGRAM_ADMIN_CHAT_IDS
         ? process.env.TELEGRAM_ADMIN_CHAT_IDS.split(',')
         : [],
-    POLLING_OPTIONS: {
-        polling: {
-            interval: 1000,
-            autoStart: true,
-            params: {
-                timeout: 60, // Long polling timeout
+    OPTIONS: {
+        polling: true,
+        request: {
+            agentOptions: {
+                keepAlive: true,
+                family: 4,
             },
-        },
-    },
-    REQUEST_OPTIONS: {
-        agentOptions: {
-            keepAlive: true,
-            family: 4,
         },
     },
 };

@@ -58,7 +58,7 @@ const TaskTable: React.FC<TaskTableProps> = ({
       dataIndex: 'assignedTo',
       key: 'assignedTo',
       render: (assignedTo: any) => {
-        if (!assignedTo) return <Tag color="default">Chưa giao</Tag>;
+        if (!assignedTo) return <Tag color="default">Unassigned</Tag>;
         return (
           assignedTo.fullName ||
           (typeof assignedTo === 'string' ? assignedTo : 'N/A')

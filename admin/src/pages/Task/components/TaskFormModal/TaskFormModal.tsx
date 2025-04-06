@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { Modal, Form, Input, Select, InputNumber, Button, Spin } from 'antd';
+import React, { useEffect } from 'react';
+import { Modal, Form, Input, Select, InputNumber, Button } from 'antd';
 import { Task } from '@/models';
-import { TaskStatus, TaskType } from '@/models/enums';
-import UserService from '@/features/user/userService';
-import { User } from '@/models';
-
+import { TaskStatus, TaskType, UserRole } from '@/models/enums';
+import UserSelect from '../UserSelect/UserSelect';
+import TaskStatusTag from '@/components/TaskStatusTag/TaskStatusTag';
+import TaskTypeTag from '@/components/TaskTypeTag/TaskTypeTag';
 const { Option } = Select;
 const { TextArea } = Input;
 
@@ -24,8 +24,6 @@ const TaskFormModal: React.FC<TaskFormModalProps> = ({
   loading,
 }) => {
   const [form] = Form.useForm();
-  const [users, setUsers] = useState<User[]>([]);
-  const [loadingUsers, setLoadingUsers] = useState(false);
   const isEditing = !!task;
 
   useEffect(() => {
@@ -46,24 +44,8 @@ const TaskFormModal: React.FC<TaskFormModalProps> = ({
           completionDetails: task.completionDetails || '',
         });
       }
-
-      fetchUsers();
     }
   }, [visible, task, form]);
-
-  const fetchUsers = async () => {
-    setLoadingUsers(true);
-    try {
-      const response = await UserService.getAllUsers(1, 100);
-      if (response.err === 0) {
-        setUsers(response.data.data);
-      }
-    } catch (error) {
-      console.error('Error fetching users:', error);
-    } finally {
-      setLoadingUsers(false);
-    }
-  };
 
   const handleSubmit = async () => {
     try {
@@ -90,7 +72,7 @@ const TaskFormModal: React.FC<TaskFormModalProps> = ({
           loading={loading}
           onClick={handleSubmit}
         >
-          {isEditing ? 'Cập nhật' : 'Tạo mới'}
+          {isEditing ? 'Cập nhật' : 'Tạo'}
         </Button>,
       ]}
     >
@@ -121,7 +103,7 @@ const TaskFormModal: React.FC<TaskFormModalProps> = ({
           label="Mô tả"
           rules={[{ required: true, message: 'Vui lòng nhập mô tả công việc' }]}
         >
-          <TextArea rows={4} placeholder="Nhập mô tả chi tiết về công việc" />
+          <TextArea rows={4} placeholder="Nhập chi tiết mô tả công việc" />
         </Form.Item>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -135,7 +117,7 @@ const TaskFormModal: React.FC<TaskFormModalProps> = ({
             <Select placeholder="Chọn loại công việc">
               {Object.values(TaskType).map((type) => (
                 <Option key={type} value={type}>
-                  {type}
+                  <TaskTypeTag type={type} />
                 </Option>
               ))}
             </Select>
@@ -143,12 +125,12 @@ const TaskFormModal: React.FC<TaskFormModalProps> = ({
 
           <Form.Item
             name="points"
-            label="Điểm thưởng"
-            rules={[{ required: true, message: 'Vui lòng nhập điểm thưởng' }]}
+            label="Điểm"
+            rules={[{ required: true, message: 'Vui lòng nhập điểm' }]}
           >
             <InputNumber
               min={0}
-              placeholder="Nhập điểm thưởng"
+              placeholder="Nhập điểm"
               style={{ width: '100%' }}
             />
           </Form.Item>
@@ -156,29 +138,32 @@ const TaskFormModal: React.FC<TaskFormModalProps> = ({
 
         <div className="grid grid-cols-1 gap-4">
           <Form.Item name="assignedTo" label="Giao cho">
-            <Select
+            <UserSelect
               placeholder="Chọn người thực hiện"
-              loading={loadingUsers}
-              allowClear
-              showSearch
-              optionFilterProp="children"
-            >
-              {users.map((user) => (
-                <Option key={user._id} value={user._id}>
-                  {user.fullName} ({user.username})
-                </Option>
-              ))}
-            </Select>
+              roles={[UserRole.COLLABORATOR, UserRole.SETTLEMENT_COLLABORATOR]}
+            />
           </Form.Item>
         </div>
 
         {isEditing && (
-          <Form.Item name="completionDetails" label="Chi tiết hoàn thành">
-            <TextArea
-              rows={3}
-              placeholder="Nhập chi tiết về việc hoàn thành công việc (nếu có)"
-            />
-          </Form.Item>
+          <>
+            <Form.Item name="status" label="Trạng thái">
+              <Select placeholder="Chọn trạng thái">
+                {Object.values(TaskStatus).map((status) => (
+                  <Option key={status} value={status}>
+                    <TaskStatusTag status={status} />
+                  </Option>
+                ))}
+              </Select>
+            </Form.Item>
+
+            <Form.Item name="completionDetails" label="Chi tiết hoàn thành">
+              <TextArea
+                rows={3}
+                placeholder="Nhập chi tiết hoàn thành công việc (nếu có)"
+              />
+            </Form.Item>
+          </>
         )}
       </Form>
     </Modal>

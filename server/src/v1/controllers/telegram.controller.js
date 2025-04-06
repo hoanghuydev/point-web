@@ -84,8 +84,8 @@ class TelegramController {
             const userAgent = req.headers['user-agent'];
             const result = await TelegramService.callBack(phone, ip, userAgent);
             return res.status(200).json({
-                err: 0,
-                mes: 'Call back handled',
+                err: result.success ? 0 : 1,
+                mes: result.message,
             });
         } catch (error) {
             next(error);

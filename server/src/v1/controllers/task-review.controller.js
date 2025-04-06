@@ -1,5 +1,7 @@
 import { TASK_STATUS } from '../configs/constant/task.constant';
 import taskReviewService from '../services/task-review.service';
+import { validateSchema } from '../utils/validate.util';
+import { taskQuerySchema } from '../validators/task.validate';
 
 class TaskReviewController {
     async submitTaskForReview(req, res, next) {
@@ -19,6 +21,7 @@ class TaskReviewController {
     async getTasksForReview(req, res, next) {
         try {
             const { user, query } = req;
+            await validateSchema(taskQuerySchema, query);
             const tasks = await taskReviewService.getTasksForReview(
                 query,
                 user
@@ -26,7 +29,7 @@ class TaskReviewController {
             res.status(200).json({
                 err: 0,
                 mes: 'Get tasks for review successfully',
-                ...tasks,
+                data: tasks,
             });
         } catch (error) {
             next(error);

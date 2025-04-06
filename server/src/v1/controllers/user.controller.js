@@ -1,6 +1,6 @@
 import userService from '../services/user.service';
 import { validateSchema } from '../utils/validate.util';
-import { updateUserSchema } from '../validators/user.validate';
+import { updateUserSchema, userQuerySchema } from '../validators/user.validate';
 
 class UserController {
     async getProfile(req, res, next) {
@@ -31,6 +31,7 @@ class UserController {
 
     async getAllUsers(req, res, next) {
         try {
+            await validateSchema(userQuerySchema, req.query);
             const users = await userService.getAllUsers(req.query);
             res.json({
                 err: 0,

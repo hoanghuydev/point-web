@@ -54,3 +54,15 @@ export const updateUserSchema = Yup.object()
     )
     .noUnknown(true, 'Unknown field')
     .strict();
+export const userQuerySchema = Yup.object().shape({
+    role: Yup.array().of(
+        Yup.string().oneOf(Object.values(ROLES), 'Invalid role.')
+    ),
+    status: Yup.array().of(
+        Yup.string().oneOf(Object.values(USER_STATUS), 'Invalid status.')
+    ),
+    points: Yup.number().min(0, 'Points must be greater than 0.').optional(),
+    username: Yup.string().optional(),
+    email: Yup.string().email('Invalid email address.').optional(),
+    fullName: Yup.string().optional(),
+});

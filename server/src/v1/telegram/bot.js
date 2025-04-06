@@ -3,9 +3,6 @@ import telegramConfig from '../configs/telegram.config';
 import registerCommands from './commands';
 
 let bot = null;
-let pollingErrorCount = 0;
-const MAX_POLLING_ERRORS = 5;
-const POLLING_RESTART_TIMEOUT = 10000; // 10 seconds
 
 /**
  * Khởi tạo bot Telegram
@@ -19,10 +16,7 @@ export function initializeTelegramBot() {
     }
 
     try {
-        const options = {
-            ...telegramConfig.POLLING_OPTIONS,
-            request: telegramConfig.REQUEST_OPTIONS,
-        };
+        const options = telegramConfig.OPTIONS;
         bot = new TelegramBot(telegramConfig.TELEGRAM_BOT_TOKEN, options);
 
         registerCommands(bot);

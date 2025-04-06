@@ -12,13 +12,22 @@ class UserService {
     }
 
     async getAllUsers(query) {
-        const { page = 1, limit = 10, name, email, role } = query;
+        const {
+            page = 1,
+            limit = 10,
+            username,
+            email,
+            role,
+            status,
+            fullName,
+        } = query;
 
         const filter = {};
-        if (name) filter.name = new RegExp(name, 'i');
-        if (email) filter.email = new RegExp(email, 'i');
-        if (role) filter.role = role;
-
+        if (username) filter.username = { $regex: username, $options: 'i' };
+        if (email) filter.email = { $regex: email, $options: 'i' };
+        if (role) filter.role = { $in: role };
+        if (status) filter.status = { $in: status };
+        if (fullName) filter.fullName = { $regex: fullName, $options: 'i' };
         const options = {
             page: parseInt(page),
             limit: parseInt(limit),
