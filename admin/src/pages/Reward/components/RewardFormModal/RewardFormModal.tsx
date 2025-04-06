@@ -21,6 +21,7 @@ import {
 import { Reward } from '@/models';
 import { RewardType } from '@/models/enums';
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface';
+import { toast } from 'react-toastify';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -103,7 +104,7 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
     form.validateFields().then((values) => {
       // Check if codes length matches stock for vouchers
       if (values.type === RewardType.VOUCHER && codes.length !== values.stock) {
-        message.error('Số lượng mã voucher phải bằng số lượng tồn kho');
+        toast.error('Số lượng mã voucher phải bằng số lượng tồn kho');
         return;
       }
 
@@ -138,12 +139,12 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
       file.type === 'image/png' ||
       file.type === 'image/webp';
     if (!isJpgOrPng) {
-      message.error('Chỉ hỗ trợ upload file JPG/PNG/WEBP!');
+      toast.error('Chỉ hỗ trợ upload file JPG/PNG/WEBP!');
       return false;
     }
     const isLt2M = file.size / 1024 / 1024 < 2;
     if (!isLt2M) {
-      message.error('Kích thước ảnh phải nhỏ hơn 2MB!');
+      toast.error('Kích thước ảnh phải nhỏ hơn 2MB!');
       return false;
     }
     onFileChange(file);

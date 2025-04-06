@@ -1,18 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Typography, Card, Row, Col, Statistic, Button } from 'antd';
-import {
-  TeamOutlined,
-  FileTextOutlined,
-  GiftOutlined,
-  RocketOutlined,
-} from '@ant-design/icons';
+import { RocketOutlined } from '@ant-design/icons';
 import { useSelector } from 'react-redux';
 import { authStateSelector } from '@/redux/selector';
-import { ACCESS_TOKEN_KEY, ROUTES } from '@/utils/constant';
-import { useAppDispatch } from '@/redux/hook';
-import { getProfile } from '@/features/auth/authSlice';
-import { User, UserRole } from '@/models';
+import { ROUTES } from '@/utils/constant';
 import StatsService, { StatProps } from '@/features/stats/statsService';
 import StatisticItem from './components/StatisticItem';
 const { Title, Paragraph } = Typography;
@@ -20,7 +12,6 @@ const Home: React.FC = () => {
   const { me, isLoading } = useSelector(authStateSelector);
   const [stats, setStats] = useState<StatProps[]>([]);
   const navigate = useNavigate();
-  const dispatch = useAppDispatch();
 
   // Get stats
   useEffect(() => {

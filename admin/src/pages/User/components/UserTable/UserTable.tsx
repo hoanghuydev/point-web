@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
-import { Table, Space, Button, Pagination, Popconfirm, message } from 'antd';
+import React from 'react';
+import { Table, Button, Space, Popconfirm, Tooltip } from 'antd';
 import { DeleteOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
 import { User, UserRole, UserStatus } from '@/models';
 import UserRoleTag from '@/components/UserRoleTag/UserRoleTag';
 import UserStatusTag from '@/components/UserStatusTag/UserStatusTag';
-import moment from 'moment';
-import UserActionButton from '../UserActionButton/UserActionButton';
+import { formatDate } from '@/utils/dateUtils';
+import { useResponsive } from '@/components/ResponsiveWrapper/ResponsiveWrapper';
+import type { ColumnsType } from 'antd/es/table';
 
 interface UserTableProps {
   users: User[];
@@ -22,6 +23,37 @@ interface UserTableProps {
   onViewUser: (userId: string) => void;
 }
 
+// Extracted action buttons to a separate component
+const ActionButtons: React.FC<{
+  record: User;
+  onView: (userId: string) => void;
+  onEdit: (user: User) => void;
+  onDelete: (userId: string) => void;
+  size?: 'small' | 'middle' | 'large';
+}> = ({ record, onView, onEdit, onDelete, size = 'small' }) => (
+  <Space size={size === 'small' ? 'small' : 'middle'}>
+    <Button
+      icon={<EyeOutlined />}
+      size={size}
+      onClick={() => onView(record._id)}
+    />
+    <Button
+      icon={<EditOutlined />}
+      size={size}
+      onClick={() => onEdit(record)}
+    />
+    <Popconfirm
+      title="Bạn có chắc chắn muốn xóa người dùng này?"
+      onConfirm={() => onDelete(record._id)}
+      okText="Có"
+      cancelText="Không"
+      placement="left"
+    >
+      <Button icon={<DeleteOutlined />} size={size} danger />
+    </Popconfirm>
+  </Space>
+);
+
 const UserTable: React.FC<UserTableProps> = ({
   users,
   paging,
@@ -31,96 +63,136 @@ const UserTable: React.FC<UserTableProps> = ({
   onDeleteUser,
   onViewUser,
 }) => {
-  const columns = [
+  const { isMobile } = useResponsive();
+
+  const mobileColumns = [
     {
-      title: 'Họ và tên',
-      dataIndex: 'fullName',
-      key: 'fullName',
-      render: (fullName: string) => fullName || '-',
+      title: 'Thông tin người dùng',
+      key: 'info',
+      render: (record: User) => (
+        <div className="flex flex-col">
+          <div className="font-bold">{record.fullName || 'N/A'}</div>
+          <div className="text-sm text-gray-500">{record.email}</div>
+          <div className="text-sm text-gray-500">
+            Điện thoại: {record.phone || 'N/A'}
+          </div>
+          <div className="flex flex-wrap gap-1 mt-1">
+            <UserRoleTag role={record.role} />
+            <UserStatusTag status={record.status} />
+          </div>
+        </div>
+      ),
     },
     {
-      title: 'Tên tài khoản',
-      dataIndex: 'username',
-      key: 'username',
-      render: (username: string) => username || '-',
+      title: 'Thao tác',
+      key: 'action',
+      width: 110,
+      render: (_: any, record: User) => (
+        <ActionButtons
+          record={record}
+          onView={onViewUser}
+          onEdit={onEditUser}
+          onDelete={onDeleteUser}
+          size="small"
+        />
+      ),
+    },
+  ];
+
+  const desktopColumns: ColumnsType<User> = [
+    {
+      title: 'Họ tên',
+      dataIndex: 'fullName',
+      key: 'fullName',
+      width: 150,
+      ellipsis: {
+        showTitle: false,
+      },
+      render: (text: string) => (
+        <Tooltip placement="topLeft" title={text || 'N/A'}>
+          <span>{text || 'N/A'}</span>
+        </Tooltip>
+      ),
     },
     {
       title: 'Email',
       dataIndex: 'email',
       key: 'email',
-      render: (email: string) => email || '-',
+      width: 180,
+      ellipsis: {
+        showTitle: false,
+      },
+      render: (text: string) => (
+        <Tooltip placement="topLeft" title={text}>
+          <span>{text}</span>
+        </Tooltip>
+      ),
     },
     {
       title: 'Số điện thoại',
-      dataIndex: 'phone',
-      key: 'phone',
-      render: (phone: string) => phone || '-',
+      dataIndex: 'phoneNumber',
+      key: 'phoneNumber',
+      width: 120,
+      render: (text: string) => text || 'N/A',
     },
     {
       title: 'Vai trò',
       dataIndex: 'role',
       key: 'role',
+      width: 150,
       render: (role: UserRole) => <UserRoleTag role={role} />,
     },
     {
       title: 'Trạng thái',
       dataIndex: 'status',
       key: 'status',
+      width: 120,
       render: (status: UserStatus) => <UserStatusTag status={status} />,
-    },
-    {
-      title: 'Điểm',
-      dataIndex: 'points',
-      key: 'points',
-      render: (points: number) => points || '0',
     },
     {
       title: 'Ngày tạo',
       dataIndex: 'createdAt',
       key: 'createdAt',
-      render: (date: string) => moment(date).format('DD/MM/YYYY HH:mm'),
+      width: 130,
+      render: (date: string) => <span>{formatDate(date)}</span>,
     },
     {
-      title: 'Ngày đăng nhập cuối',
-      dataIndex: 'lastLogin',
-      key: 'lastLogin',
-      render: (date: string) =>
-        date ? moment(date).format('DD/MM/YYYY HH:mm') : 'Không có',
-    },
-    {
-      title: 'Hành động',
-      key: 'actions',
+      title: 'Thao tác',
+      key: 'action',
       fixed: 'right' as const,
-      width: 160,
+      width: 120,
       render: (_: any, record: User) => (
-        <UserActionButton
-          user={record}
-          onEditUser={onEditUser}
-          onDeleteUser={onDeleteUser}
-          onViewUser={onViewUser}
+        <ActionButtons
+          record={record}
+          onView={onViewUser}
+          onEdit={onEditUser}
+          onDelete={onDeleteUser}
         />
       ),
     },
   ];
 
   return (
-    <div>
+    <div className="overflow-hidden">
       <Table
-        columns={columns}
-        dataSource={users.map((user) => ({ ...user, key: user._id }))}
-        pagination={false}
+        rowKey="_id"
+        columns={isMobile ? mobileColumns : desktopColumns}
+        dataSource={users}
         loading={loading}
-        scroll={{ x: 1200 }}
+        pagination={{
+          current: paging.current_page,
+          pageSize: paging.items_per_page,
+          total: paging.total_items,
+          onChange: onPageChange,
+          responsive: true,
+          size: isMobile ? 'small' : 'default',
+          showSizeChanger: false, // Ẩn chọn pageSize mặc định của Table vì đã có Select riêng
+        }}
+        size={isMobile ? 'small' : 'middle'}
+        scroll={isMobile ? undefined : { x: 1050 }}
+        className="user-table"
+        style={{ overflowX: 'auto' }}
       />
-      <div className="flex justify-end mt-4">
-        <Pagination
-          current={paging.current_page}
-          total={paging.total_items}
-          pageSize={paging.items_per_page}
-          onChange={onPageChange}
-          showSizeChanger={false}
-        />
-      </div>
     </div>
   );
 };

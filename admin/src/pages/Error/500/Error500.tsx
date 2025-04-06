@@ -1,5 +1,3 @@
-import React from 'react';
-
 const Error500 = () => {
   return (
     <div className="flex flex-col items-center justify-center h-screen">

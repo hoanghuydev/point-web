@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, Button, Spin } from 'antd';
+import { Card, Button, Spin, Select } from 'antd';
 import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';
 import UserTable from './components/UserTable/UserTable';
 import UserUpdateModal from './components/UserUpdateModal/UserUpdateModal';
@@ -7,8 +7,12 @@ import { User } from '@/models';
 import userService from '@/features/user/userService';
 import { toast } from 'react-toastify';
 import UserModal from '@/components/UserModal/UserModal';
+import { useResponsive } from '@/components/ResponsiveWrapper/ResponsiveWrapper';
+
+const { Option } = Select;
 
 const UserPage: React.FC = () => {
+  const { isMobile } = useResponsive();
   const [users, setUsers] = useState<User[]>([]);
   const [paging, setPaging] = useState({
     current_page: 1,
@@ -23,7 +27,7 @@ const UserPage: React.FC = () => {
   const [viewModalVisible, setViewModalVisible] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
 
-  const fetchUsers = async (page = 1, limit = 10) => {
+  const fetchUsers = async (page = 1, limit = paging.items_per_page) => {
     setLoading(true);
     try {
       const response = await userService.getAllUsers(page, limit);
@@ -47,6 +51,14 @@ const UserPage: React.FC = () => {
 
   const handlePageChange = (page: number, pageSize: number) => {
     fetchUsers(page, pageSize);
+  };
+
+  const handleLimitChange = (value: number) => {
+    setPaging((prev) => ({
+      ...prev,
+      items_per_page: value,
+    }));
+    fetchUsers(1, value);
   };
 
   const handleEditUser = (user: User) => {
@@ -101,26 +113,53 @@ const UserPage: React.FC = () => {
     }
   };
 
+  const renderActions = () => (
+    <div className={`flex ${isMobile ? 'flex-col gap-2' : 'gap-2'}`}>
+      <Button
+        icon={<ReloadOutlined />}
+        onClick={() => fetchUsers(paging.current_page, paging.items_per_page)}
+        size={isMobile ? 'small' : 'middle'}
+        block={isMobile}
+      >
+        Tải lại
+      </Button>
+    </div>
+  );
+
+  const renderTableHeader = () => (
+    <div className="flex justify-between items-center mb-4">
+      <div className="flex items-center">
+        <span className="mr-2">Hiển thị:</span>
+        <Select
+          value={paging.items_per_page}
+          onChange={handleLimitChange}
+          style={{ width: 80 }}
+          size={isMobile ? 'small' : 'middle'}
+        >
+          <Option value={5}>5</Option>
+          <Option value={10}>10</Option>
+          <Option value={20}>20</Option>
+          <Option value={50}>50</Option>
+          <Option value={100}>100</Option>
+        </Select>
+        <span className="ml-2">người dùng mỗi trang</span>
+      </div>
+    </div>
+  );
+
   return (
-    <div className="p-4">
+    <div className={`p-2 sm:p-4`}>
       <Card
         title="Quản lý người dùng"
-        extra={
-          <div className="flex gap-2">
-            <Button
-              icon={<ReloadOutlined />}
-              onClick={() =>
-                fetchUsers(paging.current_page, paging.items_per_page)
-              }
-            >
-              Tải lại
-            </Button>
-          </div>
-        }
+        size={isMobile ? 'small' : 'default'}
+        bodyStyle={isMobile ? { padding: '12px' } : {}}
+        extra={renderActions()}
       >
+        {renderTableHeader()}
+
         {loading && !users.length ? (
-          <div className="flex justify-center p-10">
-            <Spin size="large" />
+          <div className="flex justify-center p-2 sm:p-10">
+            <Spin size={isMobile ? 'small' : 'large'} />
           </div>
         ) : (
           <UserTable
