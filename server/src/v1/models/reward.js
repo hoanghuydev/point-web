@@ -10,7 +10,7 @@ const RewardSchema = new mongoose.Schema(
         imageUrl: { type: String },
         imageId: { type: String },
         isActive: { type: Boolean, default: true },
-        code: { type: String },
+        code: [{ type: String }], // Mảng chuỗi        
         deletedAt: { type: Date, default: null },
         type: { type: String, enum: Object.values(REWARD_TYPE)},
         createdBy: {

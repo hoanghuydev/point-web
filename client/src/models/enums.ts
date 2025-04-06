@@ -31,3 +31,11 @@ export enum RewardType {
     PHYSICAL = 'PHYSICAL',
     DIGITAL = 'DIGITAL',
 }
+
+export enum TransactionStatus {
+  SUCCESS = "SUCCESS",
+  PENDING = "PENDING",
+  FAILED = "FAILED",
+}
+
+

@@ -1,14 +1,19 @@
 import { AbstractModel } from './base/AbstractModel';
-import { TransactionType } from './enums';
-import { Reward } from './Reward';
-import { Task } from './Task';
-import { User } from './User';
+import { RewardType, TransactionStatus, TransactionType } from './enums';
+
 
 export interface Transaction extends AbstractModel {
-  user: string | User;
-  type: TransactionType;
-  points: number;
-  details?: string;
-  relatedTask?: string | Task;
-  relatedReward?: string | Reward;
+  userId: string; 
+  type: TransactionType; 
+  points: number; 
+  status: TransactionStatus; 
+  code: string;
+  reward?: {
+      _id: string;
+      name: string;
+      points: number;
+      type: RewardType;
+  };
+  rewardId?: string;
 }
+

@@ -1,12 +1,16 @@
 import rewardRepository from '../repositories/reward.repository';
 import googleDriveStorage from '../storages/googleDrive.storage';
 import localServerStorage from '../storages/localServer.storage';
-
+import { REWARD_TYPE } from '../configs/constant/task.constant';
+import createHttpError from 'http-errors';
 class RewardService {
     async createReward(data, user, file) {
-        console.log('createReward called with data:', data);
-        console.log('User:', user);
-        console.log('File:', file);
+        if(data.type === REWARD_TYPE.VOUCHER){
+            console.log(data.code.length);
+            console.log(data.stock);
+            if(data.code.length != data.stock) throw createHttpError.BadRequest('Code length must equal stock when type is Voucher.');
+        }
+
         data.createdBy = user._id;
         if (file) {
             if (process.env.STORAGE_PROVIDER === 'google-drive') {

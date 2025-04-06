@@ -10,6 +10,10 @@ const AdCard: React.FC<AdCardProps> = ({ ad }) => {
   return (
     <Card
       hoverable
+      onClick={() => {
+        console.log(ad.url);
+        window.open(ad.url, '_blank');
+      }}
       cover={
         <img
           alt={ad.title}

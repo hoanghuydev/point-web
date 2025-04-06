@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { TRANSACTION_TYPE, TRANSACTION_STATUS } = require('../configs/constant/transaction.constant');
 //Transaction Schema
 const TransactionSchema = new mongoose.Schema(
     {
@@ -7,10 +8,12 @@ const TransactionSchema = new mongoose.Schema(
             ref: 'User',
             required: true,
         },
-        type: { type: String, enum: ['EARNED', 'REDEEMED'], required: true },
+        code: { type: String},
+        type: { type: String, enum: Object.values(TRANSACTION_TYPE), required: true },
         points: { type: Number, required: true },
         details: { type: String },
         rewardId: { type: mongoose.Schema.Types.ObjectId, ref: 'Reward' },
+        status: { type: String, enum: Object.values(TRANSACTION_STATUS), default: TRANSACTION_STATUS.PENDING },
     },
     { timestamps: true }
 );

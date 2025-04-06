@@ -1,10 +1,14 @@
 import React from 'react';
+import OrderTable from './components/OrderTable';
 
 const Order = () => {
   return (
-    <div className="flex flex-col items-center justify-center">
-      <h1 className="text-4xl font-bold">Coming soon</h1>
-    </div>
+    <>
+    <h1 className="mb-6 text-3xl text-[#291D4C] font-bold">
+      Đơn hàn
+    </h1>
+    <OrderTable />
+  </>
   );
 };
 

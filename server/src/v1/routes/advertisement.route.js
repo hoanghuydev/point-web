@@ -2,12 +2,14 @@ import express from 'express';
 import authMiddleware from '../middlewares/auth.middleware';
 import ROLES from '../configs/constant/role.constant';
 import advertisementController from '../controllers/advertisement.controller';
+import { upload } from '../middlewares/uploadImage.middleware';
 
 const advertisementRouter = express.Router();
 
 
 advertisementRouter.post(
     '/',
+    upload.single("image"),
     authMiddleware.hasRole(ROLES.ADMIN), // Chỉ ADMIN hoặc MANAGER mới được phép tạo quảng cáo
     advertisementController.createAdvertisement // Controller xử lý tạo quảng cáo
 );
@@ -28,6 +30,7 @@ advertisementRouter.get(
 // Cập nhật quảng cáo
 advertisementRouter.put(
     '/:id',
+    upload.single("image"),
     authMiddleware.hasRole(ROLES.ADMIN), // Chỉ ADMIN hoặc MANAGER mới được phép cập nhật quảng cáo
     advertisementController.updateAdvertisement // Controller xử lý cập nhật quảng cáo
 );

@@ -12,7 +12,7 @@ const UserSchema = new mongoose.Schema(
             required: true,
             default: ROLES.COLLABORATOR,
         },
-        points: { type: Number, default: 0 },
+        points: { type: Number, default: 0, min: 0 },
         verified: { type: Boolean, default: false },
         fullName: { type: String },
         address: { type: String },

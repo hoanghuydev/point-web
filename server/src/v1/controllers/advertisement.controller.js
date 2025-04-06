@@ -10,6 +10,7 @@ class AdvertisementController {
     // Tạo quảng cáo mới
     async createAdvertisement(req, res, next) {
         try {
+
             await validateSchema(advertisementSchema, req.body); // Validate dữ liệu đầu vào
             const advertisement = await advertisementService.create(req.body, req.user, req.file); // Tạo quảng cáo
             return res.status(201).json({

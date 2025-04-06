@@ -16,6 +16,7 @@ class AdvertisementService {
                 data.imageId = file.filename;
             }
         }
+        data.createdBy = user._id
         return await adversitementRepository.create(data);
     }
 

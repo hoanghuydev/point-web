@@ -6,8 +6,8 @@ const AdvertisementSchema = new mongoose.Schema(
         content: { type: String, required: true },
         imageUrl: { type: String, required: true },
         imageId: { type: String, required: true },
-        url: { type: String },
-        priority: { type: Number, default: 10 },
+        url: { type: String, required: true },
+        priority: { type: Number, default: 10, min: 1, max: 100 },
         deletedAt: { type: Date, default: null },
         createdBy: {
             type: mongoose.Schema.Types.ObjectId,

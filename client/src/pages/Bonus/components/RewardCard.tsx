@@ -4,9 +4,12 @@ import { Reward } from '@/models/Reward';
 
 interface RewardCardProps {
   reward: Reward;
+  onExchangeReward: (rewardId: string) => void;
 }
 
-const RewardCard: React.FC<RewardCardProps> = ({ reward }) => {
+
+
+const RewardCard: React.FC<RewardCardProps> = ({ reward, onExchangeReward }) => {
   return (
     <Card
       hoverable
@@ -32,6 +35,7 @@ const RewardCard: React.FC<RewardCardProps> = ({ reward }) => {
           type="primary"
           className="mt-4 w-full bg-[#291D4C]"
           disabled={reward.stock === 0}
+          onClick={() => onExchangeReward(reward._id)}
         >
           Đổi quà
         </Button>
