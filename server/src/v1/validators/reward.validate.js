@@ -9,70 +9,42 @@ export const createRewardSchema = Yup.object()
             .transform((value, originalValue) =>
                 originalValue === '' ? undefined : Number(originalValue)
             )
-            .min(1, 'Points must be a positive number.')
-            .max(1000000, 'Points must be less than 1000000.')
             .required('Points is a required field.'),
         stock: Yup.number()
             .transform((value, originalValue) =>
                 originalValue === '' ? undefined : Number(originalValue)
             )
-            .min(1, 'Stock must be a positive number.')
-            .max(1000000, 'Stock must be less than 1000000.')
             .required('Stock is a required field.'),
         type: Yup.mixed()
             .oneOf(Object.values(REWARD_TYPE), 'Invalid task type')
             .required('Type is required.'),
-        code: Yup.array()
-            .of(
-                Yup.string()
-                    .required('Code is required.')
-                    .min(1, 'Code must be at least 1 character.')
-                    .max(100, 'Code must be less than 100 characters.')
-            )
-            .transform((value) => {
-                if (typeof value === 'string') {
-                    return [value];
-                }
-                return value;
-            })
-            .optional(),
+        code: Yup.array().of(Yup.string()).optional(),
     })
     .noUnknown(true, 'Unexpected field detected.');
 
 export const updateRewardSchema = Yup.object()
     .shape({
-        name: Yup.string().required('Name is a required field.'),
-        description: Yup.string().required('Description is a required field.'),
+        name: Yup.string().optional().trim().min(1, 'Name cannot be empty.'),
+        description: Yup.string()
+            .optional()
+            .trim()
+            .min(1, 'Description cannot be empty.'),
         points: Yup.number()
             .transform((value, originalValue) =>
                 originalValue === '' ? undefined : Number(originalValue)
             )
-            .min(1, 'Points must be a positive number.')
-            .max(1000000, 'Points must be less than 1000000.')
-            .required('Points is a required field.'),
+            .optional()
+            .min(0, 'Points must be a positive number.'),
         stock: Yup.number()
             .transform((value, originalValue) =>
                 originalValue === '' ? undefined : Number(originalValue)
             )
-            .min(1, 'Stock must be a positive number.')
-            .max(1000000, 'Stock must be less than 1000000.')
-            .required('Stock is a required field.'),
+            .optional()
+            .min(0, 'Stock must be a positive number.'),
         type: Yup.mixed()
             .oneOf(Object.values(REWARD_TYPE), 'Invalid task type')
-            .required('Type is required.'),
-        code: Yup.array()
-            .of(
-                Yup.string()
-                    .required('Code is required.')
-                    .min(1, 'Code must be at least 1 character.')
-                    .max(100, 'Code must be less than 100 characters.')
-            )
-            .transform((value, originalValue) => {
-                if (typeof originalValue === 'string') {
-                    return [originalValue];
-                }
-                return originalValue;
-            })
             .optional(),
+        code: Yup.array().of(Yup.string()).optional(),
     })
-    .noUnknown(true, 'Unexpected field detected.');
+    .noUnknown(true, 'Unexpected field detected.')
+    .strict();

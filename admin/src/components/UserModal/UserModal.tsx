@@ -46,7 +46,9 @@ const UserModal: React.FC<UserModalProps> = ({ userId, open, onClose }) => {
       open={open}
       onCancel={onClose}
       footer={null}
-      width={700}
+      width="90%"
+      style={{ maxWidth: '700px' }}
+      className="user-modal"
     >
       {loading ? (
         <div className="flex justify-center items-center py-8">
@@ -56,26 +58,33 @@ const UserModal: React.FC<UserModalProps> = ({ userId, open, onClose }) => {
         <div className="text-red-500 text-center py-4">{error}</div>
       ) : user ? (
         <div className="user-info">
-          <div className="flex items-center mb-6 gap-3">
-            <Avatar size={64} icon={<UserOutlined />} className="mr-4" />
-            <div>
+          <div className="flex flex-col sm:flex-row items-center sm:items-start mb-6 gap-3">
+            <Avatar
+              size={{ xs: 64, sm: 64, md: 80, lg: 80, xl: 80, xxl: 100 }}
+              icon={<UserOutlined />}
+              className="mb-2 sm:mb-0 sm:mr-4"
+            />
+            <div className="text-center sm:text-left">
               <Title level={4} className="mb-0">
                 {user.fullName}
               </Title>
-              <div className="flex gap-2 mt-1">
+              <div className="flex flex-wrap justify-center sm:justify-start gap-2 mt-1">
                 <UserRoleTag role={user.role} />
                 <UserStatusTag status={user.status} />
               </div>
             </div>
           </div>
 
-          <Descriptions bordered column={2}>
-            <Descriptions.Item label="Tên người dùng" span={2}>
+          <Descriptions
+            bordered
+            column={{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }}
+            className="mb-6"
+            styles={{ label: { fontWeight: 'bold' } }}
+          >
+            <Descriptions.Item label="Tên người dùng">
               {user.username}
             </Descriptions.Item>
-            <Descriptions.Item label="Email" span={2}>
-              {user.email}
-            </Descriptions.Item>
+            <Descriptions.Item label="Email">{user.email}</Descriptions.Item>
             <Descriptions.Item label="Số điện thoại">
               {user.phone || 'Chưa cập nhật'}
             </Descriptions.Item>
@@ -94,12 +103,20 @@ const UserModal: React.FC<UserModalProps> = ({ userId, open, onClose }) => {
                 ? moment(user.lastLogin).format('DD/MM/YYYY HH:mm')
                 : 'Chưa đăng nhập'}
             </Descriptions.Item>
-            <Descriptions.Item label="Ngày tạo" span={2}>
+            <Descriptions.Item label="Ngày tạo">
               {moment(user.createdAt).format('DD/MM/YYYY HH:mm')}
             </Descriptions.Item>
-            <Descriptions.Item label="Cập nhật lần cuối" span={2}>
+            <Descriptions.Item label="Cập nhật lần cuối">
               {moment(user.updatedAt).format('DD/MM/YYYY HH:mm')}
             </Descriptions.Item>
+          </Descriptions>
+
+          <Descriptions
+            bordered
+            column={{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }}
+            className="mb-6"
+            styles={{ label: { fontWeight: 'bold' } }}
+          >
             <Descriptions.Item label="Địa chỉ" span={2}>
               {user.address || 'Chưa cập nhật'}
             </Descriptions.Item>
@@ -108,7 +125,11 @@ const UserModal: React.FC<UserModalProps> = ({ userId, open, onClose }) => {
           <Title level={5} className="mt-6 mb-3">
             Liên kết mạng xã hội
           </Title>
-          <Descriptions bordered column={2}>
+          <Descriptions
+            bordered
+            column={{ xxl: 2, xl: 2, lg: 2, md: 2, sm: 1, xs: 1 }}
+            styles={{ label: { fontWeight: 'bold' } }}
+          >
             <Descriptions.Item label="Zalo">
               {user.zalo || 'Chưa cập nhật'}
             </Descriptions.Item>

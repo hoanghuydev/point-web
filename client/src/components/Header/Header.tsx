@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import logo from '@/assets/logo.webp';
 import logoMd from '@/assets/logo-md.webp';
 import Button from '../Button';
@@ -95,6 +95,20 @@ const Header: React.FC = () => {
       });
   }
 
+  const navItems = useMemo(() => {
+    if (me) {
+      return [
+        {
+          label: 'Trang cá nhân',
+          href: ROUTES.PROFILE,
+          dropDown: false,
+        },
+        ...listNavItems,
+      ];
+    }
+    return listNavItems;
+  }, [me]);
+
   const handleUserMenuClick: MenuProps['onClick'] = ({ key }) => {
     switch (key) {
       case 'LOGOUT':
@@ -102,7 +116,6 @@ const Header: React.FC = () => {
         break;
       case 'PROFILE':
         navigate(ROUTES.PROFILE);
-        break;
         break;
       case 'MISSION':
         navigate(ROUTES.MISSION);
@@ -132,7 +145,7 @@ const Header: React.FC = () => {
 
         {/* Desktop Navigation */}
         <ul className="lg:flex h-full hidden list-none gap-4">
-          {listNavItems.map((item, index) => (
+          {navItems.map((item, index) => (
             <NavItem
               key={index}
               href={item.href}
@@ -183,7 +196,7 @@ const Header: React.FC = () => {
         <MobileSideMenu
           isOpen={mobileMenuOpen}
           onClose={() => setMobileMenuOpen(false)}
-          navItems={listNavItems}
+          navItems={navItems}
         />
       </div>
     </header>

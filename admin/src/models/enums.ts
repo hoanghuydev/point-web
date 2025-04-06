@@ -5,6 +5,11 @@ export enum UserRole {
   POINT_AGENT = 'POINT_AGENT',
   ADMIN = 'ADMIN',
 }
+export enum RewardType {
+  VOUCHER = 'VOUCHER',
+  PHYSICAL = 'PHYSICAL',
+  DIGITAL = 'DIGITAL',
+}
 
 export enum UserStatus {
   ACTIVE = 'ACTIVE',

@@ -11,6 +11,7 @@ import {
   GiftOutlined,
   TrophyOutlined,
   ShoppingOutlined,
+  FileProtectOutlined,
 } from '@ant-design/icons';
 import { authStateSelector } from '@/redux/selector';
 import { useSelector } from 'react-redux';
@@ -81,6 +82,12 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({
           icon: <TeamOutlined />,
           label: ROUTES.USERS.name,
           onClick: () => handleMenuItemClick(ROUTES.USERS.url),
+        },
+        {
+          key: ROUTES.ADSVERMENT.url,
+          icon: <FileProtectOutlined />,
+          label: ROUTES.ADSVERMENT.name,
+          onClick: () => handleMenuItemClick(ROUTES.ADSVERMENT.url),
         },
         {
           key: ROUTES.SETTINGS.url,

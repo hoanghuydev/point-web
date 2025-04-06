@@ -1,4 +1,4 @@
-import { TaskStatus, TaskType } from '@/models';
+import { TaskType } from '@/models';
 import { Tag } from 'antd';
 import React from 'react';
 
@@ -12,8 +12,10 @@ const TaskTypeTag: React.FC<TaskTypeTagProps> = ({ type }) => {
     [TaskType.SETTLEMENT]: { color: 'green', text: 'Đáo rút' },
   };
 
-  const config = typeConfig[type];
-
+  const isValidType = type && Object.values(TaskType).includes(type);
+  const config = isValidType
+    ? typeConfig[type]
+    : { color: 'default', text: 'Không xác định' };
   return <Tag color={config.color}>{config.text}</Tag>;
 };
 

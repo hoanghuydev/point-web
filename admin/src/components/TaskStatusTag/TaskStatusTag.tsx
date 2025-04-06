@@ -16,8 +16,10 @@ const TaskStatusTag: React.FC<TaskStatusTagProps> = ({ status }) => {
     [TaskStatus.REJECTED]: { color: 'red', text: 'Bị từ chối' },
     [TaskStatus.APPROVED]: { color: 'green', text: 'Đã phê duyệt' },
   };
-
-  const config = statusConfig[status];
+  const isValidStatus = status && Object.values(TaskStatus).includes(status);
+  const config = isValidStatus
+    ? statusConfig[status]
+    : { color: 'default', text: 'Không xác định' };
 
   return <Tag color={config.color}>{config.text}</Tag>;
 };

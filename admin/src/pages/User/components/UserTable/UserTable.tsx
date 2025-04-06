@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Table, Space, Button, Pagination, Popconfirm, message } from 'antd';
-import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
 import { User, UserRole, UserStatus } from '@/models';
 import UserRoleTag from '@/components/UserRoleTag/UserRoleTag';
 import UserStatusTag from '@/components/UserStatusTag/UserStatusTag';
 import moment from 'moment';
+import UserActionButton from '../UserActionButton/UserActionButton';
 
 interface UserTableProps {
   users: User[];
@@ -18,6 +19,7 @@ interface UserTableProps {
   onPageChange: (page: number, pageSize: number) => void;
   onEditUser: (user: User) => void;
   onDeleteUser: (userId: string) => void;
+  onViewUser: (userId: string) => void;
 }
 
 const UserTable: React.FC<UserTableProps> = ({
@@ -27,16 +29,17 @@ const UserTable: React.FC<UserTableProps> = ({
   onPageChange,
   onEditUser,
   onDeleteUser,
+  onViewUser,
 }) => {
   const columns = [
     {
-      title: 'Full Name',
+      title: 'Họ và tên',
       dataIndex: 'fullName',
       key: 'fullName',
       render: (fullName: string) => fullName || '-',
     },
     {
-      title: 'Username',
+      title: 'Tên tài khoản',
       dataIndex: 'username',
       key: 'username',
       render: (username: string) => username || '-',
@@ -48,61 +51,54 @@ const UserTable: React.FC<UserTableProps> = ({
       render: (email: string) => email || '-',
     },
     {
-      title: 'Phone',
+      title: 'Số điện thoại',
       dataIndex: 'phone',
       key: 'phone',
       render: (phone: string) => phone || '-',
     },
     {
-      title: 'Role',
+      title: 'Vai trò',
       dataIndex: 'role',
       key: 'role',
       render: (role: UserRole) => <UserRoleTag role={role} />,
     },
     {
-      title: 'Status',
+      title: 'Trạng thái',
       dataIndex: 'status',
       key: 'status',
       render: (status: UserStatus) => <UserStatusTag status={status} />,
     },
     {
-      title: 'Points',
+      title: 'Điểm',
       dataIndex: 'points',
       key: 'points',
       render: (points: number) => points || '0',
     },
     {
-      title: 'Created At',
+      title: 'Ngày tạo',
       dataIndex: 'createdAt',
       key: 'createdAt',
       render: (date: string) => moment(date).format('DD/MM/YYYY HH:mm'),
     },
     {
-      title: 'Last Login',
+      title: 'Ngày đăng nhập cuối',
       dataIndex: 'lastLogin',
       key: 'lastLogin',
       render: (date: string) =>
-        date ? moment(date).format('DD/MM/YYYY HH:mm') : 'Never',
+        date ? moment(date).format('DD/MM/YYYY HH:mm') : 'Không có',
     },
     {
-      title: 'Actions',
+      title: 'Hành động',
       key: 'actions',
+      fixed: 'right' as const,
+      width: 160,
       render: (_: any, record: User) => (
-        <Space size="middle">
-          <Button
-            type="primary"
-            icon={<EditOutlined />}
-            onClick={() => onEditUser(record)}
-          />
-          <Popconfirm
-            title="Are you sure you want to delete this user?"
-            onConfirm={() => onDeleteUser(record._id)}
-            okText="Yes"
-            cancelText="No"
-          >
-            <Button type="primary" danger icon={<DeleteOutlined />} />
-          </Popconfirm>
-        </Space>
+        <UserActionButton
+          user={record}
+          onEditUser={onEditUser}
+          onDeleteUser={onDeleteUser}
+          onViewUser={onViewUser}
+        />
       ),
     },
   ];

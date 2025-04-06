@@ -99,7 +99,8 @@ const TaskTable: React.FC<TaskTableProps> = ({
     {
       title: 'Thao tác',
       key: 'actions',
-      width: 180,
+      fixed: 'right' as const,
+      width: 100,
       render: (_: any, record: Task) => (
         <TaskAction
           task={record}

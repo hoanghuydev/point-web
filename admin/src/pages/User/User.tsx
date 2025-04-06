@@ -6,6 +6,8 @@ import UserUpdateModal from './components/UserUpdateModal/UserUpdateModal';
 import { User } from '@/models';
 import userService from '@/features/user/userService';
 import { toast } from 'react-toastify';
+import UserModal from '@/components/UserModal/UserModal';
+
 const UserPage: React.FC = () => {
   const [users, setUsers] = useState<User[]>([]);
   const [paging, setPaging] = useState({
@@ -18,6 +20,8 @@ const UserPage: React.FC = () => {
   const [updateModalVisible, setUpdateModalVisible] = useState(false);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [updateLoading, setUpdateLoading] = useState(false);
+  const [viewModalVisible, setViewModalVisible] = useState(false);
+  const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
 
   const fetchUsers = async (page = 1, limit = 10) => {
     setLoading(true);
@@ -48,6 +52,11 @@ const UserPage: React.FC = () => {
   const handleEditUser = (user: User) => {
     setSelectedUser(user);
     setUpdateModalVisible(true);
+  };
+
+  const handleViewUser = (userId: string) => {
+    setSelectedUserId(userId);
+    setViewModalVisible(true);
   };
 
   const handleUpdateUser = async (values: Partial<User>) => {
@@ -121,6 +130,7 @@ const UserPage: React.FC = () => {
             onPageChange={handlePageChange}
             onEditUser={handleEditUser}
             onDeleteUser={handleDeleteUser}
+            onViewUser={handleViewUser}
           />
         )}
       </Card>
@@ -131,6 +141,12 @@ const UserPage: React.FC = () => {
         onSubmit={handleUpdateUser}
         user={selectedUser}
         loading={updateLoading}
+      />
+
+      <UserModal
+        userId={selectedUserId || ''}
+        open={viewModalVisible}
+        onClose={() => setViewModalVisible(false)}
       />
     </div>
   );

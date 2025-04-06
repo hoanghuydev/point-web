@@ -12,7 +12,9 @@ class Cron {
     }
 
     schedule() {
+        console.log('schedule cron job started');
         cron.schedule('0 0 * * *', removeTask);
+        console.log('schedule cron job finished');
     }
 }
 

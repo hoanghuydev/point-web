@@ -13,7 +13,11 @@ const UserStatusTag: React.FC<UserStatusTagProps> = ({ status }) => {
     [UserStatus.BANNED]: { color: 'error', text: 'Khóa' },
   };
 
-  const config = statusConfig[status];
+  // Check if the status exists in our config
+  const isValidStatus = status && Object.values(UserStatus).includes(status);
+  const config = isValidStatus
+    ? statusConfig[status]
+    : { color: 'default', text: 'Không xác định' };
 
   return <Tag color={config.color}>{config.text}</Tag>;
 };
