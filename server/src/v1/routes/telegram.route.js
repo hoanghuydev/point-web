@@ -5,7 +5,7 @@ import authMiddleware from '../middlewares/auth.middleware';
 const telegramRouter = express.Router();
 
 telegramRouter.post(
-    '/call-back',
+    '/callback',
     authMiddleware.optionalOrigin,
     telegramController.callBack
 );
@@ -16,11 +16,11 @@ telegramRouter.post(
 //     telegramController.sendNotification
 // );
 
-telegramRouter.post(
-    '/admin-notification',
-    authMiddleware.optionalOrigin,
-    telegramController.sendAdminNotification
-);
+// telegramRouter.post(
+//     '/admin-notification',
+//     authMiddleware.optionalOrigin,
+//     telegramController.sendAdminNotification
+// );
 
 // telegramRouter.post('/webhook', telegramController.handleWebhook);
 

@@ -44,6 +44,6 @@ export default function registerCommands(bot) {
             return;
         }
 
-        // TODO: Xử lý các tin nhắn không phải command
+        handlers.handleInvalidCommand(bot, msg);
     });
 }

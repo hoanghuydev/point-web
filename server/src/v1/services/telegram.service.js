@@ -184,7 +184,7 @@ class TelegramService {
         try {
             const telegramUsers =
                 (await TelegramUserRepository.findAll(
-                    {}, // Tìm tất cả
+                    {},
                     {
                         limit: 9999,
                     }

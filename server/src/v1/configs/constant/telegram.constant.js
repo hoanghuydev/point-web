@@ -8,7 +8,7 @@ const TELEGRAM_COMMANDS = {
 
 const TELEGRAM_MESSAGES = {
     WELCOME:
-        'Chào mừng đến với Credit-Web Bot! \nSử dụng /login <username> <password> để đăng nhập.',
+        'Chào mừng đến với Credit-Web Bot! \nSử dụng /login <username> <password> để đăng nhập.\n/help để xem danh sách lệnh',
     LOGIN_SYNTAX: 'Sai cú pháp. Vui lòng sử dụng: /login <username> <password>',
     LOGIN_SUCCESS:
         'Đăng nhập thành công! Chat ID của bạn đã được lưu trong hệ thống.',
@@ -28,6 +28,7 @@ const TELEGRAM_MESSAGES = {
   /help - Hiển thị danh sách lệnh`,
     STATUS_LOGGED_IN: 'Bạn đang đăng nhập với tài khoản: ',
     STATUS_NOT_LOGGED_IN: 'Bạn chưa đăng nhập.',
+    INVALID_COMMAND: 'Lệnh không hợp lệ. Vui lòng sử dụng lệnh hợp lệ.',
 };
 
 module.exports = {

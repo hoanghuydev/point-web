@@ -107,4 +107,9 @@ export default {
         const chatId = msg.chat.id;
         bot.sendMessage(chatId, TELEGRAM_MESSAGES.HELP);
     },
+
+    handleInvalidCommand: (bot, msg) => {
+        const chatId = msg.chat.id;
+        bot.sendMessage(chatId, TELEGRAM_MESSAGES.INVALID_COMMAND);
+    },
 };

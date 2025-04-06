@@ -19,24 +19,11 @@ export function initializeTelegramBot() {
     }
 
     try {
-        if (telegramConfig.TELEGRAM_WEBHOOK_URL) {
-            bot = new TelegramBot(telegramConfig.TELEGRAM_BOT_TOKEN, {
-                webHook: {
-                    port: process.env.PORT || 9000,
-                },
-            });
-
-            bot.setWebHook(telegramConfig.TELEGRAM_WEBHOOK_URL);
-            console.log(
-                `Telegram bot webhook set to ${telegramConfig.TELEGRAM_WEBHOOK_URL}`
-            );
-        } else {
-            bot = new TelegramBot(
-                telegramConfig.TELEGRAM_BOT_TOKEN,
-                telegramConfig.POLLING_OPTIONS
-            );
-            console.log('Telegram bot started with long polling');
-        }
+        const options = {
+            ...telegramConfig.POLLING_OPTIONS,
+            request: telegramConfig.REQUEST_OPTIONS,
+        };
+        bot = new TelegramBot(telegramConfig.TELEGRAM_BOT_TOKEN, options);
 
         registerCommands(bot);
 
@@ -44,72 +31,10 @@ export function initializeTelegramBot() {
             console.error('Telegram bot error:', error);
         });
 
-        bot.on('polling_error', (error) => {
-            console.error('Telegram polling error:', error);
-
-            if (error.code) {
-                console.error('Error code:', error.code);
-            }
-
-            if (error.response) {
-                console.error('Response status:', error.response.statusCode);
-                console.error('Response body:', error.response.body);
-            }
-
-            if (error.cause) {
-                console.error('Error cause:', error.cause);
-            }
-
-            if (
-                error.code === 'ETIMEDOUT' ||
-                error.code === 'ECONNRESET' ||
-                error.code === 'ENOTFOUND'
-            ) {
-                console.log(
-                    'Network connection issues detected, will retry automatically...'
-                );
-            }
-
-            pollingErrorCount++;
-
-            if (pollingErrorCount >= MAX_POLLING_ERRORS) {
-                console.log('Too many polling errors, restarting polling...');
-                restartPolling();
-            }
-        });
-
-        bot.on('webhook_error', (error) => {
-            console.error('Telegram webhook error:', error);
-        });
-
         return bot;
     } catch (error) {
         console.error('Failed to initialize Telegram bot:', error);
         return null;
-    }
-}
-
-/**
- * Khởi động lại chế độ polling khi gặp nhiều lỗi
- */
-function restartPolling() {
-    try {
-        if (bot) {
-            bot.stopPolling();
-
-            setTimeout(() => {
-                console.log('Restarting Telegram bot polling...');
-
-                bot.startPolling({
-                    restart: true,
-                    ...telegramConfig.POLLING_OPTIONS.polling,
-                });
-
-                pollingErrorCount = 0;
-            }, POLLING_RESTART_TIMEOUT);
-        }
-    } catch (error) {
-        console.error('Error restarting polling:', error);
     }
 }
 

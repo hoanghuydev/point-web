@@ -5,6 +5,7 @@ import { FaPhone, FaPhoneVolume } from 'react-icons/fa';
 import zaloIcon from '@/assets/platform/zalo.svg';
 import messengerIcon from '@/assets/platform/messenger.svg';
 import { toast } from 'react-toastify';
+import TelegramService from '@/features/telegram/telegramServices';
 interface CallbackFormData {
   phoneNumber: string;
 }
@@ -17,11 +18,17 @@ const FloatingContact: React.FC = () => {
     try {
       // Here you would typically make an API call to submit the callback request
       console.log('Callback requested for:', values.phoneNumber);
-      toast.success('We will call you back soon!');
-      setIsModalOpen(false);
-      form.resetFields();
+      await TelegramService.submitCallBack(values.phoneNumber).then((res) => {
+        if (res.err === 0) {
+          toast.success('Chúng tôi sẽ gọi lại bạn sớm nhất có thể!');
+          setIsModalOpen(false);
+          form.resetFields();
+        } else {
+          toast.error(res.mes);
+        }
+      });
     } catch (error) {
-      toast.error('Failed to submit callback request');
+      toast.error('Lỗi khi gửi yêu cầu gọi lại');
     }
   };
 

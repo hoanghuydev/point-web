@@ -1,19 +1,25 @@
 import dotenv from 'dotenv';
+import https from 'https';
 dotenv.config();
 
 const telegramConfig = {
     TELEGRAM_BOT_TOKEN: process.env.TELEGRAM_BOT_TOKEN,
-    TELEGRAM_WEBHOOK_URL: process.env.TELEGRAM_WEBHOOK_URL,
     TELEGRAM_ADMIN_CHAT_IDS: process.env.TELEGRAM_ADMIN_CHAT_IDS
         ? process.env.TELEGRAM_ADMIN_CHAT_IDS.split(',')
         : [],
     POLLING_OPTIONS: {
         polling: {
-            interval: 2000,
-            timeout: 10,
-            limit: 100,
-            retryTimeout: 5000,
+            interval: 1000,
             autoStart: true,
+            params: {
+                timeout: 60, // Long polling timeout
+            },
+        },
+    },
+    REQUEST_OPTIONS: {
+        agentOptions: {
+            keepAlive: true,
+            family: 4,
         },
     },
 };
