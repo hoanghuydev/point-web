@@ -82,7 +82,7 @@ const HistoryTaskTable = () => {
   }
 
   return (
-    <div className="w-[100%]">
+    <div className="w-[100%] overflow-x-auto min-w-[640px]">
       <Table<Task>
         loading={loading}
         dataSource={tasks}

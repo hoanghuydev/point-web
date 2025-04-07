@@ -32,8 +32,9 @@ const OrderTable: React.FC = () => {
             });
     }, [currentPage, limit]);
     return (
-        <div className="w-[100%]">
+        <div className="w-[100%] overflow-x-auto min-w-[800px]">
         <Table<Transaction>
+          
           loading={loading}
           dataSource={orders}
           bordered={true}
@@ -80,7 +81,7 @@ const OrderTable: React.FC = () => {
 
         </Table>
         <div
-          className="py-5 bg-[#F0F2FE]"
+          className="py-5 bg-[#F0F2FE] w-[100%]"
           style={{
             borderWidth: '1px',
             borderColor: '#D9D8FF',
