@@ -1,6 +1,5 @@
 import { TaskStatus } from '@/models/enums';
 import { Task } from '@/models';
-import React from 'react';
 import { Button, Popconfirm, Space, Tooltip } from 'antd';
 import {
   EditOutlined,

@@ -1,9 +1,8 @@
 import React from 'react';
-import { Layout, Space, Typography, Divider } from 'antd';
-import { GithubOutlined, HeartOutlined } from '@ant-design/icons';
+import { Space, Typography } from 'antd';
+import { HeartOutlined } from '@ant-design/icons';
 
-const { Footer: AntFooter } = Layout;
-const { Text, Link } = Typography;
+const { Text } = Typography;
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();

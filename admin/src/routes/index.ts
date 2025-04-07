@@ -12,7 +12,6 @@ import Reward from '@/pages/Reward/Reward';
 import RewardDetail from '@/pages/RewardDetail/RewardDetail';
 import Adsverment from '@/pages/Adsverment/Adsverment';
 import Settings from '@/pages/Settings/Settings';
-import TaskReview from '@/pages/TaskReview/TaskReview';
 export interface RouteType {
   path: string;
   element: React.ComponentType;

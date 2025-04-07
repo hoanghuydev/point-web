@@ -5,7 +5,7 @@ import { User } from '@/models';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/utils/constant';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 interface UserProfileProps {
   user: User | null;

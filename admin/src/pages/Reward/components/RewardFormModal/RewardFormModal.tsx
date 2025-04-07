@@ -9,15 +9,10 @@ import {
   Upload,
   Space,
   Tag,
-  message,
   Switch,
   Typography,
 } from 'antd';
-import {
-  PlusOutlined,
-  UploadOutlined,
-  MinusCircleOutlined,
-} from '@ant-design/icons';
+import { PlusOutlined, UploadOutlined } from '@ant-design/icons';
 import { Reward } from '@/models';
 import { RewardType } from '@/models/enums';
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface';
@@ -298,7 +293,7 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
           label="Hình ảnh"
           rules={[
             {
-              validator: (_, value) => {
+              validator: () => {
                 if (!reward && fileList.length === 0) {
                   return Promise.reject('Vui lòng tải lên hình ảnh');
                 }

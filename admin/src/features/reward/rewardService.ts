@@ -27,10 +27,12 @@ const RewardService = {
     formData.append('type', data?.type || '');
     formData.append('points', data?.points?.toString() || '');
     formData.append('image', image);
-    // stock must equal code length when type is Voucher
-    data?.codes?.forEach((code) => {
-      formData.append('code', code);
-    });
+
+    if (data?.codes && data.codes.length > 0) {
+      data.codes.forEach((code) => {
+        formData.append('code', code);
+      });
+    }
 
     const res = await axiosToken.post<AbstractResponse<Reward>>(
       `${routePath}`,
@@ -68,10 +70,12 @@ const RewardService = {
     formData.append('points', data?.points?.toString() || '');
     formData.append('image', image);
 
-    data?.codes?.forEach((code) => {
-      formData.append('code', code);
-    });
-    // stock must equal code length when type is Voucher
+    if (data?.codes && data.codes.length > 0) {
+      data.codes.forEach((code) => {
+        formData.append('code', code);
+      });
+    }
+
     const res = await axiosToken.put<AbstractResponse<Reward>>(
       `${routePath}/${id}`,
       formData,

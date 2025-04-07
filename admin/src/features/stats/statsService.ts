@@ -1,6 +1,5 @@
 import AbstractResponse from '@/models/responses/AbstractResponseModel';
 import { axiosToken } from '../../axios';
-import { User } from '@/models';
 import { AxiosError } from 'axios';
 import { ErrorResponse } from 'react-router-dom';
 const routePath = '/stats';

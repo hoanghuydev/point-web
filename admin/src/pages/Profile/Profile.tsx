@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Card, Tabs, Spin } from 'antd';
 import { useSelector } from 'react-redux';
 import { authStateSelector } from '@/redux/selector';
@@ -8,12 +8,9 @@ import { toast } from 'react-toastify';
 
 const Profile: React.FC = () => {
   const { me } = useSelector(authStateSelector);
-  const [loading, setLoading] = useState(false);
-  const [refreshKey, setRefreshKey] = useState(0);
 
   const handleUpdateSuccess = () => {
     toast.success('Thông tin đã được cập nhật thành công!');
-    setRefreshKey((prev) => prev + 1);
   };
 
   const items = [

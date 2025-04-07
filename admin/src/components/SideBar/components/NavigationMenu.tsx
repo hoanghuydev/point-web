@@ -6,11 +6,7 @@ import {
   TeamOutlined,
   SettingOutlined,
   ProfileOutlined,
-  CheckCircleOutlined,
-  OrderedListOutlined,
   GiftOutlined,
-  TrophyOutlined,
-  ShoppingOutlined,
   FileProtectOutlined,
 } from '@ant-design/icons';
 import { authStateSelector } from '@/redux/selector';

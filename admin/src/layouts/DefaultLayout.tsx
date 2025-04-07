@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Layout, ConfigProvider, theme, FloatButton } from 'antd';
+import { Layout, FloatButton } from 'antd';
 import Footer from '@/components/Footer/Footer';
 import Sidebar from '@/components/SideBar/Sidebar';
 import Header from '@/components/Header/Header';
-import { QuestionCircleOutlined, UpOutlined } from '@ant-design/icons';
+import { UpOutlined } from '@ant-design/icons';
 
 const { Content } = Layout;
 

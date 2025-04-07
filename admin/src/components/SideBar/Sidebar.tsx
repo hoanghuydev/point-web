@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Layout, Drawer, theme } from 'antd';
+import { Layout, Drawer } from 'antd';
 import { useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import NavigationMenu from './components/NavigationMenu';
@@ -28,10 +28,6 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const [openKeys, setOpenKeys] = useState<string[]>([]);
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
-
-  const {
-    token: { colorBgContainer },
-  } = theme.useToken();
 
   useEffect(() => {
     const pathSnippets = location.pathname.split('/').filter((i) => i);

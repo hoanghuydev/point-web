@@ -13,7 +13,6 @@ interface UserSelectProps {
   value?: string | string[];
   onChange?: (value: string | string[]) => void;
   roles: UserRole[];
-  label?: string;
 }
 
 const UserSelect: React.FC<UserSelectProps> = ({
@@ -22,7 +21,6 @@ const UserSelect: React.FC<UserSelectProps> = ({
   value,
   onChange,
   roles,
-  label,
 }) => {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(false);

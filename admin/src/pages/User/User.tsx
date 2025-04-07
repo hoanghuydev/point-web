@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Card, Button, Spin, Select } from 'antd';
-import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';
+import { ReloadOutlined } from '@ant-design/icons';
 import UserTable from './components/UserTable/UserTable';
 import UserUpdateModal from './components/UserUpdateModal/UserUpdateModal';
 import { User } from '@/models';

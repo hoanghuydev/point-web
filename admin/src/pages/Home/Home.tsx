@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Typography, Card, Row, Col, Statistic, Button } from 'antd';
+import { Typography, Card, Row, Col, Button } from 'antd';
 import { RocketOutlined } from '@ant-design/icons';
 import { useSelector } from 'react-redux';
 import { authStateSelector } from '@/redux/selector';

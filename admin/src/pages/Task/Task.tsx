@@ -5,7 +5,7 @@ import TaskTable from './components/TaskTable/TaskTable';
 import TaskFormModal from './components/TaskFormModal/TaskFormModal';
 import TaskFilter from './components/TaskFilter/TaskFilter';
 import TaskService from '@/features/task/taskService';
-import { Task as TaskModel, User as UserModel } from '@/models';
+import { Task as TaskModel } from '@/models';
 import { UserRole } from '@/models/enums';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';

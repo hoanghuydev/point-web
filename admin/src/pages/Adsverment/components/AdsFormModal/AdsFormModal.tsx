@@ -1,14 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Modal,
-  Form,
-  Input,
-  Button,
-  InputNumber,
-  Upload,
-  message,
-  Typography,
-} from 'antd';
+import { Modal, Form, Input, Button, InputNumber, Upload, message } from 'antd';
 import { UploadOutlined } from '@ant-design/icons';
 import { Advertisement } from '@/models';
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface';
@@ -175,7 +166,7 @@ const AdsFormModal: React.FC<AdsFormModalProps> = ({
           label="Hình ảnh"
           rules={[
             {
-              validator: (_, value) => {
+              validator: () => {
                 if (!ad && fileList.length === 0) {
                   return Promise.reject('Vui lòng tải lên hình ảnh');
                 }

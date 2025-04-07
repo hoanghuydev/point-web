@@ -1,5 +1,4 @@
-import React from 'react';
-import { Table, Button, Space, Popconfirm, Input, Tag, Tooltip } from 'antd';
+import { Table, Button, Space, Popconfirm, Input, Tooltip } from 'antd';
 import {
   DeleteOutlined,
   EditOutlined,
