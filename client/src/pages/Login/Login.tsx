@@ -110,7 +110,7 @@ const Login: React.FC = () => {
               to={ROUTES.REGISTER}
               className="text-[#291D4C] font-medium ml-1"
             >
-              Đăng kí ngay!
+              Đăng ký ngay!
             </Link>
           </p>
         </div>

@@ -26,9 +26,9 @@ const Home = () => {
     <div>
       <CommonBanner
         mainTitle="Tuyển Dụng Cộng Tác Viên Online"
-        subtitle="Làm việc trên mạng internet , facebook , zalo ,discord,TiKTok, shopee"
+        subtitle="Làm việc trên mạng internet, facebook, zalo ,discord,TiKTok, shopee"
         description="Hoàn Toàn Miễn Phí - Cam Kết Không Thu Tiền Phí CTV"
-        additionalText="Hoạt động đều đặn , nhiệm vụ mỗi ngày , kiếm thêm thu nhập online hoàn toàn miễn phí"
+        additionalText="Hoạt động đều đặn, nhiệm vụ mỗi ngày, kiếm thêm thu nhập online hoàn toàn miễn phí"
       />
       <InfoSection
         title="Bạn Đã Từng Làm Các Nhiệm Vụ Trên Mạng Internet Rồi ?"
@@ -40,18 +40,18 @@ const Home = () => {
             </p>
             <p>Các chuỗi nhiệm vụ cập nhật mới liên tục mỗi ngày !!!!</p>
             <p>
-              Cam kết FREE 100% không thu phí , không đặt cọc , không bắt thanh
-              toán tiền , không cần bạn cung cấp bất cứ chi phí gì cho các hoạt
+              Cam kết FREE 100% không thu phí, không đặt cọc, không bắt thanh
+              toán tiền, không cần bạn cung cấp bất cứ chi phí gì cho các hoạt
               động trên hệ thống của chúng tôi .
             </p>
             <p>
-              Một ngày , bạn chỉ việc đăng nhập vào tài khoản , nhận các nhiệm
-              vụ Hoàn Toàn Miễn Phí , và hoàn thành nó theo hướng dẫn , và nhận
+              Một ngày, bạn chỉ việc đăng nhập vào tài khoản, nhận các nhiệm
+              vụ Hoàn Toàn Miễn Phí, và hoàn thành nó theo hướng dẫn, và nhận
               thưởng .
             </p>
             <p>
               Đã sẵn sàng để nhận thưởng ? Hãy đăng ký một tài khoản Hoàn Toàn
-              Miễn Phí , và Cam Kết Miễn Phí Trọn Đời !!!!!
+              Miễn Phí, và Cam Kết Miễn Phí Trọn Đời !!!!!
             </p>
           </div>
         }
@@ -77,13 +77,13 @@ const Home = () => {
               các định hướng công nghệ tốt hơn tới cộng đồng .
             </p>
             <p>
-              Chúng tôi xây dựng các website , chúng tôi xây dựng các ứng dụng
-              trên điện thoại cho khách hàng , sau đó , chúng tôi nhận được các
+              Chúng tôi xây dựng các website, chúng tôi xây dựng các ứng dụng
+              trên điện thoại cho khách hàng, sau đó, chúng tôi nhận được các
               yêu cầu (OFFERS) của khách hàng .
             </p>
             <p>
-              Các yêu cầu đó rất cụ thể , như truy cập 1 website trong thời gian
-              nhất định , tải 1 app trên store , tải 1 game trên store , chơi
+              Các yêu cầu đó rất cụ thể, như truy cập 1 website trong thời gian
+              nhất định, tải 1 app trên store, tải 1 game trên store, chơi
               game 10 phút mỗi ngày, ...... các yêu cầu đều được hướng dẫn cụ
               thể .
             </p>
@@ -104,16 +104,16 @@ const Home = () => {
         content={
           <div className="font-bold flex flex-col gap-2">
             <p>
-              Nếu bạn đăng ký dựa trên một đường link giới thiệu , bạn sẽ được
-              nhận 1 phần thưởng nhỏ , và đương nhiên , người sở hữu đường link
-              giới thiệu đó sau khi giới thiệu cho bạn và bạn đăng ký , họ cũng
+              Nếu bạn đăng ký dựa trên một đường link giới thiệu, bạn sẽ được
+              nhận 1 phần thưởng nhỏ, và đương nhiên, người sở hữu đường link
+              giới thiệu đó sau khi giới thiệu cho bạn và bạn đăng ký, họ cũng
               được 1 phần thưởng nhỏ .
             </p>
             <p>
-              Hệ Thống Phát Triển Marketing Affilicate Chuẩn Thế Giới !!!!!!
+              Hệ Thống Phát Triển Marketing Affiliate Chuẩn Thế Giới !!!!!!
             </p>
             <p>
-              Tăng thu nhập của bạn mỗi ngày , và giúp bạn của bạn tăng thu nhập
+              Tăng thu nhập của bạn mỗi ngày, và giúp bạn của bạn tăng thu nhập
               mỗi ngày .
             </p>
           </div>

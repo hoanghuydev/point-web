@@ -76,7 +76,7 @@ const listNavItems: NavItemInterface[] = [
   },
   {
     label: 'Hỗ Trợ',
-    href: ROUTES.MISSION,
+    href: ROUTES.SUPPORT,
     dropDown: true,
     items: [
       { label: 'FAQ', href: '#' },

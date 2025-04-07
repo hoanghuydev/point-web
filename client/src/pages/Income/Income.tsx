@@ -23,8 +23,8 @@ const Income = () => {
       <CommonBanner
         mainTitle="Công Việc Làm Online"
         subtitle="Làm việc tại bất cứ đâu bạn muốn !!! Hoàn Toàn Tự Do Và Miễn Phí !!!"
-        description="Hoàn Toàn Miễn Phí - Cam Kết Không Thu Tiền Phí CTV"
-        additionalText="Làm nhiệm vụ mỗi ngày , kiếm thêm thu nhập online hoàn toàn miễn phí"
+        description="Hoàn Toàn Miễn Phí - Cam Kết Không Thu Phí CTV"
+        additionalText="Làm nhiệm vụ mỗi ngày, kiếm thêm thu nhập online hoàn toàn miễn phí"
       />
       <InfoSection
         title="Làm cách nào để kiếm thêm thu nhập bằng việc làm nhiệm vụ?"

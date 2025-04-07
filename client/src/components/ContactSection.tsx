@@ -12,8 +12,8 @@ const ContactSection: React.FC = () => {
           Nếu tôi muốn gửi câu hỏi và nhận các thông tin thêm?
         </h2>
         <p className="text-[#291D4C] text-sm md:text-lg mb-8 max-w-4xl mx-auto">
-          Chúng tôi ở đây để giúp đỡ, hãy bắm ngay vào link để they cập thông
-          tin trợ trợ và liên hệ trực tiếp với chúng tôi!
+          Chúng tôi ở đây để giúp đỡ, hãy bấm ngay vào link để cập thông
+          tin trợ giúp và liên hệ trực tiếp với chúng tôi!
         </p>
         <Button type="link" className="flex items-center mx-auto">
           <span className="text-[#291D4C] text-sm flex gap-1 flex-wrap justify-center items-center  md:text-base font-medium mr-2">

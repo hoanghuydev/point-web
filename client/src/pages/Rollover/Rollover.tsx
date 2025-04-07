@@ -105,7 +105,7 @@ const Rollover = () => {
         cardItems={cardItems}
         mainTitle="Dịch vụ đáo rút tín dụng tại TP HCM"
         subtitle="Nhanh Chóng - Bảo Mật - Uy Tín - Lịch Sự - Chu Đáo - Phí 1,5%"
-        description="Hỗ trợ rút tiền , đáo hạn tận nơi"
+        description="Hỗ trợ rút tiền, đáo hạn tận nơi"
         additionalText="Hoạt động trên toàn bộ khu vực TP HCM "
       />
       <InfoSection
@@ -117,8 +117,8 @@ const Rollover = () => {
               rộng khắp các khu vực của thành phố .
             </p>
             <p>
-              Đảm bảo dịch vụ nhanh nhẹn , uy tín , bảo mật thông tin khách hàng
-              , hạn chế tối đa các sự cố có thể xảy ra , .....
+              Đảm bảo dịch vụ nhanh nhẹn, uy tín, bảo mật thông tin khách hàng
+             , hạn chế tối đa các sự cố có thể xảy ra, .....
             </p>
             <p>
               Hỗ trợ mở thêm thẻ tín dụng, nâng hạn mức thẻ, tuyển dụng đại lý

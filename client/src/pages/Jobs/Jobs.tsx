@@ -1,4 +1,3 @@
-
 import CommonBanner from '@/components/CommonBanner';
 import InfoSection from '@/components/InfoSection';
 import { ROUTES } from '@/utils/constant';
@@ -7,24 +6,24 @@ const bannerImages: string[] = [];
 // Using import.meta.glob
 const imageModules = import.meta.glob('/src/assets/page4/*.webp', { eager: true });
 Object.values(imageModules).forEach((module: any) => {
-  bannerImages.push(module.default);
+    bannerImages.push(module.default);
 });
 
 // Sort the number from the path
 bannerImages.sort((a, b) => {
-  const aNum = parseInt(a.match(/\/(\d+)\.webp/)?.[1] || '0');
-  const bNum = parseInt(b.match(/\/(\d+)\.webp/)?.[1] || '0');
-  return aNum - bNum;
+    const aNum = parseInt(a.match(/\/(\d+)\.webp/)?.[1] || '0');
+    const bNum = parseInt(b.match(/\/(\d+)\.webp/)?.[1] || '0');
+    return aNum - bNum;
 });
 bannerImages.unshift('');
 const Jobs = () => {
-  return (
+    return (
     <div>
       <CommonBanner
         mainTitle="Hướng Dẫn Các Công Việc"
         subtitle="Từng Bước Thao Tác Làm Nhiệm Vụ Rõ Ràng Chi Tiết"
-        description="Hoàn Toàn Miễn Phí - Cam Kết Không Thu Tiền Phí CTV"
-        additionalText="Hoạt động đều đặn , nhiệm vụ mỗi ngày , kiếm thêm thu nhập online hoàn toàn miễn phí"
+        description="Hoàn Toàn Miễn Phí - Cam Kết Không Thu Phí CTV"
+        additionalText="Hoạt động đều đặn, nhiệm vụ mỗi ngày, kiếm thêm thu nhập online hoàn toàn miễn phí"
       />
       <InfoSection
         title="Đăng bài viết với nội dung có sẵn lên tường Facebook / trang cá nhân Zalo / Viber, và các nền tảng mạng xã hội"
@@ -121,7 +120,7 @@ const Jobs = () => {
                 Bước 5: Chờ một chút để ứng dụng tải về và cài đặt vào điện
                 thoại của bạn.
               </p>
-              <p>Bước 6: Khi tải xong, bạn có thể mở ứng dụng và sử dụng</p>
+              <p>Bước 6: Khi tải xong, bạn có thể mở ứng dụng và sử dụng.</p>
             </div>
           </div>
         }
@@ -154,7 +153,7 @@ const Jobs = () => {
         reverse
       />
     </div>
-  );
+    );
 };
 
 export default Jobs;

@@ -37,8 +37,8 @@ const Solutions = () => {
           Tại Sao Tôi Lại Được Nhận Thưởng Nhờ Làm Nhiệm Vụ Online ???
         </h3>
         <p className="text-[14px] md:text-[18px] text-[#291D4C] text-center">
-          Hệ thống nhiệm vụ của chúng tôi hoàn toàn hợp pháp , không vi phạm ,và
-          hoàn toàn dựa trên tinh thần Tự Nguyện Làm , không ép buộc .
+          Hệ thống nhiệm vụ của chúng tôi hoàn toàn hợp pháp, không vi phạm ,và
+          hoàn toàn dựa trên tinh thần Tự Nguyện Làm, không ép buộc .
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {listReason.map((reason, index) => (
