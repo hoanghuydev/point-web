@@ -3,42 +3,20 @@ import * as Yup from 'yup';
 import { USER_STATUS } from '../configs/constant/user.constant';
 export const updateUserSchema = Yup.object()
     .shape({
-        fullName: Yup.string().max(
-            100,
-            'Full name must be less than 100 characters.'
-        ),
-        email: Yup.string()
-            .email('Invalid email address.')
-            .max(320, 'Email must be less than 320 characters.'),
+        fullName: Yup.string(),
+        username: Yup.string(),
+        email: Yup.string().email('Invalid email address.'),
         phone: Yup.string().matches(
             /^(?:\+84|0)(?:3[2-9]|5[6|8|9]|7[0|6-9]|8[1-5]|9[0-9])[0-9]{7}$/,
             'Invalid Vietnamese phone number.'
         ),
         address: Yup.string(),
-        zalo: Yup.string().matches(
-            /^(?:https?:\/\/)?(?:www\.)?zalo\.me\/[a-zA-Z0-9_-]+$/,
-            'Invalid Zalo URL.'
-        ),
-        facebook: Yup.string().matches(
-            /^(?:https?:\/\/)?(?:www\.)?facebook\.com\/[a-zA-Z0-9._-]+(?:\/)?(?:\?.*)?$/,
-            'Invalid Facebook URL.'
-        ),
-        tiktok: Yup.string().matches(
-            /^(?:https?:\/\/)?(?:www\.)?tiktok\.com\/(?:@)?[a-zA-Z0-9._-]+(?:\/)?(?:\?.*)?$/,
-            'Invalid TikTok URL.'
-        ),
-        shopee: Yup.string().matches(
-            /^(?:https?:\/\/)?(?:www\.)?shopee\.vn\/[a-zA-Z0-9_-]+$/,
-            'Invalid Shopee URL.'
-        ),
-        telegram: Yup.string().matches(
-            /^(?:https?:\/\/)?(?:www\.)?t\.me\/[a-zA-Z0-9_-]+$/,
-            'Invalid Telegram URL.'
-        ),
-        viber: Yup.string().matches(
-            /^(?:https?:\/\/)?(?:www\.)?viber\.com\/[a-zA-Z0-9_-]+$/,
-            'Invalid Viber URL.'
-        ),
+        zalo: Yup.string(),
+        facebook: Yup.string(),
+        tiktok: Yup.string(),
+        shopee: Yup.string(),
+        telegram: Yup.string(),
+        viber: Yup.string(),
         status: Yup.string().oneOf(
             Object.values(USER_STATUS),
             'Invalid status.'
