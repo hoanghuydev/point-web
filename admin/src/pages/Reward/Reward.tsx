@@ -112,8 +112,11 @@ const RewardPage: React.FC = () => {
     try {
       const data = {
         ...values,
-        codes,
+        code: codes,
       };
+
+      console.log("submit value", values);
+      
 
       let response;
 
@@ -122,7 +125,7 @@ const RewardPage: React.FC = () => {
         response = await RewardService.updateReward(
           selectedReward._id,
           data,
-          selectedFile || new File([], 'dummy.jpg')
+          selectedFile
         );
       } else {
         // Create new reward

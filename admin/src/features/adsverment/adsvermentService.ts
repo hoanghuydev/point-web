@@ -37,15 +37,14 @@ const AdsvermentService = {
   async update(
     id: string,
     data: Partial<Advertisement>,
-    image: File
+    image: File | null
   ): Promise<Advertisement> {
     const formData = new FormData();
     formData.append('title', data.title || '');
     formData.append('content', data.content || '');
-    formData.append('image', image);
+    if(image)  formData.append('image', image);
     formData.append('url', data.url || '');
     formData.append('priority', data.priority?.toString() || '');
-    formData.append('createdBy', (data.createdBy as string) || '');
 
     const res = await axiosToken.put<AbstractResponse<Advertisement>>(
       `${routePath}/${id}`,

@@ -3,7 +3,7 @@ import * as Yup from 'yup';
 // Register Schema
 export const registerSchema = Yup.object()
     .shape({
-        fullname: Yup.string().max(100, 'Full name must be less than 100 characters.').required('Full name is a required field.'),
+        fullname: Yup.string().max(50, 'Full name must be less than 50 characters.').required('Full name is a required field.'),
         username: Yup.string().min(6, "Username must be more than 6 characters.").max(320, 'Username must be less than 320 characters.').required('Username is a required field.'),
         email: Yup.string()
             .email('Invalid email address.')

@@ -14,7 +14,7 @@ const StatsService = {
       (async () => {
         try {
           const resp = await axiosToken.get(routePath + '/home');
-          resolve(resp.data);
+          resolve(resp.data.data);
         } catch (error) {
           const axiosError = error as AxiosError<ErrorResponse>;
           reject(axiosError.response?.data || error);

@@ -62,6 +62,7 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
   useEffect(() => {
     if (visible) {
       form.resetFields();
+      
       if (reward) {
         form.setFieldsValue({
           name: reward.name,
@@ -71,7 +72,7 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
           type: reward.type,
           isActive: reward.isActive,
         });
-        setCodes(reward.codes || []);
+        setCodes(reward.code || []);
         setRewardType(reward.type);
 
         // Display existing image
@@ -121,7 +122,7 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
   };
 
   const handleInputConfirm = () => {
-    if (inputValue && !codes.includes(inputValue)) {
+    if (inputValue) {
       setCodes([...codes, inputValue]);
     }
     setInputVisible(false);

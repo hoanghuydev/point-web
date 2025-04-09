@@ -18,7 +18,7 @@ const RewardService = {
 
   async createRewardWithCodesAndImage(
     data: Partial<Reward>,
-    image: File
+    image: File | null
   ): Promise<AbstractResponse<Reward>> {
     const formData = new FormData();
     formData.append('name', data?.name || '');
@@ -26,10 +26,10 @@ const RewardService = {
     formData.append('stock', data?.stock?.toString() || '');
     formData.append('type', data?.type || '');
     formData.append('points', data?.points?.toString() || '');
-    formData.append('image', image);
+    if(image) formData.append('image', image);
 
-    if (data?.codes && data.codes.length > 0) {
-      data.codes.forEach((code) => {
+    if (data?.code && data.code.length > 0) {
+      data.code.forEach((code) => {
         formData.append('code', code);
       });
     }
@@ -60,7 +60,7 @@ const RewardService = {
   async updateReward(
     id: string,
     data: Partial<Reward>,
-    image: File
+    image: File | null
   ): Promise<AbstractResponse<Reward>> {
     const formData = new FormData();
     formData.append('name', data?.name || '');
@@ -68,10 +68,10 @@ const RewardService = {
     formData.append('stock', data?.stock?.toString() || '');
     formData.append('type', data?.type || '');
     formData.append('points', data?.points?.toString() || '');
-    formData.append('image', image);
+    if(image) formData.append('image', image);
 
-    if (data?.codes && data.codes.length > 0) {
-      data.codes.forEach((code) => {
+    if (data?.code && data.code.length > 0) {
+      data.code.forEach((code) => {
         formData.append('code', code);
       });
     }

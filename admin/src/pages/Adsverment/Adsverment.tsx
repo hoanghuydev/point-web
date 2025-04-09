@@ -85,6 +85,7 @@ const AdsvermentPage: React.FC = () => {
       toast.error('Please upload an image');
       return;
     }
+    console.log("submit value", values);
 
     setFormLoading(true);
     try {
@@ -93,7 +94,7 @@ const AdsvermentPage: React.FC = () => {
         await AdsvermentService.update(
           selectedAd._id,
           values,
-          selectedFile || new File([], 'dummy.jpg')
+          selectedFile
         );
         toast.success('Advertisement updated successfully');
       } else {

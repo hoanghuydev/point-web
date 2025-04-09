@@ -12,5 +12,5 @@ export interface Reward extends ActiveModel {
   type: RewardType;
   isActive: boolean;
   createdBy: string | User;
-  codes?: string[];
+  code?: string[];
 }
