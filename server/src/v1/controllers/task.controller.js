@@ -25,9 +25,11 @@ class TaskController {
     }
 
     async getAllTasks(req, res, next) {
+        console.log(req.body)
+        console.log(req.query)
         try {
+
             await validateSchema(pageSchema, req.query);
-            await validateSchema(taskQuerySchema, req.query);
             const tasks = await taskService.getAllTasks(req.query, req.user);
             return res.status(200).json({
                 err: 0,

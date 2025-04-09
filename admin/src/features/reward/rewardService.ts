@@ -26,6 +26,7 @@ const RewardService = {
     formData.append('stock', data?.stock?.toString() || '');
     formData.append('type', data?.type || '');
     formData.append('points', data?.points?.toString() || '');
+    formData.append('isActive', data?.isActive?.toString() || 'true')
     if(image) formData.append('image', image);
 
     if (data?.code && data.code.length > 0) {
@@ -68,6 +69,7 @@ const RewardService = {
     formData.append('stock', data?.stock?.toString() || '');
     formData.append('type', data?.type || '');
     formData.append('points', data?.points?.toString() || '');
+    formData.append('isActive', data?.isActive?.toString() || 'true')
     if(image) formData.append('image', image);
 
     if (data?.code && data.code.length > 0) {

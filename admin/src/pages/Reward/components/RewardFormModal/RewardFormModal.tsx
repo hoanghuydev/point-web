@@ -48,6 +48,7 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const isMobile = windowWidth < 768;
 
+
   useEffect(() => {
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
@@ -72,7 +73,12 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
           type: reward.type,
           isActive: reward.isActive,
         });
-        setCodes(reward.code || []);
+        if (reward.code) {
+          
+          setCodes([...reward.code]);
+        } else {
+          setCodes([]);
+        }
         setRewardType(reward.type);
 
         // Display existing image
@@ -103,13 +109,14 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
         toast.error('Số lượng mã voucher phải bằng số lượng tồn kho');
         return;
       }
-
+      
       onSubmit(values, codes);
+      setCodes([]);
     });
   };
 
-  const handleClose = (removedTag: string) => {
-    const newCodes = codes.filter((code) => code !== removedTag);
+  const handleClose = (removedTag: number) => {
+    const newCodes = codes.filter((code, i) => i !== removedTag);
     setCodes(newCodes);
   };
 
@@ -173,6 +180,7 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
       setCodes(newCodes);
     }
   };
+
 
   return (
     <Modal
@@ -252,10 +260,7 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
               placeholder="Nhập số lượng tồn kho"
               style={{ width: '100%' }}
               onChange={(value) => {
-                if (rewardType === RewardType.VOUCHER && value) {
-                  // Reset codes when stock changes for vouchers
-                  setCodes([]);
-                }
+                
               }}
             />
           </Form.Item>
@@ -318,11 +323,11 @@ const RewardFormModal: React.FC<RewardFormModalProps> = ({
             <Title level={5}>Mã Voucher</Title>
             <div className="mb-4 max-h-40 overflow-y-auto p-2 border border-gray-200 rounded">
               <Space size={[0, 8]} wrap>
-                {codes.map((code) => (
+                {codes.map((code, i) => (
                   <Tag
-                    key={code}
                     closable
-                    onClose={() => handleClose(code)}
+                    key={code + i}
+                    onClose={() => handleClose(i)}
                     style={{ marginBottom: 8 }}
                   >
                     {code}

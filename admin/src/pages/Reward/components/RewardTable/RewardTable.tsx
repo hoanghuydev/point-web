@@ -11,6 +11,8 @@ import { formatDate } from '@/utils/dateUtils';
 import RewardTypeTag from '@/components/RewardTypeTag/RewardTypeTag';
 import StatusTag from '@/components/StatusTag/StatusTag';
 import { useResponsive } from '@/components/ResponsiveWrapper/ResponsiveWrapper';
+import useDebouncedValue from '@/hooks/useDebouncedValue';
+import { useEffect, useState } from 'react';
 
 interface RewardTableProps {
   rewards: Reward[];
@@ -66,6 +68,15 @@ const RewardTable: React.FC<RewardTableProps> = ({
   onSearch,
 }) => {
   const { isMobile } = useResponsive();
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const debouncedSearchTerm = useDebouncedValue(searchTerm, 500);
+
+  
+
+  useEffect(() => {
+    onSearch(debouncedSearchTerm);
+  }, [debouncedSearchTerm]);
 
   const mobileColumns = [
     {
@@ -234,7 +245,8 @@ const RewardTable: React.FC<RewardTableProps> = ({
         <Input
           placeholder="Tìm kiếm phần thưởng"
           prefix={<SearchOutlined />}
-          onChange={(e) => onSearch(e.target.value)}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          value={searchTerm}
           style={{ width: isMobile ? '100%' : 300 }}
         />
       </div>

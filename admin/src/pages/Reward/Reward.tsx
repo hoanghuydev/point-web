@@ -21,50 +21,42 @@ const RewardPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [formModalVisible, setFormModalVisible] = useState(false);
   const [detailModalVisible, setDetailModalVisible] = useState(false);
-  const [selectedReward, setSelectedReward] = useState<RewardModel | null>(
-    null
-  );
+  const [selectedReward, setSelectedReward] = useState<RewardModel | null>(null);
   const [formLoading, setFormLoading] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [keyword, setKeyword] = useState('');
 
-  const fetchRewards = async (
-    page = 1,
-    limit = 10,
-    searchKeyword = keyword
-  ) => {
-    setLoading(true);
-    try {
-      const response = await RewardService.getAvailableRewards(
-        limit,
-        page,
-        searchKeyword
-      );
-      if (response.err === 0) {
-        setRewards(response.data.data);
-        setPaging(response.data.paging);
-      } else {
-        toast.error(response.mes || 'Failed to fetch rewards');
-      }
-    } catch (error) {
-      toast.error('Failed to fetch rewards');
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+
 
   useEffect(() => {
-    fetchRewards();
-  }, []);
+    if(loading) return;
+    setLoading(true);
+
+
+    RewardService.getAvailableRewards(
+      paging.items_per_page,
+      paging.current_page,
+      keyword
+    ).then((res) => {
+      setRewards(res.data.data);
+    })
+    .catch(() => toast.error('Failed to fetch rewards'))
+    .finally(() => {
+      setLoading(false);
+    })
+  }, [paging, keyword]);
 
   const handlePageChange = (page: number, pageSize: number) => {
-    fetchRewards(page, pageSize);
+    setPaging({
+      ...paging,
+      current_page: page,
+      items_per_page: pageSize,
+    });
   };
 
   const handleSearch = (value: string) => {
     setKeyword(value);
-    fetchRewards(1, paging.items_per_page, value);
+    setPaging({ ...paging, current_page: 1 });
   };
 
   const handleCreateReward = () => {
@@ -89,7 +81,10 @@ const RewardPage: React.FC = () => {
       const response = await RewardService.deleteReward(rewardId);
       if (response.err === 0) {
         toast.success('Reward deleted successfully');
-        fetchRewards(paging.current_page, paging.items_per_page);
+        setPaging({
+          ...paging,
+          current_page: 1,
+        });
       } else {
         toast.error(response.mes || 'Failed to delete reward');
       }
@@ -114,9 +109,6 @@ const RewardPage: React.FC = () => {
         ...values,
         code: codes,
       };
-
-      console.log("submit value", values);
-      
 
       let response;
 
@@ -147,7 +139,8 @@ const RewardPage: React.FC = () => {
             : 'Reward created successfully'
         );
         setFormModalVisible(false);
-        fetchRewards(paging.current_page, paging.items_per_page);
+        setPaging({
+          ...paging,        });
       } else {
         toast.error(response.mes || 'Operation failed');
       }
@@ -177,7 +170,7 @@ const RewardPage: React.FC = () => {
       </Button>
       <Button
         icon={<ReloadOutlined />}
-        onClick={() => fetchRewards(paging.current_page, paging.items_per_page)}
+        onClick={() => setPaging({ ...paging, current_page: 1 })}
         size={isMobile ? 'small' : 'middle'}
         block={isMobile}
       >

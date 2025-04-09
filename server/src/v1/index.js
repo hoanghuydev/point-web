@@ -24,7 +24,7 @@ app.use(
     cors({
         origin: function (origin, callback) {
             if (!origin) return callback(null, true);
-
+            console.log();
             const hostname = new URL(origin).hostname;
             const serverHostname = process.env.HOST || 'localhost';
             if (hostname === serverHostname) {

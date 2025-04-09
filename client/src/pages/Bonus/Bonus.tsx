@@ -13,7 +13,7 @@ import { TransactionStatus } from '@/models';
 
 const Bonus = () => {
   const [searchTerm, setSearchTerm] = useState('');
-  const debouncedSearchTerm = useDebouncedValue(searchTerm, 500);
+  const debouncedSearchTerm = useDebouncedValue(searchTerm, 400);
   const [ads, setAds] = useState<Advertisement[]>([]);
   useEffect(() => {
     advertisementService.findAll(8, 1)
