@@ -65,3 +65,22 @@ export const taskQuerySchema = Yup.object().shape({
         .integer('Points must be an integer.')
         .optional(),
 });
+
+export const taskQuerySchema = Yup.object().shape({
+    status: Yup.array().of(
+        Yup.string().oneOf(Object.values(TASK_STATUS), 'Invalid task status')
+    ),
+    assignedTo: Yup.array().of(Yup.string().optional()),
+    createdBy: Yup.array().of(Yup.string().optional()),
+    type: Yup.array().of(
+        Yup.mixed()
+            .oneOf(Object.values(TASK_TYPE), 'Invalid task type')
+            .optional()
+    ),
+    points: Yup.number()
+        .typeError('Points must be a number.')
+        .positive('Points must be a positive number.')
+        .integer('Points must be an integer.')
+        .optional(),
+});
+

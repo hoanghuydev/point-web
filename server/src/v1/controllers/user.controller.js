@@ -45,6 +45,7 @@ class UserController {
 
     async updateUser(req, res, next) {
         try {
+            console.log(req.body);
             await validateSchema(updateUserSchema, req.body);
             const updatedUser = await userService.updateUser(
                 req.user,

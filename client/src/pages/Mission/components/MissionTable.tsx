@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pagination, Table } from 'antd';
+import { Modal, Pagination, Table, Tooltip } from 'antd';
 import { Task, TaskStatus, TaskType } from '@/models';
 import taskService from '@features/task/taskService.ts';
 import { useSelector } from 'react-redux';
@@ -9,7 +9,12 @@ import taskAssignmentService from '@features/task/taskAssignmentService.ts';
 import { taskTypeMap } from '@/components/TaskTypeElements.tsx';
 import { ROUTES } from '@/utils/constant';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import TaskModal from '@/components/TaskModal';
 const { Column } = Table;
+import {
+  EyeOutlined,
+} from '@ant-design/icons';
 
 const MissionTable = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -19,9 +24,12 @@ const MissionTable = () => {
   const [loading, setLoading] = useState(false);
   const { me } = useSelector(authStateSelector);
   const navigate = useNavigate();
+  const [selectedTask, setSelectedTask] = useState<Task | null>(null);
+  const [preview, setPreview] = useState<Task | null>(null);
+
+  const [confirmLoading, setConfirmLoading] = useState(false);
 
   useEffect(() => {
-    console.log(currentPage);
     if (loading) return;
     setLoading(true);
     // chưa xử lý error
@@ -36,13 +44,24 @@ const MissionTable = () => {
       .finally(() => setLoading(false));
   }, [currentPage, limit]);
 
-  function handleTakeTask(id: string) {
-    taskAssignmentService.takeTask(id).then((task) => {
-      console.log(task);
-      const newData = tasks.map((t) => (t._id === id ? task : t));
-      setTasks(newData);
-      navigate(ROUTES.HISTORY);
-    });
+  function handleTakeTask() {
+    setConfirmLoading(true);
+    taskAssignmentService
+      .takeTask(selectedTask._id)
+      .then((task) => {
+        const newData = tasks.map((t) =>
+          t._id === selectedTask._id ? task : t
+        );
+        setTasks(newData);
+        navigate(ROUTES.HISTORY);
+      })
+      .then(() => {
+        toast.success('Nhận nhiệm vụ thành công');
+      })
+      .catch((err) => {
+        toast.error('Không thể nhận nhiệm vụ');
+      })
+      .finally(() => setConfirmLoading(false));
   }
 
   function Action({ task }: { task: Task }) {
@@ -50,7 +69,10 @@ const MissionTable = () => {
       return (
         <Button
           className="text-[#291D4C] p-2 text-center min-w-[100px] bg-[#D9D8FF]"
-          onClick={() => handleTakeTask(task._id)}
+          onClick={(e) => {
+            e.preventDefault();
+            setSelectedTask(task)     
+          }}
         >
           Nhận
         </Button>
@@ -71,6 +93,10 @@ const MissionTable = () => {
     return <></>;
   }
 
+  function handleCancel(): void {
+    setSelectedTask(null);
+  }
+
   return (
     <div className="w-[100%] overflow-x-auto min-w-[640px]">
       <Table<Task>
@@ -78,34 +104,33 @@ const MissionTable = () => {
         dataSource={tasks}
         bordered={true}
         pagination={false}
+
       >
         <Column<Task>
           dataIndex="title"
           title={<TableHeader text="Nhiệm vụ" />}
+          ellipsis={{ showTitle: true }}
           render={(text) => (
-            <div>
+            <Tooltip placement="topLeft" title={text}>
               <span className="font-bold">{text}</span>
-            </div>
+            </Tooltip>
           )}
         />
+
         <Column<Task>
-          className=""
+          ellipsis={{ showTitle: true }}
           dataIndex="description"
           title={<TableHeader text="Mô tả" />}
           render={(text) => (
-            <div>
+            <Tooltip placement="topLeft" title={text}>
               <span className="font-bold">{text}</span>
-            </div>
+            </Tooltip>
           )}
         />
         <Column<Task>
           dataIndex="points"
           title={<TableHeader text="Điểm thưởng" />}
-          render={(text) => (
-            <div>
-              <span className="font-bold">{text}</span>
-            </div>
-          )}
+          render={(text) => <span className="font-bold">{text}</span>}
         />
         <Column<Task>
           dataIndex="type"
@@ -116,6 +141,11 @@ const MissionTable = () => {
           title=""
           render={(_, task) => (
             <div className="flex justify-center gap-5">
+              <Button
+              onClick={() => setPreview(task)}
+                className="text-[#291D4C] p-2 px-4 text-center bg-[#D9D8FF]">
+                <EyeOutlined />
+              </Button>
               <Action task={task} />
             </div>
           )}
@@ -140,6 +170,19 @@ const MissionTable = () => {
           onChange={(page) => setCurrentPage(page)}
         />
       </div>
+      <Modal
+        title={`Xác nhận`}
+        open={selectedTask !== null}
+        onOk={() => handleTakeTask()}
+        confirmLoading={confirmLoading}
+        onCancel={handleCancel}
+      >
+        <p>
+          Bạn có muốn nhận nhiệm vụ{' '}
+          <span className="font-bold">{selectedTask?.title}</span> không?
+        </p>
+      </Modal>
+      <TaskModal onCancel={() => setPreview(null)} task={preview}/>
     </div>
   );
 };

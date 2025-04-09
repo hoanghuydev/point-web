@@ -94,15 +94,15 @@ const RewardDetailModal: React.FC<RewardDetailModalProps> = ({
       </Descriptions>
 
       {reward.type === RewardType.VOUCHER &&
-        reward.codes &&
-        reward.codes.length > 0 && (
+        reward.code &&
+        reward.code.length > 0 && (
           <>
             <Divider className={isMobile ? 'my-3' : ''} />
             <Title
               level={isMobile ? 5 : 4}
               className={isMobile ? 'text-base' : ''}
             >
-              Danh sách mã voucher ({reward.codes.length})
+              Danh sách mã voucher ({reward.code.length})
             </Title>
             <div
               className="overflow-y-auto p-2 border border-gray-200 rounded"
@@ -110,7 +110,7 @@ const RewardDetailModal: React.FC<RewardDetailModalProps> = ({
                 maxHeight: isMobile ? 150 : 200,
               }}
             >
-              {reward.codes.map((code, index) => (
+              {reward.code.map((code, index) => (
                 <Tag key={index} className="m-1">
                   {code}
                 </Tag>

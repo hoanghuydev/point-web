@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
 interface ButtonProps {
   id?: string;
-  onClick?: () => void;
+  onClick?: (e?: React.MouseEvent<HTMLButtonElement> ) => void;
   disabled?: boolean;
   secondary?: boolean;
   outline?: boolean;
