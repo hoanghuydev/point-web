@@ -2,6 +2,7 @@ import googleDriveStorage from '../storages/googleDrive.storage';
 import rewardRepository from '../repositories/reward.repository';
 import adversitementRepository from '../repositories/adversitement.repository';
 import createHttpError from 'http-errors';
+import localServerStorage from '../storages/localServer.storage';
 
 class AdvertisementService {
     async create(data, user, file){
@@ -32,13 +33,30 @@ class AdvertisementService {
             throw createHttpError.NotFound("Not found Advertisement with id " + id)
     }
 
-    async update(id, data){
+    async update(id, data, file){
         const adv = await adversitementRepository.findById(id);
 
         if (!adv) {
             throw createHttpError.NotFound('Advertisement not found');
         }
-
+        if (file) {
+            if (process.env.STORAGE_PROVIDER === 'google-drive') {
+                const fileName = `${Date.now()}-${file.originalname}`;
+                const res = await googleDriveStorage.upload(file, fileName, 'rewards');
+                data.imageId = res.id
+                data.imageUrl = res.url;
+                googleDriveStorage.deleteFile(adv.imageId);
+            } else if (process.env.STORAGE_PROVIDER === 'local') {
+                console.log(file);
+                try{
+                    localServerStorage.deleteFile(adv.imageId);
+                }catch(err){
+                    console.log(err);
+                }
+                data.imageUrl = `${process.env.MEDIA_HOST}/media/${file.filename}`;
+                data.imageId = file.filename;
+            }
+        }
         return await adversitementRepository.update(id, data);
     }
 

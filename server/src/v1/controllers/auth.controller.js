@@ -7,6 +7,7 @@ import { loginSchema, registerSchema } from '../validators/auth.validate';
 class AuthController {
     async register(req, res, next) {
         try {
+            console.log(req.body);
             await validateSchema(registerSchema, req.body);
             const user = await authService.register(req.body);
             return res.status(200).json({

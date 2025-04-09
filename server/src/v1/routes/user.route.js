@@ -11,9 +11,9 @@ userRouter.use(authMiddleware.origin);
 userRouter.get('/profile', UserController.getProfile);
 userRouter.get('/:id', UserController.getUser);
 userRouter.put('/:id', UserController.updateUser);
-userRouter.delete('/:id', UserController.deleteUser);
 
 // Admin only routes
+userRouter.delete('/:id', UserController.deleteUser);
 userRouter.get(
     '/',
     authMiddleware.hasRole(ROLES.ADMIN),

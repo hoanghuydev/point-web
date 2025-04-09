@@ -11,7 +11,10 @@ class AdvertisementController {
     async createAdvertisement(req, res, next) {
         try {
 
-            await validateSchema(advertisementSchema, req.body); // Validate dữ liệu đầu vào
+            await validateSchema(advertisementSchema, req.body);
+            if(!req.file) {
+                throw createHttpError.BadRequest('Image is required');
+            }
             const advertisement = await advertisementService.create(req.body, req.user, req.file); // Tạo quảng cáo
             return res.status(201).json({
                 err: 0,
@@ -55,7 +58,7 @@ class AdvertisementController {
     async updateAdvertisement(req, res, next) {
         try {
             await validateSchema(advertisementUpdateSchema, req.body); // Validate dữ liệu đầu vào
-            const updatedAdvertisement = await advertisementService.update(req.params.id, req.body); // Cập nhật quảng cáo
+            const updatedAdvertisement = await advertisementService.update(req.params.id, req.body, req.file); // Cập nhật quảng cáo
             return res.status(200).json({
                 err: 0,
                 mes: 'Advertisement updated successfully',

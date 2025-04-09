@@ -2,9 +2,13 @@ import ROLES from '../configs/constant/role.constant';
 import * as Yup from 'yup';
 export const updateUserSchema = Yup.object()
     .shape({
-        fullName: Yup.string(),
-        username: Yup.string(),
-        email: Yup.string().email('Invalid email address.'),
+        fullName: Yup.string().max(
+            100,
+            'Full name must be less than 100 characters.'
+        ),
+        email: Yup.string()
+            .email('Invalid email address.')
+            .max(320, 'Email must be less than 320 characters.'),
         phone: Yup.string().matches(
             /^(?:\+84|0)(?:3[2-9]|5[6|8|9]|7[0|6-9]|8[1-5]|9[0-9])[0-9]{7}$/,
             'Invalid Vietnamese phone number.'
@@ -15,11 +19,11 @@ export const updateUserSchema = Yup.object()
             'Invalid Zalo URL.'
         ),
         facebook: Yup.string().matches(
-            /^(?:https?:\/\/)?(?:www\.)?facebook\.com\/[a-zA-Z0-9_-]+$/,
+            /^(?:https?:\/\/)?(?:www\.)?facebook\.com\/[a-zA-Z0-9._-]+(?:\/)?(?:\?.*)?$/,
             'Invalid Facebook URL.'
         ),
         tiktok: Yup.string().matches(
-            /^(?:https?:\/\/)?(?:www\.)?tiktok\.com\/[a-zA-Z0-9_-]+$/,
+            /^(?:https?:\/\/)?(?:www\.)?tiktok\.com\/(?:@)?[a-zA-Z0-9._-]+(?:\/)?(?:\?.*)?$/,
             'Invalid TikTok URL.'
         ),
         shopee: Yup.string().matches(

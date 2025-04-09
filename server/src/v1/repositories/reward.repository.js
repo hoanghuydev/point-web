@@ -10,6 +10,7 @@ class RewardRepository extends AbstractRepository {
         // Exclude soft deleted rewards
         query.deletedAt = null;
         const { page = 1, limit = 10, select = '-__v -code' } = options;
+
         const totalItems = await this.model.countDocuments(query);
         const data = await this.model
             .find(query)

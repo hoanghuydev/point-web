@@ -1,14 +1,14 @@
 import rewardService from '../services/reward.service';
-import { validateSchema } from '../utils/validate.util';
+import { validateAndCastSchema, validateSchema } from '../utils/validate.util';
 import { createRewardSchema, updateRewardSchema } from '../validators/reward.validate';
 import { pageSchema } from '../validators/page.validate';
 
 class RewardController {
     async createReward(req, res, next) {
         try {
-            await validateSchema(createRewardSchema, req.body);
+            const body = await validateAndCastSchema(createRewardSchema, req.body);            
             const reward = await rewardService.createReward(
-                req.body,
+                body,
                 req.user,
                 req.file,
             );
@@ -25,7 +25,7 @@ class RewardController {
     async getAvailableRewards(req, res, next) {
         try {
             await validateSchema(pageSchema, req.body);
-            const rewards = await rewardService.getAvailableRewards(req.query);
+            const rewards = await rewardService.getAvailableRewards(req.query, req.user);
             return res.status(200).json({
                 err: 0,
                 mes: 'Rewards fetched successfully',
@@ -38,7 +38,7 @@ class RewardController {
 
     async getRewardById(req, res, next) {
         try {
-            const reward = await rewardService.getRewardById(req.params.id);
+            const reward = await rewardService.getRewardById(req.params.id, req.user);
             if (!reward) {
                 return res.status(404).json({
                     err: 1,
@@ -56,11 +56,12 @@ class RewardController {
     }
 
     async updateReward(req, res, next) {
-        await validateSchema(updateRewardSchema, req.body);
         try {
+           const body = await validateAndCastSchema(updateRewardSchema, req.body);
+
             const updatedReward = await rewardService.updateReward(
                 req.params.id,
-                req.body,
+                body,
                 req.user,
                 req.file,
             );
