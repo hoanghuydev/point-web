@@ -13,7 +13,7 @@ const AboutUs = () => {
             <p>
               Chúng tôi là một nhóm lập trình viên nhỏ ,với hơn 10 thành viên
               trẻ năng động và nhiệt huyết ,với mong muốn chia sẻ công việc và
-              các định hướng công nghệ tốt hơn tới cộng đồng <span className=""></span>
+              các định hướng công nghệ tốt hơn tới cộng đồng
             </p>
             <p>
               Chúng tôi xây dựng các website, chúng tôi xây dựng các ứng dụng

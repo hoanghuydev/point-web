@@ -26,11 +26,9 @@ const Home: React.FC = () => {
   // Get stats
   useEffect(() => {
     StatsService.getHomePageStats().then((res) => {
-      console.log(res);
-      
       setStats(res);
     });
-  }, []);
+  }, [me]);
 
   if (isLoading) {
     return <div className="text-center p-8">Đang tải...</div>;
