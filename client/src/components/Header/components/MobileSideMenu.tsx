@@ -7,6 +7,7 @@ import Button from '@/components/Button';
 import { FaArrowRight } from 'react-icons/fa6';
 import { useSelector } from 'react-redux';
 import { authStateSelector } from '@/redux/selector.ts';
+import { ROUTES } from '@utils/constant.ts';
 interface MobileSideMenuProps {
   isOpen: boolean;
   onClose: () => void;
@@ -71,7 +72,7 @@ const MobileSideMenu: React.FC<MobileSideMenuProps> = ({
                     <FaArrowRight />
                   </div>
                 }
-                href="/sign-in"
+                href={ROUTES.LOGIN}
               >
                 Sign in
               </Button>
