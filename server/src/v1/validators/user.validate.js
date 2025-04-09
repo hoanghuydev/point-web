@@ -9,8 +9,7 @@ export const updateUserSchema = Yup.object()
         ),
         email: Yup.string()
             .email('Invalid email address.')
-            .max(320, 'Email must be less than 320 characters.')
-            .required('Email is required.'),
+            .max(320, 'Email must be less than 320 characters.'),
         username: Yup.string().max(
             100,
             'Username must be less than 100 characters.'),
