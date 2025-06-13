@@ -17,7 +17,6 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({ children }) => {
   const toggleCollapsed = () => {
     setCollapsed(!collapsed);
   };
-
   return (
     <Layout className="min-h-screen">
       <Sidebar collapsed={collapsed} />
@@ -32,6 +31,7 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({ children }) => {
                 icon={<QuestionCircleOutlined />}
                 tooltip="Trợ giúp"
               /> */}
+
             <FloatButton.BackTop
               icon={<UpOutlined />}
               tooltip="Lên đầu trang"

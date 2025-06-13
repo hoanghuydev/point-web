@@ -21,29 +21,29 @@ const RewardPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [formModalVisible, setFormModalVisible] = useState(false);
   const [detailModalVisible, setDetailModalVisible] = useState(false);
-  const [selectedReward, setSelectedReward] = useState<RewardModel | null>(null);
+  const [selectedReward, setSelectedReward] = useState<RewardModel | null>(
+    null
+  );
   const [formLoading, setFormLoading] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [keyword, setKeyword] = useState('');
 
-
-
   useEffect(() => {
-    if(loading) return;
+    if (loading) return;
     setLoading(true);
-
 
     RewardService.getAvailableRewards(
       paging.items_per_page,
       paging.current_page,
       keyword
-    ).then((res) => {
-      setRewards(res.data.data);
-    })
-    .catch(() => toast.error('Failed to fetch rewards'))
-    .finally(() => {
-      setLoading(false);
-    })
+    )
+      .then((res) => {
+        setRewards(res.data.data);
+      })
+      .catch(() => toast.error('Failed to fetch rewards'))
+      .finally(() => {
+        setLoading(false);
+      });
   }, [paging, keyword]);
 
   const handlePageChange = (page: number, pageSize: number) => {
@@ -140,7 +140,8 @@ const RewardPage: React.FC = () => {
         );
         setFormModalVisible(false);
         setPaging({
-          ...paging,        });
+          ...paging,
+        });
       } else {
         toast.error(response.mes || 'Operation failed');
       }
