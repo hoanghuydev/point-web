@@ -1,7 +1,10 @@
-server/node_modules/
-client/node_modules/
+server/node_modules
+client/node_modules
 client/.vscode/
 server/uploads/
+
+server/key/drive/*
+server/key/jwt/*
 
 server/.env*
 client/.env*
